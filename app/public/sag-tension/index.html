@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sehim–Gerilme Hesabı</title>
+<style>
+:root{--navy:#1F4E78;--blue:#4C78A8;--orange:#F58518;--green:#2E8B57;--red:#D64541;--bg:#F4F6F9;--card:#fff;--line:#D9DEE5;--ink:#1C2733;--mut:#5B6B7B}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:14px}
+header{background:var(--navy);color:#fff;padding:10px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+header h1{font-size:17px;margin:0;font-weight:600}
+header .sp{flex:1}
+header button{font:inherit;padding:6px 10px;border-radius:6px;border:1px solid #fff3;background:#ffffff1f;color:#fff;cursor:pointer}
+header button:hover{background:#ffffff40}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:3px 10px;border-radius:12px;font-size:12px;font-weight:600;background:#ffffff26}
+.chip.ok{background:#2E8B5777}.chip.bad{background:#D6454199}
+main{padding:14px 18px;max-width:1700px;margin:0 auto}
+nav.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:12px;flex-wrap:wrap}
+nav.tabs button{font:inherit;padding:8px 14px;border:0;background:none;cursor:pointer;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-2px;font-weight:600}
+nav.tabs button.on{color:var(--navy);border-bottom-color:var(--orange)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.card h3{margin:0 0 8px;color:var(--navy);font-size:15.5px;display:flex;align-items:center;gap:8px}
+.card h3 .no{background:var(--navy);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.aim{margin:4px 0 8px;color:#33475B;line-height:1.5;background:#F7FAFD;border-left:3px solid var(--blue);padding:6px 10px;border-radius:0 6px 6px 0}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:12px;align-items:start}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.f{display:flex;flex-direction:column;font-size:12px;color:var(--mut)}
+.f.w2{grid-column:1/3}
+.f input,.f select{font:inherit;color:var(--ink);padding:5px 6px;border:1px solid var(--line);border-radius:5px;width:100%}
+.f label{display:flex;justify-content:space-between;gap:4px}
+.f .u{color:#8896A5}
+.f.chk{flex-direction:row;align-items:center;gap:6px;grid-column:1/3;color:var(--ink)}.f.chk input{width:auto}
+.hint{grid-column:1/3;font-size:11.5px;color:var(--mut);background:#F2F6FB;border-radius:6px;padding:6px 8px;line-height:1.45}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:4px 6px;border-bottom:1px solid #E7EBF0;text-align:start;vertical-align:middle}
+th{background:#F0F4F8;color:var(--navy);font-weight:600;font-size:12px}
+td.r,th.r{text-align:end;font-variant-numeric:tabular-nums}
+th.c,td.c{text-align:center}
+td.f2{color:#556;font-size:12px}
+tr.tot td{font-weight:700;background:#F7FAFD}
+tr.h-cold td{background:#DCE9F7}tr.h-mwt td{background:#FDEBD3;font-weight:700}tr.h-eds td{background:#F6DEDE}tr.h-maxt td{background:#F9D9B8}
+tr.gov td{background:#FFF4DE;font-weight:600}
+table.ed input,table.ed select{font:inherit;font-size:12.5px;padding:3px 4px;border:1px solid var(--line);border-radius:4px;width:100%}
+table.ed td{padding:2px 3px}
+.btn{font:inherit;font-size:12px;padding:5px 9px;border-radius:6px;border:1px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer}
+.btn:hover{background:#EAF1F8}.btn.p{background:var(--blue);color:#fff}.btn.on{background:var(--navy);border-color:var(--navy);color:#fff}.btn.x{border-color:#C9CFD6;color:#8A949E;padding:2px 7px}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.kpis{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.kpi{flex:1;min-width:150px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 11px}
+.kpi b{display:block;font-size:19px;color:var(--navy)}.kpi span{font-size:11.5px;color:var(--mut)}.kpi.ok{background:#E6F4EC}.kpi.bad{background:#FCE9E8}
+.res{margin:8px 0;padding:7px 10px;border-radius:7px;font-weight:600}.res.ok{background:#E6F4EC;color:#1B6B3F}.res.bad{background:#FCE9E8;color:#A12622}.res.warn{background:#FFF4DE;color:#8A5A00}
+.bar{height:9px;background:#E9EEF3;border-radius:5px;overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:var(--green)}.bar i.hi{background:var(--orange)}.bar i.over{background:var(--red)}
+.note{font-size:12.5px;color:var(--mut);line-height:1.5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:1100px){.grid2{grid-template-columns:1fr}}
+.frm{font-family:Consolas,"Cascadia Mono",monospace;background:#F7F9FB;border:1px solid #E3E8EE;border-radius:6px;padding:8px 10px;white-space:pre-wrap;font-size:12.5px;line-height:1.55;margin:6px 0}
+.scroll{overflow-x:auto}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1C2733;color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;display:none;z-index:50}
+/* rapor sayfası (A4 dikey) */
+.sheet{background:#fff;width:210mm;min-height:297mm;margin:0 auto 14px;padding:12mm 12mm 10mm;box-shadow:0 2px 10px #0002;font-size:9.5pt;color:#111}
+.sheet .hd{display:grid;grid-template-columns:1fr 1fr 1fr;font-size:8.5pt;border-bottom:1.5px solid #222;padding-bottom:4px;margin-bottom:8px}
+.sheet .hd div:nth-child(2){text-align:center}.sheet .hd div:nth-child(3){text-align:right}
+.sheet h2{text-align:center;font-size:12pt;margin:8px 0 10px;font-weight:600}
+.sheet table{font-size:8.6pt}.sheet th,.sheet td{padding:2px 4px;border:1px solid #9AA4AE}.sheet th{background:#EEF2F6;color:#111;font-size:8.2pt}
+.sheet .blue{color:#1F4EC8}
+.sheet .ft{text-align:right;font-size:8.5pt;margin-top:8px}
+.sheet .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+@page{size:A4 portrait;margin:0}
+@media print{header,nav.tabs,.noprint,#toast{display:none!important}main{padding:0}body{background:#fff}.sheet{box-shadow:none;margin:0;page-break-after:always}.tab{display:none!important}.tab.rap{display:block!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Sehim–Gerilme Hesabı</h1>
+  <div class="chips" id="chips"></div>
+  <span class="sp"></span>
+  <button id="btnSave" title="Tüm girdileri bilgisayara dosya olarak kaydeder">💾 Dosyaya kaydet</button>
+  <button id="btnOpen" title="Daha önce kaydedilen dosyayı açar">📂 Dosyadan aç</button>
+  <button id="btnReset" title="XA-DESIGN-R3 örnek değerlerine döner">↺ Örnek değerler</button>
+  <button id="btnPrint">Rapor yazdır</button>
+  <input type="file" id="fileIn" accept=".json" style="display:none">
+</header>
+<main>
+  <nav class="tabs" id="tabs"></nav>
+  <div id="view"></div>
+</main>
+<div id="toast"></div>
+<script>
+/* Sehim–gerilme (sag-tension) hesap motoru – katener ve parabol, hal değişimi denklemi.
+   Birimler: uzunluk m, çap mm, kesit mm², E daN/mm², çekme daN, birim ağırlık daN/m, rüzgâr basıncı daN/m², buz kalınlığı mm. */
+(function (root) {
+  'use strict';
+
+  /* ---------------- varsayılanlar (XA-DESIGN-R3 sayfa 7) ---------------- */
+  const WIRES = {
+    'ACSR 490/65': { name: 'ACSR 490/65', std: 'DIN 48204', mat: 'ACSR', D: 30.6, strand: '54×3,40 / 7×3,40', A: 553.8, wkg: 1.8529, E: 7000, a: 19.3e-6, UTS: 15285 },
+    'Dorking': { name: 'Dorking', std: 'ASTM', mat: 'ACSR', D: 16.0, strand: '', A: 152.81, wkg: 0.7088, E: 10700, a: 15.3e-6, UTS: 8321 },
+  };
+  const DEFAULTS = {
+    meta: { project: '400 kV Single Circuit Transmission Line', doc: 'Sag & tension calculations', rev: 'R3' },
+    span: 450, spanList: '',
+    method: 'cat', basis: 'H', g: 9.80665, iceDens: 900, refT: 25,
+    cond: Object.assign({}, WIRES['ACSR 490/65'], { cd: 1.0, extras: [
+      { n: 'Gres', kgm: 0.075 }, { n: 'Spacer, 8 adet/açıklık × 2,8 kg', kgm: 0.025 }, { n: 'Damper, 4 adet/açıklık/iletken × 4,8 kg', kgm: 0.043 }] }),
+    sw: Object.assign({}, WIRES.Dorking, { cd: 1.0, mode: 'ratio', ratio: 0.80, extras: [
+      { n: 'Gres', kgm: 0.010 }, { n: 'Spacer', kgm: 0 }, { n: 'Damper, 4 adet/açıklık × 1,8 kg', kgm: 0.016 }] }),
+    lims: [
+      { n: 'Günlük gerilme (EDS)', t: 25, qc: 0, qs: 0, ice: 0, pct: 20 },
+      { n: 'Maksimum rüzgâr', t: 0, qc: 99.5, qs: 108.4, ice: 0, pct: 40 },
+      { n: 'Minimum sıcaklık', t: -15, qc: 0, qs: 0, ice: 0, pct: 25 },
+      { n: '−10 °C', t: -10, qc: 0, qs: 0, ice: 0, pct: 30 },
+    ],
+    cases: [
+      { tag: 'Cold', n: 'Minimum Temp., Bare', t: -15, qc: 0, qs: 0, ice: 0, hl: 'cold' },
+      { tag: '', n: 'Bare', t: -10, qc: 0, qs: 0, ice: 0 },
+      { tag: '', n: 'Average Wind', t: -10, qc: 13.8, qs: 13.8, ice: 0 },
+      { tag: 'MWT', n: 'Max Wind', t: 0, qc: 99.5, qs: 108.4, ice: 0, hl: 'mwt' },
+      { tag: 'OW', n: 'Span a1, 45° wind', t: 0, qc: 49.8, qs: 54.2, ice: 0 },
+      { tag: 'OW', n: 'Span a2, 45° wind', t: 0, qc: 49.8, qs: 54.2, ice: 0 },
+      { tag: 'AW', n: 'Average Wind', t: 0, qc: 13.8, qs: 13.8, ice: 0 },
+      { tag: 'Swing', n: '50% Wind', t: 0, qc: 49.8, qs: 54.2, ice: 0 },
+      { tag: '', n: 'Bare', t: 0, qc: 0, qs: 0, ice: 0 }, { tag: '', n: 'Bare', t: 5, qc: 0, qs: 0, ice: 0 }, { tag: '', n: 'Bare', t: 10, qc: 0, qs: 0, ice: 0 },
+      { tag: '', n: 'Bare', t: 15, qc: 0, qs: 0, ice: 0 }, { tag: '', n: 'Bare', t: 20, qc: 0, qs: 0, ice: 0 },
+      { tag: 'EDS', n: 'Everyday Tension', t: 25, qc: 0, qs: 0, ice: 0, hl: 'eds' },
+      { tag: '', n: 'Bare', t: 30, qc: 0, qs: 0, ice: 0 }, { tag: '', n: 'Bare', t: 35, qc: 0, qs: 0, ice: 0 }, { tag: '', n: 'Bare', t: 40, qc: 0, qs: 0, ice: 0 },
+      { tag: '', n: 'Bare', t: 50, qc: 0, qs: 0, ice: 0 }, { tag: '', n: 'Bare', t: 60, qc: 0, qs: 0, ice: 0 }, { tag: '', n: 'Bare', t: 70, qc: 0, qs: 0, ice: 0 },
+      { tag: '', n: 'Bare', t: 80, qc: 0, qs: 0, ice: 0 },
+      { tag: 'MAX. T', n: 'Max. Conductor Temperature', t: 90, qc: 0, qs: 0, ice: 0, hl: 'maxt' },
+    ],
+    str: { spans: '200, 250, 300, 350, 400, 450, 500, 550, 600', temps: '0, 10, 20, 30, 40, 50' },
+  };
+  const clone = (x) => JSON.parse(JSON.stringify(x));
+
+  /* ---------------- yükler ---------------- */
+  const extrasKg = (K) => (K.extras || []).reduce((a, e) => a + (+e.kgm || 0), 0);
+  const unitKg = (K) => (+K.wkg || 0) + extrasKg(K);
+  const unitW = (K, g) => unitKg(K) * (g || 9.80665) / 10;                                     // daN/m
+  /* bir hal için yükler: düşey (tel + buz), yatay (rüzgâr), bileşke */
+  function loadOf(K, s, q, ice) {
+    const g = s.g || 9.80665, D = K.D / 1000, b = (+ice || 0) / 1000;
+    const w0 = unitW(K, g), wIce = b > 0 ? (s.iceDens || 900) * Math.PI * b * (D + b) * g / 10 : 0;
+    const wv = w0 + wIce, wh = (+q || 0) * (D + 2 * b) * (K.cd == null ? 1 : +K.cd);
+    return { w0, wIce, wv, wh, wr: Math.hypot(wv, wh), Deff: (D + 2 * b) * 1000 };
+  }
+
+  /* ---------------- katener / parabol ---------------- */
+  const arcC = (H, w, L) => { const c = H / w; return 2 * c * Math.sinh(L / (2 * c)); };
+  const sagC = (H, w, L) => { const c = H / w; return c * (Math.cosh(L / (2 * c)) - 1); };
+  const tmaxC = (H, w, L) => H * Math.cosh(L * w / (2 * H));                                   // mesnet çekmesi (eş kotlu)
+  const arcP = (H, w, L) => L + (w * w * L * L * L) / (24 * H * H);
+  const sagP = (H, w, L) => (w * L * L) / (8 * H);
+  const tmaxP = (H, w, L) => Math.hypot(H, w * L / 2);
+  const fns = (m) => (m === 'par' ? { arc: arcP, sag: sagP, tmax: tmaxP } : { arc: arcC, sag: sagC, tmax: tmaxC });
+
+  /* hal değişimi: gerilmesiz boy sabit. S/[(1+αt)(1+H/EA)] = sabit → H₂ (ikiye bölme) */
+  function solveH(K, L, m, H1, w1, t1, w2, t2) {
+    const F = fns(m), EA = K.E * K.A;
+    const S0 = F.arc(H1, w1, L) / ((1 + K.a * t1) * (1 + H1 / EA));
+    let lo = Math.max(1, w2 * L / 40), hi = 20 * K.UTS;
+    for (let i = 0; i < 200; i++) {
+      const H = (lo + hi) / 2, f = F.arc(H, w2, L) - S0 * (1 + K.a * t2) * (1 + H / EA);
+      if (f > 0) lo = H; else hi = H;
+    }
+    return (lo + hi) / 2;
+  }
+  /* verilen sınır çekmesine karşılık gelen yatay çekme (sınır mesnet çekmesi T ise çözülür) */
+  function hFromLimit(K, L, m, basis, Tall, w) {
+    if (basis !== 'T') return Tall;
+    const F = fns(m); let lo = 1, hi = Tall;
+    for (let i = 0; i < 200; i++) { const H = (lo + hi) / 2; if (F.tmax(H, w, L) > Tall) hi = H; else lo = H; }
+    return (lo + hi) / 2;
+  }
+
+  /* bir tel için: sınırlardan belirleyiciyi bul, referans hali (çıplak, refT) kur */
+  function design(K, s, side, L, forcedRef) {
+    const m = s.method, refT = +s.refT, ld0 = loadOf(K, s, 0, 0);
+    const lims = (s.lims || []).map((li) => {
+      const ld = loadOf(K, s, side === 'c' ? li.qc : li.qs, li.ice), Hall = hFromLimit(K, L, m, s.basis, (li.pct / 100) * K.UTS, ld.wr);
+      const Href = solveH(K, L, m, Hall, ld.wr, +li.t, ld0.wv, refT);
+      return { li, ld, Hall, Href };
+    });
+    let gov = null; lims.forEach((x) => { if (!gov || x.Href < gov.Href) gov = x; });
+    let Href = gov ? gov.Href : 0.2 * K.UTS, how = 'lim';
+    if (forcedRef != null) { Href = forcedRef; how = 'forced'; }
+    // her sınırda gerçekleşen çekme ve doluluk
+    lims.forEach((x) => { const H = solveH(K, L, m, Href, ld0.wv, refT, x.ld.wr, +x.li.t); x.H = H; x.T = fns(m).tmax(H, x.ld.wr, L); const use = s.basis === 'T' ? x.T : H; x.pctAct = use / K.UTS * 100; x.util = x.pctAct / x.li.pct; });
+    return { Href, gov, lims, how, ld0 };
+  }
+  /* bir halin sonucu */
+  function stateAt(K, s, side, L, Href, c) {
+    const m = s.method, ld0 = loadOf(K, s, 0, 0), ld = loadOf(K, s, side === 'c' ? c.qc : c.qs, c.ice);
+    const H = solveH(K, L, m, Href, ld0.wv, +s.refT, ld.wr, +c.t), F = fns(m);
+    const f = F.sag(H, ld.wr, L), T = F.tmax(H, ld.wr, L), ang = Math.atan2(ld.wh, ld.wv);
+    return { H, T, pct: H / K.UTS * 100, pctT: T / K.UTS * 100, sag: f, sagV: f * Math.cos(ang), swing: ang * 180 / Math.PI, ld };
+  }
+  const nums = (txt) => String(txt || '').trim().split(/[;\s]+|,\s+/).map((x) => parseFloat(x.replace(',', '.'))).filter((x) => isFinite(x));
+  /* ruling span (eşdeğer açıklık) = √(Σl³ / Σl) */
+  function rulingSpan(txt) {
+    const ls = nums(txt).filter((x) => x > 0);
+    if (!ls.length) return null;
+    return { L: Math.sqrt(ls.reduce((a, l) => a + l * l * l, 0) / ls.reduce((a, l) => a + l, 0)), n: ls.length, min: Math.min(...ls), max: Math.max(...ls) };
+  }
+
+  /* ana hesap */
+  function compute(s0) {
+    const s = s0, rs = rulingSpan(s.spanList), L = rs ? rs.L : +s.span;
+    if (!(L > 10)) return { ok: false, err: 'Açıklık en az 10 m olmalı.' };
+    for (const [K, nm] of [[s.cond, 'İletken'], [s.sw, 'Toprak teli']]) {
+      for (const k of ['D', 'A', 'E', 'UTS']) if (!(+K[k] > 0)) return { ok: false, err: `${nm}: ${k} değeri sıfırdan büyük olmalı.` };
+      if (!(unitKg(K) > 0)) return { ok: false, err: `${nm}: birim ağırlık sıfırdan büyük olmalı.` };
+    }
+    const dc = design(s.cond, s, 'c', L, +s.cond.Hfix > 0 ? +s.cond.Hfix : null);
+    const sEDS = stateAt(s.cond, s, 'c', L, dc.Href, { t: +s.refT, qc: 0, qs: 0, ice: 0 });
+    let ds, swInfo = null;
+    if (s.sw.mode === 'ratio') {
+      // toprak teli: referans sıcaklıkta sehimi = oran × iletken sehimi
+      const target = (+s.sw.ratio || 0.8) * sEDS.sag, w = loadOf(s.sw, s, 0, 0).wv, F = fns(s.method);
+      let lo = 1, hi = 20 * s.sw.UTS; for (let i = 0; i < 200; i++) { const H = (lo + hi) / 2; if (F.sag(H, w, L) > target) lo = H; else hi = H; }
+      const Hk = (lo + hi) / 2, dl = design(s.sw, s, 's', L);
+      if (Hk > dl.Href + 1e-6) { ds = dl; swInfo = { conflict: true, Hk, target }; } else { ds = design(s.sw, s, 's', L, Hk); swInfo = { conflict: false, Hk, target }; }
+    } else ds = design(s.sw, s, 's', L, s.sw.mode === 'fix' && +s.sw.Hfix > 0 ? +s.sw.Hfix : null);
+    const rows = (s.cases || []).map((c) => ({ c, C: stateAt(s.cond, s, 'c', L, dc.Href, c), S: stateAt(s.sw, s, 's', L, ds.Href, c) }));
+    // sıcaklığa göre eğriler (çıplak)
+    const curve = []; for (let t = -20; t <= 100; t += 5) curve.push({ t, C: stateAt(s.cond, s, 'c', L, dc.Href, { t, qc: 0, qs: 0, ice: 0 }), S: stateAt(s.sw, s, 's', L, ds.Href, { t, qc: 0, qs: 0, ice: 0 }) });
+    // montaj (germe) tablosu: eşdeğer açıklıktaki yatay çekme her açıklıkta aynı
+    const sp = nums(s.str.spans).filter((x) => x > 0), tp = nums(s.str.temps);
+    const F = fns(s.method);
+    const strTab = (K, side, Href) => tp.map((t) => { const st = stateAt(K, s, side, L, Href, { t, qc: 0, qs: 0, ice: 0 }); return { t, H: st.H, sags: sp.map((l) => F.sag(st.H, st.ld.wv, l)) }; });
+    const maxSag = rows.reduce((a, r) => Math.max(a, r.C.sag), 0);
+    const bad = dc.lims.filter((x) => x.util > 1 + 1e-6).length + ds.lims.filter((x) => x.util > 1 + 1e-6).length;
+    return { ok: true, L, rs, dc, ds, swInfo, sEDS, rows, curve, spans: sp, temps: tp, strC: strTab(s.cond, 'c', dc.Href), strS: strTab(s.sw, 's', ds.Href), maxSag, bad,
+      wC: loadOf(s.cond, s, 0, 0), wS: loadOf(s.sw, s, 0, 0) };
+  }
+
+  const api = { WIRES, DEFAULTS, clone, extrasKg, unitKg, unitW, loadOf, arcC, sagC, tmaxC, arcP, sagP, tmaxP, fns, solveH, hFromLimit, design, stateAt, rulingSpan, nums, compute };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.Sag = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Sehim–gerilme aracı – arayüz */
+(function () {
+  'use strict';
+  const G = window.Sag, $ = (q) => document.querySelector(q);
+  const KEY = 'sehimGerilmeV1', LIB = 'sehimTelKutuphane';
+  const NF = {}; const f = (x, d = 0) => { if (x == null || !isFinite(x)) return '–'; const k = d; if (!NF[k]) NF[k] = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d }); return NF[k].format(x); };
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const get = (o, p) => p.split('.').reduce((a, k) => (a == null ? a : a[k]), o);
+  const set = (o, p, v) => { const ks = p.split('.'), l = ks.pop(); ks.reduce((a, k) => a[k], o)[l] = v; };
+  const clone = G.clone;
+  function merge(a, b) { if (!b || typeof b !== 'object') return a; Object.keys(b).forEach((k) => { if (Array.isArray(b[k])) a[k] = b[k]; else if (a[k] && typeof a[k] === 'object' && b[k] && typeof b[k] === 'object') merge(a[k], b[k]); else if (b[k] !== undefined) a[k] = b[k]; }); return a; }
+  let S = null, OUT = null, TAB = 'girdi';
+  try { const sv = JSON.parse(localStorage.getItem(KEY) || 'null'); S = merge(clone(G.DEFAULTS), sv); } catch (e) { S = clone(G.DEFAULTS); }
+  const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* sessiz */ } };
+  let LIBW = []; try { LIBW = JSON.parse(localStorage.getItem(LIB) || '[]'); } catch (e) { LIBW = []; }
+  const toast = (t) => { const el = $('#toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => { el.style.display = 'none'; }, 2600); };
+
+  const TABS = [['girdi', 'Girdiler'], ['sonuc', 'Sonuçlar'], ['montaj', 'Montaj (germe) tablosu'], ['adim', 'Hesap adımları'], ['rapor', 'Rapor (A4)']];
+  const TIP = {
+    span: 'Hesabın yapıldığı eşdeğer açıklık (ruling span). Bir germe bölümündeki tüm açıklıklarda yatay çekme aynıdır; bu çekme eşdeğer açıklıkla bulunur.',
+    spanList: 'Germe bölümündeki açıklıkları girerseniz eşdeğer açıklık √(Σl³/Σl) ile hesaplanır ve yukarıdaki değerin yerine kullanılır.',
+    refT: 'Hal değişimi bu sıcaklıktaki çıplak (rüzgârsız, buzsuz) halden başlar. Genelde günlük sıcaklık (EDS).',
+    method: 'Katener: tel eğrisi y = c·cosh(x/c). Parabol: y = w·x²/2H yaklaşımı; açıklık/sehim oranı büyükken iki yöntem birbirine çok yakındır.',
+    basis: 'Sınırlar yatay çekme H için mi yoksa mesnetteki toplam çekme T = H·cosh(wL/2H) için mi? Raporların çoğu H kullanır.',
+    Hfix: 'Boş bırakılırsa referans çekme sınırlardan otomatik bulunur. Bir raporu birebir tekrarlamak için o rapordaki referans haldeki çekmeyi girin (ör. 3054 daN).',
+    cd: 'Rüzgâr basıncına uygulanan sürükleme/dinamik katsayı (raporda 1,00).',
+    swMode: 'Toprak teli çekmesi: iletken sehiminin belli bir oranı (yaygın: %80, açıklık ortasında iletken–toprak teli mesafesi için), kendi gerilme sınırları ya da elle girilen değer.',
+    wkg: 'Telin üretici tablosundaki birim kütlesi. Gres, spacer ve damper ağırlıkları aşağıda ayrıca eklenir.',
+    E: 'Son (nihai, sünme sonrası) elastisite modülü. Raporlardaki “final” değerler bununla bulunur.',
+    a: 'Doğrusal ısıl genleşme katsayısı (×10⁻⁶ 1/°C girin; ör. 19,3).',
+  };
+  const tip = (k) => (TIP[k] ? ` title="${esc(TIP[k])}"` : '');
+
+  /* ---------------- girdiler ---------------- */
+  const num = (k, label, unit, o = {}) => { const v = get(S, k); const sc = o.scale || 1; return `<div class="f ${o.w2 ? 'w2' : ''}"${tip(o.tip || k.split('.').pop())}><label><span>${label}</span><span class="u">${unit || ''}</span></label><input type="number" step="${o.step || 'any'}" data-k="${k}" data-num="1"${sc !== 1 ? ` data-scale="${sc}"` : ''} value="${v === '' || v == null ? '' : +(v / sc).toPrecision(8)}"${o.ph ? ` placeholder="${o.ph}"` : ''}></div>`; };
+  const txt = (k, label, o = {}) => `<div class="f ${o.w2 ? 'w2' : ''}"${tip(o.tip || k.split('.').pop())}><label>${label}</label><input type="text" data-k="${k}" value="${esc(get(S, k))}"${o.ph ? ` placeholder="${esc(o.ph)}"` : ''}></div>`;
+  const sel = (k, label, opts, o = {}) => `<div class="f ${o.w2 ? 'w2' : ''}"${tip(o.tip || k.split('.').pop())}><label>${label}</label><select data-k="${k}">${opts.map((x) => `<option value="${x[0]}" ${String(get(S, k)) === String(x[0]) ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></div>`;
+  function wireCard(side, title) {
+    const K = S[side], W = { ...G.WIRES }; LIBW.forEach((w) => { W['lib:' + w.name] = w; });
+    const opts = Object.keys(W).map((k) => `<option value="${esc(k)}">${esc(k.startsWith('lib:') ? '★ ' + W[k].name : W[k].name + (W[k].std ? ' (' + W[k].std + ')' : ''))}</option>`).join('');
+    let h = `<section class="card"><h3>${title}</h3><div class="fields">` +
+      `<div class="f w2"><label>Hazır tel (kütüphane)</label><select data-preset="${side}"><option value="">— seçin: değerler aşağıya yazılır —</option>${opts}</select></div>` +
+      txt(side + '.name', 'Tanım') + txt(side + '.std', 'Standart') +
+      num(side + '.D', 'Çap', 'mm') + num(side + '.A', 'Toplam kesit', 'mm²') +
+      num(side + '.wkg', 'Birim kütle (çıplak)', 'kg/m', { tip: 'wkg' }) + num(side + '.UTS', 'Kopma yükü (UTS)', 'daN') +
+      num(side + '.E', 'Elastisite modülü (son)', 'daN/mm²', { tip: 'E' }) + num(side + '.a', 'Isıl genleşme α', '×10⁻⁶ 1/°C', { scale: 1e-6, tip: 'a' }) +
+      num(side + '.cd', 'Rüzgâr katsayısı', '', { tip: 'cd', step: 0.05 });
+    if (side === 'cond') h += num('cond.Hfix', 'Referans çekme (elle, isteğe bağlı)', 'daN', { tip: 'Hfix', ph: 'otomatik' });
+    else {
+      h += sel('sw.mode', 'Toprak teli çekmesi', [['ratio', 'İletken sehiminin oranı'], ['lims', 'Kendi gerilme sınırları'], ['fix', 'Elle girilen referans çekme']], { tip: 'swMode' });
+      if (K.mode === 'ratio') h += num('sw.ratio', 'Sehim oranı (toprak teli / iletken)', '', { step: 0.01, tip: 'swMode' });
+      if (K.mode === 'fix') h += num('sw.Hfix', 'Referans çekme', 'daN', { tip: 'Hfix' });
+    }
+    h += `</div><table class="ed" style="margin-top:8px"><tr><th>Ek ağırlık (gres, spacer, damper…)</th><th class="r" style="width:110px">kg/m</th><th style="width:30px"></th></tr>` +
+      (K.extras || []).map((e, i) => `<tr><td><input type="text" data-k="${side}.extras.${i}.n" value="${esc(e.n)}"></td><td><input type="number" step="any" data-num="1" data-k="${side}.extras.${i}.kgm" value="${e.kgm}"></td><td><button class="btn x" data-act="delx" data-side="${side}" data-i="${i}" title="Sil">✕</button></td></tr>`).join('') + `</table>` +
+      `<div class="btnrow"><button class="btn" data-act="addx" data-side="${side}">+ ek ağırlık</button><span class="note" id="uw_${side}"></span><span style="flex:1"></span><button class="btn" data-act="savelib" data-side="${side}" title="Bu tel bu tarayıcıdaki kütüphaneye eklenir">★ Kütüphaneye kaydet</button></div></section>`;
+    return h;
+  }
+  function tabGirdi() {
+    let h = `<p class="note" style="margin:0 0 10px">Girdiler XA-DESIGN-R3 (400 kV, ACSR 490/65 + Dorking) sayfa 7’deki değerlerle doludur. Değiştirdikçe <b>Sonuçlar</b> anında güncellenir; girdiler bu tarayıcıda saklanır.</p><div class="igrid">`;
+    h += `<section class="card"><h3>Hat ve hesap</h3><div class="fields">` +
+      num('span', 'Eşdeğer açıklık (ruling span)', 'm', { tip: 'span' }) + num('refT', 'Referans sıcaklık (EDS)', '°C', { tip: 'refT' }) +
+      txt('spanList', 'Germe bölümündeki açıklıklar (isteğe bağlı)', { w2: 1, ph: 'ör. 380, 450, 520, 410', tip: 'spanList' }) +
+      `<div class="hint" id="rsNote"></div>` +
+      sel('method', 'Eğri', [['cat', 'Katener (kesin)'], ['par', 'Parabol (yaklaşık)']], { tip: 'method' }) + sel('basis', 'Sınırlar hangi çekmeye?', [['H', 'Yatay çekme H'], ['T', 'Mesnet çekmesi T']], { tip: 'basis' }) +
+      num('iceDens', 'Buz yoğunluğu', 'kg/m³') + `</div></section>`;
+    h += wireCard('cond', 'İletken') + wireCard('sw', 'Toprak teli');
+    h += `<section class="card"><h3>Rapor bilgileri</h3><div class="fields">${txt('meta.project', 'Proje / hat', { w2: 1 })}${txt('meta.doc', 'Belge başlığı', { w2: 1 })}${txt('meta.rev', 'Revizyon')}</div></section></div>`;
+    // sınırlar
+    h += `<section class="card"><h3>Gerilme sınırları (en büyük izin verilen çekme, % UTS)</h3><p class="note" style="margin:0 0 6px">Her sınır bir hal (sıcaklık, rüzgâr, buz) ve o halde aşılmaması gereken çekmedir. Araç hepsini dener; diğerlerini de sağlayan en düşük referans çekmeyi seçer (belirleyici sınır). Toprak teli “iletken sehiminin oranı” modundaysa bu sınırlar onda yalnız kontrol edilir.</p><div class="scroll"><table class="ed"><tr><th>Ad</th><th class="r">t (°C)</th><th class="r">Rüzgâr – iletken (daN/m²)</th><th class="r">Rüzgâr – toprak teli (daN/m²)</th><th class="r">Buz (mm)</th><th class="r">Sınır (% UTS)</th><th></th></tr>` +
+      S.lims.map((l, i) => `<tr><td><input type="text" data-k="lims.${i}.n" value="${esc(l.n)}"></td>${['t', 'qc', 'qs', 'ice', 'pct'].map((k) => `<td><input type="number" step="any" data-num="1" data-k="lims.${i}.${k}" value="${l[k]}"></td>`).join('')}<td><button class="btn x" data-act="dellim" data-i="${i}">✕</button></td></tr>`).join('') +
+      `</table></div><div class="btnrow"><button class="btn" data-act="addlim">+ sınır ekle</button></div></section>`;
+    // yük halleri
+    const HL = [['', '—'], ['cold', 'soğuk'], ['mwt', 'maks. rüzgâr'], ['eds', 'EDS'], ['maxt', 'maks. sıcaklık']];
+    h += `<section class="card"><h3>Hesaplanacak haller (sonuç tablosunun satırları)</h3><div class="scroll"><table class="ed"><tr><th style="width:80px">Kısaltma</th><th>Açıklama</th><th class="r">t (°C)</th><th class="r">Rüzgâr – iletken</th><th class="r">Rüzgâr – toprak teli</th><th class="r">Buz (mm)</th><th>Vurgu</th><th></th></tr>` +
+      S.cases.map((c, i) => `<tr><td><input type="text" data-k="cases.${i}.tag" value="${esc(c.tag)}"></td><td><input type="text" data-k="cases.${i}.n" value="${esc(c.n)}"></td>${['t', 'qc', 'qs', 'ice'].map((k) => `<td><input type="number" step="any" data-num="1" data-k="cases.${i}.${k}" value="${c[k]}"></td>`).join('')}<td><select data-k="cases.${i}.hl">${HL.map((x) => `<option value="${x[0]}" ${(c.hl || '') === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></td><td><button class="btn x" data-act="delcase" data-i="${i}">✕</button></td></tr>`).join('') +
+      `</table></div><div class="btnrow"><button class="btn" data-act="addcase">+ hal ekle</button><span class="note">Rüzgâr basınçları daN/m² (1 daN/m² = 10 Pa). Buz radyal kalınlıktır; buzlu çap D + 2b ile rüzgâr alanı da büyür.</span></div></section>`;
+    return h;
+  }
+  function girdiNotes() {
+    const o = OUT, rs = o && o.rs, el = $('#rsNote');
+    if (el) el.innerHTML = rs ? `Eşdeğer açıklık <b>${f(rs.L, 1)} m</b> (${rs.n} açıklık, ${f(rs.min)}–${f(rs.max)} m). Hesap bu değerle yapılıyor; yukarıdaki açıklık kullanılmıyor.` : 'Açıklık listesi boş: hesap yukarıdaki eşdeğer açıklıkla yapılıyor.';
+    for (const side of ['cond', 'sw']) { const e = $('#uw_' + side); if (e) { const K = S[side]; e.innerHTML = `Toplam: ${f(G.unitKg(K), 3)} kg/m = <b>${f(G.unitW(K, S.g), 3)} daN/m</b>`; } }
+  }
+
+  /* ---------------- grafikler ---------------- */
+  function chart(series, o) {
+    const W = o.w || 560, H = o.h || 300, ml = 52, mr = 14, mt = 14, mb = 40;
+    const xs = series.flatMap((s) => s.pts.map((p) => p[0])), ys = series.flatMap((s) => s.pts.map((p) => p[1]));
+    let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = o.y0 != null ? o.y0 : Math.min(...ys), y1 = Math.max(...ys);
+    const pad = (y1 - y0) * 0.08 || 1; y0 = o.y0 != null ? o.y0 : y0 - pad; y1 += pad;
+    const X = (x) => ml + (x - x0) / (x1 - x0 || 1) * (W - ml - mr), Y = (y) => mt + (1 - (y - y0) / (y1 - y0 || 1)) * (H - mt - mb);
+    const tick = (a, b, n) => { const st = Math.pow(10, Math.floor(Math.log10((b - a) / n))), m = [1, 2, 5, 10].find((k) => (b - a) / (st * k) <= n) * st; const r = []; for (let v = Math.ceil(a / m) * m; v <= b + 1e-9; v += m) r.push(+v.toFixed(6)); return r; };
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;font-family:Segoe UI,Arial;font-size:11px">`;
+    tick(y0, y1, 6).forEach((v) => { s += `<line x1="${ml}" x2="${W - mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E6EAF0"/><text x="${ml - 5}" y="${Y(v) + 4}" text-anchor="end" fill="#5B6B7B">${f(v, v % 1 ? 1 : 0)}</text>`; });
+    tick(x0, x1, 9).forEach((v) => { s += `<line y1="${mt}" y2="${H - mb}" x1="${X(v)}" x2="${X(v)}" stroke="#F0F2F5"/><text x="${X(v)}" y="${H - mb + 15}" text-anchor="middle" fill="#5B6B7B">${f(v)}</text>`; });
+    s += `<rect x="${ml}" y="${mt}" width="${W - ml - mr}" height="${H - mt - mb}" fill="none" stroke="#C9D1DA"/>`;
+    s += `<text x="${(ml + W - mr) / 2}" y="${H - 6}" text-anchor="middle" fill="#33475B">${o.xl}</text><text x="12" y="${(mt + H - mb) / 2}" text-anchor="middle" fill="#33475B" transform="rotate(-90 12 ${(mt + H - mb) / 2})">${o.yl}</text>`;
+    (o.vlines || []).forEach((v) => { s += `<line x1="${X(v.x)}" x2="${X(v.x)}" y1="${mt}" y2="${H - mb}" stroke="${v.c || '#999'}" stroke-dasharray="4 3"/><text x="${X(v.x) + 3}" y="${mt + 11}" fill="${v.c || '#777'}" font-size="10">${v.t}</text>`; });
+    series.forEach((se, i) => {
+      s += `<polyline points="${se.pts.map((p) => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="${se.c}" stroke-width="2.2"${se.dash ? ` stroke-dasharray="${se.dash}"` : ''}/>`;
+      const lx = W - mr - 120, ly = o.legend === 'br' ? H - mb - 12 - (series.length - 1 - i) * 16 : mt + 12 + i * 16;
+      s += `<rect x="${lx - 6}" y="${ly - 9}" width="122" height="16" fill="#fff" fill-opacity=".85"/><line x1="${lx}" x2="${lx + 24}" y1="${ly}" y2="${ly}" stroke="${se.c}" stroke-width="2.5"${se.dash ? ` stroke-dasharray="${se.dash}"` : ''}/><text x="${lx + 28}" y="${ly + 4}" fill="#33475B">${se.name}</text>`;
+    });
+    return s + `</svg>`;
+  }
+  /* açıklık profili: iki direk, iletken (min/EDS/maks sıcaklık) ve toprak teli eğrileri */
+  function profile(o) {
+    const L = o.L, W = 980, H = 330, ml = 40, mr = 40, mt = 26, mb = 40;
+    const pick = (hl) => o.rows.find((r) => r.c.hl === hl);
+    const rc = pick('cold') || o.rows[0], re = pick('eds') || o.rows[0], rm = pick('maxt') || o.rows[o.rows.length - 1];
+    const gap = Math.max(4, re.S.sag - re.C.sag + 6);                                       // toprak teli asma noktası iletkenin üstünde (şematik)
+    const yMin = -(Math.max(rm.C.sag, rc.C.sag) + 3), yMax = gap + 2;
+    const X = (x) => ml + x / L * (W - ml - mr), Y = (y) => mt + (yMax - y) / (yMax - yMin) * (H - mt - mb);
+    const curve = (Hh, w, y0) => { const pts = []; for (let i = 0; i <= 60; i++) { const x = L * i / 60; const c = Hh / w; const y = S.method === 'par' ? -w * x * (L - x) / (2 * Hh) : c * (Math.cosh((x - L / 2) / c) - Math.cosh(L / (2 * c))); pts.push(X(x).toFixed(1) + ',' + Y(y0 + y).toFixed(1)); } return pts.join(' '); };
+    let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="font-family:Segoe UI,Arial;font-size:11px">`;
+    s += `<line x1="${X(0)}" x2="${X(0)}" y1="${Y(yMax)}" y2="${Y(yMin)}" stroke="#555" stroke-width="3"/><line x1="${X(L)}" x2="${X(L)}" y1="${Y(yMax)}" y2="${Y(yMin)}" stroke="#555" stroke-width="3"/>`;
+    s += `<polyline points="${curve(re.S.H, re.S.ld.wv, gap)}" fill="none" stroke="#7B3FA0" stroke-width="1.8"/>`;
+    [[rc, '#4C78A8', `${f(rc.c.t)} °C`], [re, '#2E8B57', `${f(re.c.t)} °C (EDS)`], [rm, '#D64541', `${f(rm.c.t)} °C`]].forEach(([r, c, t], i) => {
+      s += `<polyline points="${curve(r.C.H, r.C.ld.wv, 0)}" fill="none" stroke="${c}" stroke-width="2"/>`;
+      const xm = X(L / 2) + (i - 1) * 70; s += `<line x1="${xm}" x2="${xm}" y1="${Y(0)}" y2="${Y(-r.C.sag)}" stroke="${c}" stroke-dasharray="3 2"/><text x="${xm + 3}" y="${Y(-r.C.sag) + 14}" fill="${c}">${t}: ${f(r.C.sag, 2)} m</text>`;
+    });
+    s += `<text x="${X(L / 2)}" y="${Y(gap - re.S.sag) - 6}" text-anchor="middle" fill="#7B3FA0">toprak teli (EDS): sehim ${f(re.S.sag, 2)} m</text>`;
+    s += `<line x1="${X(0)}" x2="${X(L)}" y1="${H - 14}" y2="${H - 14}" stroke="#777"/><text x="${X(L / 2)}" y="${H - 18}" text-anchor="middle" fill="#33475B">L = ${f(L, 1)} m</text>`;
+    s += `<text x="${X(0) + 6}" y="${Y(0) - 5}" fill="#555">iletken asma noktası</text><text x="${X(0) + 6}" y="${Y(gap) - 5}" fill="#7B3FA0">toprak teli asma noktası (şematik)</text>`;
+    return s + `</svg>`;
+  }
+
+  /* ---------------- sonuçlar ---------------- */
+  const kp = (v, t, cls) => `<div class="kpi ${cls || ''}"><b>${v}</b><span>${t}</span></div>`;
+  function limTable(d, K, nm, side) {
+    return `<table><tr><th>${nm} – sınır</th><th class="r">t</th><th class="r">Rüzgâr</th><th class="r">Buz</th><th class="r">Sınır</th><th class="r">Gerçekleşen</th><th class="r">daN</th><th style="width:150px">Doluluk</th></tr>` +
+      d.lims.map((x) => { const u = x.util, cls = u > 1.0001 ? 'over' : u > 0.97 ? 'hi' : ''; return `<tr class="${x === d.gov && d.how === 'lim' ? 'gov' : ''}"><td>${esc(x.li.n)}${x === d.gov && d.how === 'lim' ? ' <b style="color:#C25E00">(belirleyici)</b>' : ''}</td><td class="r">${f(x.li.t)} °C</td><td class="r">${f(side === 'c' ? x.li.qc : x.li.qs, 1)}</td><td class="r">${f(x.li.ice, 1)}</td><td class="r">%${f(x.li.pct, 1)}</td><td class="r"><b>%${f(x.pctAct, 2)}</b></td><td class="r">${f(S.basis === 'T' ? x.T : x.H)}</td><td><div class="bar"><i class="${cls}" style="width:${Math.min(100, u * 100)}%"></i></div></td></tr>`; }).join('') + `</table>`;
+  }
+  function mainTable(o, cls) {
+    let h = `<table class="${cls || ''}"><tr><th rowspan="3">Kısaltma</th><th rowspan="3">Açıklama</th><th rowspan="2" class="c">Sıcaklık</th><th colspan="2" class="c">Rüzgâr basıncı</th><th colspan="2" class="c">Radyal buz</th><th colspan="2" class="c">Birim yük</th><th colspan="3" class="c">İletken</th><th colspan="3" class="c">Toprak teli</th></tr>` +
+      `<tr><th colspan="2" class="c">daN/m²</th><th colspan="2" class="c">mm</th><th colspan="2" class="c">daN/m</th><th colspan="2" class="c">Son çekme</th><th class="c">Sehim</th><th colspan="2" class="c">Son çekme</th><th class="c">Sehim</th></tr>` +
+      `<tr><th class="c">°C</th><th class="r">İlet.</th><th class="r">T.teli</th><th class="r">İlet.</th><th class="r">T.teli</th><th class="r">İlet.</th><th class="r">T.teli</th><th class="r">% UTS</th><th class="r">daN</th><th class="r">m</th><th class="r">% UTS</th><th class="r">daN</th><th class="r">m</th></tr>`;
+    o.rows.forEach((r) => {
+      const c = r.c;
+      h += `<tr class="${c.hl ? 'h-' + c.hl : ''}"><td>${esc(c.tag)}</td><td>${esc(c.n)}</td><td class="c">${f(c.t)}</td><td class="r">${c.qc ? f(c.qc, 1) : '–'}</td><td class="r">${c.qs ? f(c.qs, 1) : '–'}</td><td class="r">${c.ice ? f(c.ice, 1) : ''}</td><td class="r">${c.ice ? f(c.ice, 1) : ''}</td>` +
+        `<td class="r">${f(r.C.ld.wr, 3)}</td><td class="r">${f(r.S.ld.wr, 3)}</td><td class="r">${f(r.C.pct, 2)}</td><td class="r">${f(r.C.H)}</td><td class="r"><b>${f(r.C.sag, 2)}</b></td><td class="r">${f(r.S.pct, 2)}</td><td class="r">${f(r.S.H)}</td><td class="r"><b>${f(r.S.sag, 2)}</b></td></tr>`;
+    });
+    return h + `</table>`;
+  }
+  function tabSonuc() {
+    const o = OUT; if (!o.ok) return `<div class="res bad">${esc(o.err)}</div>`;
+    const mw = o.rows.find((r) => r.c.hl === 'mwt'), mt = o.rows.reduce((a, r) => (r.C.sag > a.C.sag ? r : a), o.rows[0]), cold = o.rows.reduce((a, r) => (r.C.H > a.C.H ? r : a), o.rows[0]);
+    let h = `<div class="kpis">${kp(f(o.L, 1) + ' m', o.rs ? 'eşdeğer açıklık (listeden)' : 'eşdeğer açıklık')}${kp(o.dc.how === 'forced' ? 'elle girilen' : esc(o.dc.gov.li.n), 'iletken – belirleyici sınır')}` +
+      kp(`%${f(o.sEDS.pct, 2)} · ${f(o.sEDS.H)} daN`, `iletken ${f(S.refT)} °C çekmesi`) + kp(`${f(mt.C.sag, 2)} m`, `en büyük sehim (${esc(mt.c.n)}, ${f(mt.c.t)} °C)`) +
+      kp(`${f(cold.C.H)} daN`, `en büyük çekme (${esc(cold.c.n)})`) + kp(o.bad ? o.bad + ' ✘' : 'tümü ✔', o.bad ? 'aşılan sınır' : 'tüm sınırlar sağlanıyor', o.bad ? 'bad' : 'ok') + `</div>`;
+    h += `<section class="card"><h3><span class="no">1</span>Sınır kontrolleri</h3><p class="aim"><b>Nasıl:</b> Her sınır halinde izin verilen çekmeden başlanıp referans hale (${f(S.refT)} °C, çıplak) geçilir; en küçük referans çekmeyi veren sınır belirleyicidir, çünkü o çekmeyle diğer bütün sınırlar da sağlanır.</p><div class="grid2"><div>${limTable(o.dc, S.cond, 'İletken', 'c')}</div><div>${limTable(o.ds, S.sw, 'Toprak teli', 's')}` +
+      (o.swInfo ? `<p class="note">Toprak teli ${f(S.refT)} °C sehimi = ${f(S.sw.ratio, 2)} × iletken sehimi = ${f(o.swInfo.target, 2)} m → çekme ${f(o.swInfo.Hk)} daN.${o.swInfo.conflict ? ' <b style="color:#A12622">Bu çekme gerilme sınırlarını aşıyor; sınırdan gelen çekme kullanıldı (sehim oranı sağlanamıyor).</b>' : ''}</p>` : (S.sw.mode === 'fix' ? `<p class="note">Toprak teli referans çekmesi elle girildi.</p>` : '')) + `</div></div></section>`;
+    h += `<section class="card"><h3><span class="no">2</span>Sehim ve gerilme tablosu (L = ${f(o.L, 1)} m)</h3><div class="scroll">${mainTable(o)}</div><p class="note">“Son çekme” yatay çekme H’dir (sünme sonrası, son elastisite modülüyle). Sehim, eş kotlu açıklık ortasında ve yük bileşkesi düzleminde ölçülür (rüzgârlı hallerde eğik). ${S.method === 'cat' ? 'Katener' : 'Parabol'} ile hesaplandı.</p><div class="btnrow noprint"><button class="btn" data-act="csv">CSV indir</button></div></section>`;
+    const cv = o.curve;
+    h += `<div class="grid2"><section class="card"><h3><span class="no">3</span>Çekme – sıcaklık (çıplak)</h3>${chart([{ name: 'İletken', c: '#4C78A8', pts: cv.map((p) => [p.t, p.C.H]) }, { name: 'Toprak teli', c: '#7B3FA0', pts: cv.map((p) => [p.t, p.S.H]) }], { xl: 'Sıcaklık (°C)', yl: 'Yatay çekme H (daN)', y0: 0, vlines: [{ x: +S.refT, t: 'EDS', c: '#2E8B57' }] })}</section>` +
+      `<section class="card"><h3><span class="no">4</span>Sehim – sıcaklık (çıplak)</h3>${chart([{ name: 'İletken', c: '#4C78A8', pts: cv.map((p) => [p.t, p.C.sag]) }, { name: 'Toprak teli', c: '#7B3FA0', pts: cv.map((p) => [p.t, p.S.sag]) }], { legend: 'br', xl: 'Sıcaklık (°C)', yl: 'Sehim (m)', vlines: [{ x: +S.refT, t: 'EDS', c: '#2E8B57' }] })}</section></div>`;
+    h += `<section class="card"><h3><span class="no">5</span>Açıklık profili</h3>${profile(o)}<p class="note">Eş kotlu açıklık; toprak telinin iletkene göre yüksekliği şematiktir (yalnız sehimler karşılaştırılır). Zemin açıklığı kontrolü için en büyük sehim (maks. sıcaklık) kullanılır.</p></section>`;
+    return h;
+  }
+
+  /* ---------------- montaj tablosu ---------------- */
+  function tabMontaj() {
+    const o = OUT; if (!o.ok) return `<div class="res bad">${esc(o.err)}</div>`;
+    const tb = (rows, nm) => `<table><tr><th>Sıcaklık</th><th class="r">Yatay çekme H (daN)</th>${o.spans.map((l) => `<th class="r">${f(l)} m</th>`).join('')}</tr>` +
+      rows.map((r) => `<tr><td>${f(r.t)} °C</td><td class="r">${f(r.H)}</td>${r.sags.map((v) => `<td class="r">${f(v, 2)}</td>`).join('')}</tr>`).join('') + `</table>`;
+    return `<section class="card"><h3>Montaj (germe) tablosu</h3><p class="aim"><b>Amaç:</b> Sahada teli çekerken, o anki hava sıcaklığında her açıklıkta okunması gereken sehimi vermek. Germe bölümünde yatay çekme her açıklıkta aynıdır (eşdeğer açıklık L = ${f(o.L, 1)} m ile bulunur); her açıklığın sehimi bu çekmeyle ayrı hesaplanır.</p>` +
+      `<div class="fields" style="max-width:760px">${txt('str.spans', 'Açıklıklar (m)', { ph: '200, 300, 400…' })}${txt('str.temps', 'Sıcaklıklar (°C)', { ph: '0, 10, 20…' })}</div>` +
+      `<p class="note">Tablolar son (sünme sonrası) değerlerdir. Yeni telde sünme henüz olmadığından montajda genelde bu sehimlerden biraz küçük sehim verilir (sıcaklık kaydırma yöntemi: tel tipine göre yaklaşık 10–25 °C daha düşük sıcaklığın satırı kullanılır); bu araç sünmeyi ayrıca hesaplamaz.</p></section>` +
+      `<section class="card"><h3>İletken – sehim (m)</h3><div class="scroll">${tb(o.strC)}</div></section><section class="card"><h3>Toprak teli – sehim (m)</h3><div class="scroll">${tb(o.strS)}</div></section>`;
+  }
+
+  /* ---------------- hesap adımları ---------------- */
+  function tabAdim() {
+    const o = OUT; if (!o.ok) return `<div class="res bad">${esc(o.err)}</div>`;
+    const K = S.cond, L = o.L, EA = K.E * K.A, wC = o.wC, ref = o.dc.Href, refT = +S.refT;
+    const mw = o.rows.find((r) => r.c.hl === 'mwt') || o.rows[0], mx = o.rows.find((r) => r.c.hl === 'maxt') || o.rows[o.rows.length - 1];
+    const c0 = ref / wC.wv, S1 = G.arcC(ref, wC.wv, L), S0 = S1 / ((1 + K.a * refT) * (1 + ref / EA));
+    const card = (n, t, aim, body) => `<section class="card"><h3><span class="no">${n}</span>${t}</h3><p class="aim"><b>Amaç:</b> ${aim}</p>${body}</section>`;
+    let h = '';
+    h += card(1, 'Birim ağırlık', 'Telin metre başına düşey yükünü bulmak (tel + gres + spacer + damper).',
+      `<div class="frm">kütle  m = ${f(K.wkg, 4)} (tel) + ${f(G.extrasKg(K), 3)} (ekler) = ${f(G.unitKg(K), 3)} kg/m
+ağırlık w = m · g / 10 = ${f(G.unitKg(K), 3)} × ${f(S.g, 5)} / 10 = <b>${f(wC.w0, 3)} daN/m</b></div>`);
+    if (mw.c.qc) h += card(2, 'Rüzgâr yükü ve bileşke', 'Rüzgâr basıncını tele metre başına yatay yük olarak çevirmek ve düşey yükle birleştirmek.',
+      `<div class="frm">rüzgâr yükü  w_h = q · D · Cd = ${f(mw.c.qc, 1)} daN/m² × ${f(K.D / 1000, 4)} m × ${f(K.cd, 2)} = ${f(mw.C.ld.wh, 3)} daN/m
+bileşke      w_r = √(w² + w_h²) = √(${f(wC.w0, 3)}² + ${f(mw.C.ld.wh, 3)}²) = <b>${f(mw.C.ld.wr, 3)} daN/m</b>
+(buz varsa: w_buz = ρ·π·b·(D + b)·g, rüzgâr alanı D + 2b)</div>`);
+    h += card(3, 'Katener: çekmeden sehime', 'Yatay çekme H ile telin eğrisini, sehimini ve boyunu bulmak.',
+      `<div class="frm">katener parametresi  c = H / w = ${f(ref)} / ${f(wC.wv, 3)} = ${f(c0, 1)} m
+sehim                f = c·(cosh(L/2c) − 1) = ${f(c0, 1)} × (cosh(${f(L / 2, 1)}/${f(c0, 1)}) − 1) = <b>${f(G.sagC(ref, wC.wv, L), 3)} m</b>
+parabol yaklaşımı    f ≈ w·L²/(8H) = ${f(wC.wv, 3)} × ${f(L, 1)}² / (8 × ${f(ref)}) = ${f(G.sagP(ref, wC.wv, L), 3)} m
+tel boyu             S = 2c·sinh(L/2c) = ${f(S1, 4)} m   (açıklıktan ${f((S1 - L) * 100, 1)} cm uzun)
+mesnet çekmesi       T = H·cosh(wL/2H) = ${f(G.tmaxC(ref, wC.wv, L))} daN</div>`);
+    h += card(4, 'Hal değişimi denklemi', 'Sıcaklık ya da yük değişince yeni çekmeyi bulmak. Telin gerilmesiz (0 °C, çekmesiz) boyu her halde aynıdır; ısıl genleşme ve elastik uzama düşülür.',
+      `<div class="frm">S₁ / [(1 + α·t₁)(1 + H₁/EA)] = S₂ / [(1 + α·t₂)(1 + H₂/EA)]
+
+referans hal: t₁ = ${f(refT)} °C, w₁ = ${f(wC.wv, 3)} daN/m, H₁ = ${f(ref)} daN
+EA = ${f(K.E)} × ${f(K.A, 2)} = ${f(EA)} daN,   α = ${f(K.a * 1e6, 2)}×10⁻⁶ 1/°C
+gerilmesiz boy  S₀ = ${f(S1, 4)} / [(1 + ${f(K.a * refT, 6)})(1 + ${f(ref / EA, 6)})] = ${f(S0, 4)} m
+
+→ ${esc(mw.c.n)} (${f(mw.c.t)} °C, w = ${f(mw.C.ld.wr, 3)}): H₂ deneme-yanılmayla <b>${f(mw.C.H)} daN</b> (%${f(mw.C.pct, 2)} UTS), sehim ${f(mw.C.sag, 2)} m
+→ ${esc(mx.c.n)} (${f(mx.c.t)} °C): H₂ = <b>${f(mx.C.H)} daN</b>, sehim <b>${f(mx.C.sag, 2)} m</b>
+
+Parabol (el hesabı) biçimi:
+H₂²·[H₂ − H₁ + w₁²L²EA/(24H₁²) + α·EA·(t₂ − t₁)] = w₂²L²EA/24</div>`);
+    h += card(5, 'Belirleyici sınır', 'Hangi gerilme sınırının referans çekmeyi belirlediğini göstermek.',
+      `<table><tr><th>Sınır</th><th class="r">İzin verilen çekme</th><th class="r">Referans hale (${f(refT)} °C) çevrilince</th></tr>${o.dc.lims.map((x) => `<tr class="${x === o.dc.gov ? 'gov' : ''}"><td>${esc(x.li.n)}</td><td class="r">%${f(x.li.pct, 1)} → ${f(x.Hall)} daN</td><td class="r">${f(x.Href)} daN</td></tr>`).join('')}</table><p class="note">En küçük değer seçilir: ${o.dc.how === 'forced' ? 'referans çekme elle girildiği için bu seçim kullanılmadı.' : `<b>${esc(o.dc.gov.li.n)}</b> → ${f(o.dc.gov.Href)} daN.`}</p>`);
+    return h;
+  }
+
+  /* ---------------- rapor (A4) ---------------- */
+  function tabRapor() {
+    const o = OUT; if (!o.ok) return `<div class="res bad">${esc(o.err)}</div>`;
+    const C = S.cond, W = S.sw, m = S.meta;
+    const pr = (n, u, a, b) => `<tr><td>${n}</td><td>${u}</td><td class="c blue">${a}</td><td class="c blue">${b}</td></tr>`;
+    let h = `<div class="noprint btnrow" style="margin:0 0 10px"><button class="btn p" data-act="print">Yazdır / PDF</button><span class="note">Tarayıcıda “PDF olarak kaydet”, kenar boşluğu “Yok”, ölçek %100.</span></div>`;
+    h += `<div class="sheet"><div class="hd"><div>${esc(m.project)}</div><div>DESIGN CALCULATION</div><div>${esc(m.doc)}</div></div><h2>SEHİM VE GERİLME HESABI – İLETKEN VE TOPRAK TELİ</h2>`;
+    h += `<table><tr><th style="width:38%"></th><th>Birim</th><th class="c">İLETKEN</th><th class="c">TOPRAK TELİ</th></tr>` +
+      pr('Standart', '', esc(C.std), esc(W.std)) + pr('Tanım', '', esc(C.name), esc(W.name)) + pr('Çap', 'mm', f(C.D, 2), f(W.D, 2)) + pr('Toplam kesit', 'mm²', f(C.A, 2), f(W.A, 2)) +
+      pr('Birim ağırlık (ekler dahil)', 'daN/m', f(o.wC.w0, 3), f(o.wS.w0, 3)) + pr('Son elastisite modülü', 'daN/mm²', f(C.E), f(W.E)) + pr('Isıl genleşme katsayısı', '1/°C', f(C.a * 1e6, 2) + ' × 10⁻⁶', f(W.a * 1e6, 2) + ' × 10⁻⁶') +
+      pr('Kopma yükü (UTS)', 'daN', f(C.UTS), f(W.UTS)) + `</table>`;
+    h += `<div class="two"><table><tr><th colspan="3">Gerilme sınırları</th></tr>${S.lims.map((l) => `<tr><td>${esc(l.n)}</td><td class="r">${f(l.t)} °C</td><td class="r">%${f(l.pct, 1)} UTS</td></tr>`).join('')}<tr><td>Eşdeğer açıklık</td><td></td><td class="r"><b>${f(o.L, 1)} m</b></td></tr><tr><td>Belirleyici (iletken)</td><td colspan="2" class="r">${o.dc.how === 'forced' ? 'elle girilen referans' : esc(o.dc.gov.li.n)}</td></tr></table>` +
+      `<table><tr><th colspan="2">Ek ağırlıklar (kg/m)</th></tr>${C.extras.map((e) => `<tr><td>İletken – ${esc(e.n)}</td><td class="r">${f(e.kgm, 3)}</td></tr>`).join('')}${W.extras.map((e) => `<tr><td>Toprak teli – ${esc(e.n)}</td><td class="r">${f(e.kgm, 3)}</td></tr>`).join('')}</table></div>`;
+    h += mainTable(o, '') + `<p style="font-size:8.5pt;margin:6px 0"><b>** Direk tasarımında kullanılacak en büyük sehim: ${f(Math.ceil(o.maxSag * 20) / 20, 2)} m</b> (${S.method === 'cat' ? 'katener' : 'parabol'}, son değerler, yatay çekme H).</p>`;
+    h += `<div class="ft">${esc(m.rev ? 'REV. ' + m.rev : '')}</div></div>`;
+    return h;
+  }
+
+  /* ---------------- çizim / olaylar ---------------- */
+  function renderChips() {
+    const o = OUT; let h = '';
+    if (!o.ok) h = `<span class="chip bad">${esc(o.err)}</span>`;
+    else h = `<span class="chip ${o.bad ? 'bad' : 'ok'}">${o.bad ? o.bad + ' sınır aşılıyor' : 'sınırlar sağlanıyor'}</span><span class="chip">L ${f(o.L, 1)} m · EDS %${f(o.sEDS.pct, 1)} · maks. sehim ${f(o.maxSag, 2)} m</span>`;
+    $('#chips').innerHTML = h;
+  }
+  const VIEWS = { girdi: tabGirdi, sonuc: tabSonuc, montaj: tabMontaj, adim: tabAdim, rapor: tabRapor };
+  function render(full) {
+    $('#tabs').innerHTML = TABS.map((t) => `<button class="${TAB === t[0] ? 'on' : ''}" data-tab="${t[0]}">${t[1]}</button>`).join('');
+    const v = $('#view'); v.className = 'tab on' + (TAB === 'rapor' ? ' rap' : '');
+    if (full !== false) v.innerHTML = VIEWS[TAB]();
+    if (TAB === 'girdi') girdiNotes();
+    renderChips();
+  }
+  function recalc(full) { OUT = G.compute(S); persist(); if (TAB === 'girdi' || TAB === 'montaj') { renderChips(); if (TAB === 'girdi') girdiNotes(); if (full) render(); else if (TAB === 'montaj') { const keep = document.activeElement && document.activeElement.dataset.k; render(); if (keep) { const el = document.querySelector(`[data-k="${keep}"]`); if (el) { el.focus(); const n = el.value.length; try { el.setSelectionRange(n, n); } catch (e) { /* */ } } } } } else render(); }
+  document.addEventListener('input', (e) => {
+    const t = e.target, k = t.dataset && t.dataset.k; if (!k) return;
+    let v = t.value;
+    if (t.dataset.num) { if (v === '' && /Hfix$/.test(k)) v = ''; else { v = parseFloat(v); if (!isFinite(v)) return; if (t.dataset.scale) v *= +t.dataset.scale; } }
+    set(S, k, v);
+    recalc(t.tagName === 'SELECT');
+  });
+  document.addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.dataset && t.dataset.preset) {
+      const side = t.dataset.preset, key = t.value; if (!key) return;
+      const w = key.startsWith('lib:') ? LIBW.find((x) => x.name === key.slice(4)) : G.WIRES[key];
+      if (w) { ['name', 'std', 'mat', 'D', 'strand', 'A', 'wkg', 'E', 'a', 'UTS'].forEach((p) => { if (w[p] != null) S[side][p] = w[p]; }); if (w.extras) S[side].extras = clone(w.extras); toast(`${w.name} değerleri yüklendi.`); }
+      recalc(true);
+    }
+    if (t.id === 'fileIn' && t.files[0]) { const rd = new FileReader(); rd.onload = () => { try { const d = JSON.parse(rd.result); if (!d.cond || !d.sw) throw 0; S = merge(clone(G.DEFAULTS), d); toast('Dosya açıldı.'); recalc(true); } catch (er) { toast('Dosya okunamadı: geçerli bir hesap dosyası değil.'); } }; rd.readAsText(t.files[0]); t.value = ''; }
+  });
+  document.addEventListener('click', (e) => {
+    const tb = e.target.closest('[data-tab]'); if (tb) { TAB = tb.dataset.tab; render(); window.scrollTo(0, 0); return; }
+    const a = e.target.closest('[data-act]'); if (!a) return;
+    const act = a.dataset.act, i = +a.dataset.i, side = a.dataset.side;
+    if (act === 'addx') S[side].extras.push({ n: 'Yeni ek', kgm: 0 });
+    if (act === 'delx') S[side].extras.splice(i, 1);
+    if (act === 'addlim') S.lims.push({ n: 'Yeni sınır', t: 0, qc: 0, qs: 0, ice: 0, pct: 30 });
+    if (act === 'dellim') S.lims.splice(i, 1);
+    if (act === 'addcase') S.cases.push({ tag: '', n: 'Bare', t: 0, qc: 0, qs: 0, ice: 0 });
+    if (act === 'delcase') S.cases.splice(i, 1);
+    if (act === 'savelib') { const K = S[side], w = { name: K.name || 'Tel', std: K.std, mat: K.mat, D: K.D, A: K.A, wkg: K.wkg, E: K.E, a: K.a, UTS: K.UTS, extras: clone(K.extras) }; LIBW = LIBW.filter((x) => x.name !== w.name).concat([w]); try { localStorage.setItem(LIB, JSON.stringify(LIBW)); } catch (er) { /* */ } toast(`“${w.name}” kütüphaneye kaydedildi (bu tarayıcıda).`); render(); return; }
+    if (act === 'csv') { csv(); return; }
+    if (act === 'print') { window.print(); return; }
+    recalc(true);
+  });
+  function csv() {
+    const o = OUT, rows = [['Kısaltma', 'Açıklama', 't °C', 'q iletken daN/m²', 'q t.teli daN/m²', 'buz mm', 'w iletken daN/m', 'w t.teli daN/m', 'iletken %UTS', 'iletken H daN', 'iletken sehim m', 't.teli %UTS', 't.teli H daN', 't.teli sehim m']]
+      .concat(o.rows.map((r) => [r.c.tag, r.c.n, r.c.t, r.c.qc, r.c.qs, r.c.ice, r.C.ld.wr.toFixed(3), r.S.ld.wr.toFixed(3), r.C.pct.toFixed(2), r.C.H.toFixed(0), r.C.sag.toFixed(2), r.S.pct.toFixed(2), r.S.H.toFixed(0), r.S.sag.toFixed(2)]));
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + rows.map((r) => r.map((x) => `"${String(x).replace(/"/g, '""')}"`).join(';')).join('\n')], { type: 'text/csv' })); a.download = 'sehim_gerilme.csv'; a.click();
+  }
+  $('#btnSave').addEventListener('click', async () => {
+    const name = 'sehim_gerilme_' + (S.cond.name || 'hat').replace(/[^\p{L}\p{N}\-]+/gu, '_') + '.json', data = JSON.stringify(S, null, 1);
+    if (window.showSaveFilePicker) { try { const h = await window.showSaveFilePicker({ suggestedName: name, types: [{ description: 'Hesap dosyası', accept: { 'application/json': ['.json'] } }] }); const w = await h.createWritable(); await w.write(data); await w.close(); toast('Dosyaya kaydedildi.'); return; } catch (er) { if (er && er.name === 'AbortError') return; } }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = name; a.click(); toast('Dosya İndirilenler klasörüne indirildi.');
+  });
+  $('#btnOpen').addEventListener('click', () => $('#fileIn').click());
+  $('#btnReset').addEventListener('click', () => { if (!confirm('Girdiler XA-DESIGN-R3 örnek değerlerine dönsün mü? Mevcut girdiler silinir (önce dosyaya kaydedebilirsiniz).')) return; S = clone(G.DEFAULTS); recalc(true); toast('Örnek değerler yüklendi.'); });
+  $('#btnPrint').addEventListener('click', () => { TAB = 'rapor'; render(); setTimeout(() => window.print(), 200); });
+  OUT = G.compute(S); render();
+  window.__S = () => S; window.__OUT = () => OUT;
+})();
+
+</script>
+</body>
+</html>
