@@ -958,12 +958,25 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
     return res;
   }
 
+  // taramada kullanılmayacak özel ACSR'ler: 120 mm² üstünde x/1 ve çelik/Al > 0,3
+  function filterWires(p, wires) {
+    return p.noSingleSteel ? wires.filter((w) => !(w.fam.startsWith('ACSR') && ((w.nSt === 1 && w.A > 120) || (w.Ast && w.Aal && w.Ast / w.Aal > 0.3)))) : wires;
+  }
+
+  // sabit gerilim/devre/demet için tüm iletkenler: maliyet eğrisi, en uygun (min toplam) ve teknik olarak yeterli en küçük
+  function sweep(p, d0, wires) {
+    const list = wires.map((w) => evaluate(p, Object.assign({}, d0, { w }))).sort((a, b) => a.d.w.Aal - b.d.w.Aal);
+    let best = null, small = null;
+    for (const r of list) if (!r.fail) { if (!best || r.total < best.total) best = r; if (!small) small = r; }
+    return { list, best, small };
+  }
+
   // ---------- alternatif taraması ----------
   // her (gerilim, devre, demet) için: uygun en küçük iletken ve toplam maliyeti en düşük (ekonomik) iletken
   function alternatives(p, wires) {
     const out = [];
     const Pl = (p.P * (1 + p.growth / 100)) / (1 - p.trR / 100), S = Pl / p.pf;
-    if (p.noSingleSteel) wires = wires.filter((w) => !(w.fam.startsWith('ACSR') && ((w.nSt === 1 && w.A > 120) || (w.Ast && w.Aal && w.Ast / w.Aal > 0.3))));
+    wires = filterWires(p, wires);
     const byAmp = (Tc) => wires.map((w) => ({ w, a: ampacity(w, p.Tmax, Tc, p).I }));
     const ampN = byAmp(p.Tc), ampE = byAmp(p.TcE);
     for (const V of p.volts) {
@@ -1018,7 +1031,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
     return lo;
   }
 
-  const API = { VOLTS, DEF, gmrK, alpha20, rac, heat, ampacity, condTemp, lineParams, flow, run, corona, airDensity, stClair, still, evaluate, alternatives, byVoltage, maxPowerDV, cabs };
+  const API = { VOLTS, DEF, gmrK, alpha20, rac, heat, ampacity, condTemp, lineParams, flow, run, corona, airDensity, stClair, still, evaluate, alternatives, byVoltage, filterWires, sweep, maxPowerDV, cabs };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.LINE = API;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -1082,11 +1095,11 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
   const wireSel = (id, sel) => `<div class="wsel"><input type="search" class="wq" data-for="${id}" placeholder="ara: hawk, 240…"><select id="${id}" data-w="${id}">${wireOptions(sel)}</select></div>`;
 
   // ---------- sekmeler ----------
-  const TABS = [['girdi', '1 · Girdiler'], ['anlat', '2 · Güç taşıma kapasitesi (anlatım)'], ['secenek', '3 · Gerilim seviyelerine göre seçenekler'], ['tasarim', '4 · Seçilen tasarım']];
+  const TABS = [['girdi', '1 · Girdiler'], ['anlat', '2 · Güç taşıma kapasitesi (anlatım)'], ['secenek', '3 · Gerilim seviyelerine göre seçenekler'], ['tasarim', '4 · Tasarımım (seçiminiz)'], ['opt', '5 · Optimizasyon']];
   function render() {
     document.getElementById('tabs').innerHTML = TABS.map(([k, t]) => `<button data-tab="${k}" class="${ui.tab === k ? 'on' : ''}">${t}</button>`).join('');
     const v = document.getElementById('view');
-    v.innerHTML = { girdi: tabGirdi, anlat: tabAnlat, secenek: tabSecenek, tasarim: tabTasarim }[ui.tab]();
+    v.innerHTML = { girdi: tabGirdi, anlat: tabAnlat, secenek: tabSecenek, tasarim: tabTasarim, opt: tabOpt }[ui.tab]();
     chips();
   }
   function chips() {
@@ -1109,7 +1122,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
     const d = demand();
     const famList = [...groups.keys()].map((k) => { const [fam, std] = k.split(' – '); const key = fam + '|' + std; return `<label class="f chk" style="grid-column:auto"><input type="checkbox" data-fam="${esc(key)}"${p.fams.includes(key) ? ' checked' : ''}> ${esc(k)} <span class="note">(${groups.get(k).length})</span></label>`; }).join('');
     return `
-    <div class="aim">Önce taşınacak gücü ve hattın uzunluğunu girin. Program her gerilim seviyesi (33 … 500 kV) için tek/çift devre ve tekli/ikili/üçlü/dörtlü demet seçeneklerini Hasçelik kataloğundaki iletkenlerle tarar; akım kapasitesi, gerilim düşümü, korona ve kayıpları hesaplar. Açıklamalar <b>2. sekmede</b>, sonuçlar <b>3. sekmede</b>.</div>
+    <div class="aim">Önce taşınacak gücü ve hattın uzunluğunu girin. Program her gerilim seviyesi (33 … 500 kV) için tek/çift devre ve tekli/ikili/üçlü/dörtlü demet seçeneklerini Hasçelik kataloğundaki iletkenlerle tarar; akım kapasitesi, gerilim düşümü, korona ve kayıpları hesaplar. Açıklamalar <b>2. sekmede</b>, gerilim karşılaştırması <b>3. sekmede</b>. <b>4. sekmede</b> enerji ihtiyacına göre gerilimi, devre sayısını, demeti ve iletkeni siz seçersiniz; <b>5. sekmede</b> optimizasyon bu seçimden başlar.</div>
     <div class="igrid">
       <div class="card"><h3><span class="no">1</span>Talep (yük)</h3><div class="fields">
         ${fld('P', 'İletilecek güç (yükün çektiği aktif güç)', 'MW', { big: true, w2: true })}
@@ -1441,6 +1454,17 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
       <div class="f"><label>Demet aralığı mm</label><input type="number" data-sel="sp" value="${d.sp}"${d.n > 1 ? '' : ' disabled'}></div>
       <div class="f"><label>Deq m</label><input type="number" step="0.1" data-sel="deq" value="${d.deq}"></div>
       <button class="btn" data-act="selReset" title="Demet aralığı ve Deq'i gerilim tablosundaki değerlere döndürür">tablo değerleri</button></div>`;
+    // seçim yardımı: gereken akım ve bu düzende teknik olarak yeterli en küçük iletken
+    const dm = demand(), Sva = dm.Pl / p.pf, Ic = (Sva * 1000) / (Math.sqrt(3) * d.V.Un * d.nc), IcN1 = p.n1 && d.nc > 1 ? (Sva * 1000) / (Math.sqrt(3) * d.V.Un) : null;
+    const sw = sweepSel();
+    const guide = `<div class="card"><h3>Önce siz seçin</h3><div class="txt">
+      <p>Enerji ihtiyacına göre gerilimi, devre sayısını, demeti ve iletkeni yukarıdan seçin; program seçiminizi bütün kriterlere göre kontrol eder. Ardından <b>5. sekmede</b> optimizasyon bu seçimden başlar.</p>
+      <div class="frm">Hattın taşıyacağı güç: ${f(dm.Pl, 2)} MW / cosφ ${f(p.pf, 2)} = ${f(Sva, 1)} MVA
+Devre akımı = S / (√3 · U · devre) = ${f(Sva, 1)} / (√3 × ${d.V.Un} × ${d.nc}) = <b>${f(Ic, 0)} A</b>  →  alt-iletken başına ${f(Ic / d.n, 0)} A (${d.n}× demet)${IcN1 ? `
+N-1 (tek devre tüm yükte): ${f(IcN1, 0)} A  →  alt-iletken başına ${f(IcN1 / d.n, 0)} A (acil ${p.TcE} °C)` : ''}
+Seçtiğiniz ${esc(w.name)}: ${p.Tmax} °C ortamda ${f(r.amp.I, 0)} A (${p.Tc} °C) / ${f(r.ampE.I, 0)} A (${p.TcE} °C)</div>
+      ${sw.small ? `<p>Bu gerilim, devre ve demet için <b>teknik olarak yeterli en küçük iletken</b>: <b>${esc(sw.small.d.w.name)}</b> (Al ${f(sw.small.d.w.Aal, 0)} mm², belirleyici: ${govTxt(sw.small)}). ${sw.small.d.w.id === w.id ? '' : `<button class="btn" data-act="useSmall">bunu seç</button>`}</p>` : `<div class="res bad">Bu gerilim, devre ve demet ile katalogda teknik olarak yeterli iletken yok: devre veya demet sayısını artırın ya da gerilimi yükseltin.</div>`}
+      <div class="btnrow"><button class="btn p" data-act="goOpt">Seçimim tamam → 5 · Optimizasyon</button></div></div></div>`;
     const kp = (t, v, cls) => `<div class="kpi ${cls || ''}"><span>${t}</span><b>${v}</b></div>`;
     const ck = (k) => r.checks.find((c) => c.key === k);
     const kpis = `<div class="kpis">
@@ -1513,14 +1537,125 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
       <tr><td>Kayıpların bugünkü değeri</td><td class="r">${M(r.lossPV)} M USD</td></tr>
       <tr class="tot"><td>Toplam</td><td class="r">${M(r.total)} M USD</td></tr></tbody></table>
       <div class="note">Göstergesel. Trafo merkezi trafoları, arazi/kamulaştırma ve reaktif kompanzasyon dahil değildir.</div>`;
-    return ctl + kpis + `<div class="grid2">
-      <div class="card"><h3>Hat şablonu</h3>${tmpl}</div>
+    return ctl + kpis + guide + `<div class="grid2">
       <div class="card"><h3>Kontroller</h3>${checks}</div>
+      <div class="card"><h3>Hat şablonu</h3>${tmpl}</div>
       <div class="card"><h3>Kayıp dengesi ve enerji</h3>${lossT}</div>
       <div class="card"><h3>Akım kapasitesi ve korona</h3>${th}</div>
       <div class="card"><h3>Elektriksel parametreler</h3>${par}</div>
-      <div class="card"><h3>Maliyet (bilgi – optimizasyon sonraki adım)</h3>${cost}</div></div>
+      <div class="card"><h3>Maliyet (göstergesel – ayrıntı 5. sekmede)</h3>${cost}</div></div>
       <div class="card"><h3>Yük akışı</h3>${flowT}</div>`;
+  }
+
+  // ---------- 5 · Optimizasyon ----------
+  let swKey = '', swCache = null;
+  const scanWires = () => E.filterWires(p, CAT.filter((w) => p.fams.includes(w.fam + '|' + w.std)));
+  function sweepSel() {
+    const d = selDesign(), k = JSON.stringify([p, d.V.Un, d.nc, d.n, d.sp, d.deq, d.w.id]);
+    if (k !== swKey) {
+      swKey = k;
+      let ws = scanWires(); if (!ws.includes(d.w)) ws = ws.concat([d.w]);
+      swCache = E.sweep(p, { V: d.V, nc: d.nc, n: d.n, sp: d.sp, deq: d.deq }, ws);
+    }
+    return swCache;
+  }
+  let chartPts = [];
+  function chartSweep(S, selId) {
+    const L = S.list; if (!L.length) return '';
+    const Wd = 980, H = 340, m = { l: 62, r: 96, t: 18, b: 46 };
+    const ok = L.filter((r) => !r.fail);
+    const xmin = L[0].d.w.Aal, xmax = L[L.length - 1].d.w.Aal;
+    const tmin = ok.length ? Math.min(...ok.map((r) => r.total)) : Math.min(...L.map((r) => r.total));
+    const ymax = Math.max(...(ok.length ? ok : L).map((r) => Math.max(r.capex, r.total))) * 1.08;
+    const yTop = Math.min(ymax, tmin * 2.2);
+    const X = (v) => m.l + ((v - xmin) / (xmax - xmin || 1)) * (Wd - m.l - m.r), Y = (v) => m.t + (1 - Math.min(v, yTop * 1.5) / yTop) * (H - m.t - m.b);
+    const C = { cap: '#2a78d6', loss: '#eb6834', tot: '#1baf7a' };
+    const line = (key, col, dash) => `<path d="${L.map((r, i) => (i ? 'L' : 'M') + X(r.d.w.Aal).toFixed(1) + ' ' + Y(r[key]).toFixed(1)).join('')}" fill="none" stroke="${col}" stroke-width="2"${dash ? ' stroke-dasharray="6 4"' : ''} stroke-linejoin="round" clip-path="url(#cp)"/>`;
+    // teknik olarak yetersiz bölgeler (gri bant)
+    let bands = '';
+    L.forEach((r, i) => {
+      if (!r.fail) return;
+      const x0 = i ? (X(L[i - 1].d.w.Aal) + X(r.d.w.Aal)) / 2 : m.l, x1 = i < L.length - 1 ? (X(L[i + 1].d.w.Aal) + X(r.d.w.Aal)) / 2 : Wd - m.r;
+      bands += `<rect x="${x0.toFixed(1)}" y="${m.t}" width="${Math.max(0, x1 - x0).toFixed(1)}" height="${H - m.t - m.b}" fill="#E9ECF0"/>`;
+    });
+    const firstOk = L.findIndex((r) => !r.fail);
+    let grid = '';
+    const step = Math.pow(10, Math.floor(Math.log10(yTop / 4))), ys = [1, 2, 2.5, 5, 10].map((k) => k * step).find((s) => yTop / s <= 6);
+    for (let v = 0; v <= yTop; v += ys) grid += `<line x1="${m.l}" x2="${Wd - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E7EBF0"/><text x="${m.l - 6}" y="${Y(v) + 4}" font-size="11" text-anchor="end" fill="#5B6B7B">${f(v / 1e6, 1)}</text>`;
+    const xs = Math.pow(10, Math.floor(Math.log10((xmax - xmin) / 5))) * ((xmax - xmin) / Math.pow(10, Math.floor(Math.log10((xmax - xmin) / 5))) > 25 ? 5 : 2);
+    for (let v = Math.ceil(xmin / xs) * xs; v <= xmax; v += xs) grid += `<line x1="${X(v)}" x2="${X(v)}" y1="${H - m.b}" y2="${H - m.b + 4}" stroke="#9AA4AE"/><text x="${X(v)}" y="${H - m.b + 17}" font-size="11" text-anchor="middle" fill="#5B6B7B">${f(v, 0)}</text>`;
+    const last = L[L.length - 1];
+    // sağ uç etiketleri: üst üste binmesinler diye en az 14 px aralık
+    const ly = {}; [['total'], ['capex'], ['lossPV']].map(([k]) => ({ k, y: Y(last[k]) })).sort((a, b) => a.y - b.y).forEach((o, i, a) => { ly[o.k] = i && o.y - ly[a[i - 1].k] < 14 ? ly[a[i - 1].k] + 14 : o.y; });
+    const lab = (key, txt, col) => `<line x1="${Wd - m.r + 6}" x2="${Wd - m.r + 18}" y1="${ly[key]}" y2="${ly[key]}" stroke="${col}" stroke-width="2"/><text x="${Wd - m.r + 22}" y="${ly[key] + 4}" font-size="11.5" fill="#1C2733">${txt}</text>`;
+    const mk = (r, txt, fill) => r ? `<circle cx="${X(r.d.w.Aal)}" cy="${Y(r.total)}" r="7" fill="${fill}" stroke="#fff" stroke-width="2"/><circle cx="${X(r.d.w.Aal)}" cy="${Y(r.total)}" r="9" fill="none" stroke="#1C2733" stroke-width="1.5"/><text x="${X(r.d.w.Aal)}" y="${Y(r.total) - 14}" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2733">${txt}</text>` : '';
+    const me = L.find((r) => r.d.w.id === selId);
+    chartPts = L.map((r) => ({ x: X(r.d.w.Aal), r }));
+    const hits = L.map((r, i) => { const x0 = i ? (X(L[i - 1].d.w.Aal) + X(r.d.w.Aal)) / 2 : m.l, x1 = i < L.length - 1 ? (X(L[i + 1].d.w.Aal) + X(r.d.w.Aal)) / 2 : Wd - m.r; return `<rect data-cp="${i}" x="${x0}" y="${m.t}" width="${Math.max(1, x1 - x0)}" height="${H - m.t - m.b}" fill="transparent"/>`; }).join('');
+    return `<div class="legend" style="display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;margin:2px 0 6px">
+        <span><svg width="22" height="10"><line x1="0" x2="22" y1="5" y2="5" stroke="${C.cap}" stroke-width="2"/></svg> Yatırım</span>
+        <span><svg width="22" height="10"><line x1="0" x2="22" y1="5" y2="5" stroke="${C.loss}" stroke-width="2" stroke-dasharray="6 4"/></svg> Kayıpların bugünkü değeri</span>
+        <span><svg width="22" height="10"><line x1="0" x2="22" y1="5" y2="5" stroke="${C.tot}" stroke-width="2"/></svg> Toplam</span>
+        <span><svg width="16" height="10"><rect width="16" height="10" fill="#E9ECF0"/></svg> teknik olarak yetersiz iletkenler</span></div>
+      <div class="scroll" style="position:relative"><svg id="swChart" viewBox="0 0 ${Wd} ${H}" width="100%" style="max-width:${Wd}px;display:block"><defs><clipPath id="cp"><rect x="${m.l}" y="${m.t}" width="${Wd - m.l - m.r}" height="${H - m.t - m.b}"/></clipPath></defs>
+        <rect width="${Wd}" height="${H}" fill="#fff"/>${bands}${grid}
+        <line x1="${m.l}" x2="${Wd - m.r}" y1="${H - m.b}" y2="${H - m.b}" stroke="#9AA4AE"/>
+        ${firstOk > 0 ? `<text x="${(m.l + X(L[firstOk].d.w.Aal)) / 2}" y="${m.t + 16}" font-size="11.5" text-anchor="middle" fill="#5B6B7B">yetersiz</text>` : ''}
+        ${line('capex', C.cap)}${line('lossPV', C.loss, true)}${line('total', C.tot)}
+        ${lab('capex', 'Yatırım', C.cap)}${lab('lossPV', 'Kayıp BD', C.loss)}${lab('total', 'Toplam', C.tot)}
+        <line id="swX" x1="0" x2="0" y1="${m.t}" y2="${H - m.b}" stroke="#5B6B7B" stroke-dasharray="3 3" visibility="hidden"/>
+        ${mk(me, 'sizin', '#fff')}${mk(S.best && S.best !== me ? S.best : null, 'optimum', C.tot)}
+        <text x="${(m.l + Wd - m.r) / 2}" y="${H - 8}" font-size="12" text-anchor="middle" fill="#33475B">Faz alt-iletkeninin alüminyum kesiti (mm²)</text>
+        <text transform="translate(14 ${(m.t + H - m.b) / 2}) rotate(-90)" font-size="12" text-anchor="middle" fill="#33475B">M USD (bugünkü değer)</text>
+        ${hits}</svg><div id="swTip" style="position:absolute;display:none;pointer-events:none;background:#1C2733;color:#fff;border-radius:6px;padding:6px 9px;font-size:12px;line-height:1.45;white-space:nowrap;z-index:5"></div></div>`;
+  }
+  function tabOpt() {
+    const d = selDesign(), mine = E.evaluate(p, d), S = sweepSel(), A = alts();
+    let bV = null, bAll = null;
+    for (const a of A) if (a.best) { if (a.V.Un === d.V.Un && (!bV || a.best.total < bV.total)) bV = a.best; if (!bAll || a.best.total < bAll.total) bAll = a.best; }
+    const cfg = (r) => `${r.d.V.Un} kV · ${CN[r.d.nc]} · ${r.d.n}× ${esc(r.d.w.name)}`;
+    const row = (t, r, adopt) => {
+      if (!r) return `<tr class="no"><td>${t}</td><td colspan="9">teknik olarak yeterli seçenek yok</td></tr>`;
+      const dlt = r.total - mine.total, same = r.d.w.id === d.w.id && r.d.V.Un === d.V.Un && r.d.nc === d.nc && r.d.n === d.n;
+      return `<tr${adopt ? '' : ' class="best"'}><td>${t}</td><td><b>${cfg(r)}</b></td><td class="r">${f(r.d.w.Aal, 0)}</td><td class="r">${M(r.capex)}</td><td class="r">${M(r.lossPV)}</td><td class="r"><b>${M(r.total)}</b></td>
+        <td class="r">${pc(r.lossAvgPct, 2)}</td><td class="r">${adopt ? (same ? '–' : `<b>${dlt < 0 ? '−' : '+'}${M(Math.abs(dlt))}</b> (${dlt < 0 ? '−' : '+'}%${f((Math.abs(dlt) / mine.total) * 100, 1)})`) : '–'}</td>
+        <td>${r.fail ? `<span class="st fail">uygun değil</span><div class="note">${failTxt(r)}</div>` : stTag('ok')}</td>
+        <td>${adopt && !same ? `<button class="btn" data-adopt="${r.d.V.Un}|${r.d.nc}|${r.d.n}|${r.d.w.id}">tasarımım yap</button>` : ''}</td></tr>`;
+    };
+    // enerji fiyatı duyarlılığı (sizin gerilim/devre/demetinizde)
+    const sens = [0.5, 1, 1.5, 2].map((k) => {
+      const q = Object.assign({}, p, { price: p.price * k });
+      let ws = scanWires(); if (!ws.includes(d.w)) ws = ws.concat([d.w]);
+      const b = E.sweep(q, { V: d.V, nc: d.nc, n: d.n, sp: d.sp, deq: d.deq }, ws).best;
+      return `<tr${k === 1 ? ' class="best"' : ''}><td class="r">${f(p.price * k, 0)} USD/MWh</td><td>${b ? esc(b.d.w.name) + ` <span class="note">(Al ${f(b.d.w.Aal, 0)} mm²)</span>` : '–'}</td><td class="r">${b ? M(b.total) : '–'}</td><td class="r">${b ? pc(b.lossAvgPct, 2) : '–'}</td></tr>`;
+    }).join('');
+    const vi = p.volts.indexOf(d.V);
+    const econ = `<div class="fields">
+        ${fld('price', 'Enerji fiyatı (kayıp maliyeti)', 'USD/MWh')}${fld('years', 'Değerlendirme süresi', 'yıl')}
+        ${fld('disc', 'İskonto oranı', '%')}${fld('condPrice', 'İletken fiyatı', 'USD/ton')}
+        ${fld('towerPerT', 'Ağır iletkenin direk/temel etkisi', 'USD/t iletken')}${fld('dcFactor', 'Çift devre hat katsayısı', '× tek devre', { step: 0.05 })}
+        <div class="f"><label>${d.V.Un} kV hat maliyeti (tek devre, iletken hariç)<span class="u">USD/km</span></label><input type="number" data-v="${vi}|line" value="${d.V.line}"></div>
+        <div class="f"><label>${d.V.Un} kV hat fideri (uç başına)<span class="u">USD</span></label><input type="number" data-v="${vi}|bay" value="${d.V.bay}"></div>
+        ${hint('Bu değerler kaba başlangıç değerleridir; kendi birim fiyatlarınızı girince optimum anında yeniden hesaplanır. Toplam = yatırım + kayıpların bugünkü değeri.')}</div>`;
+    const tbl = `<details><summary class="note" style="cursor:pointer">Eğrinin tablo hâli (${S.list.length} iletken)</summary><div class="scroll" style="max-height:340px"><table><thead><tr><th>İletken</th><th class="r">Al mm²</th><th class="r">Yatırım M USD</th><th class="r">Kayıp BD M USD</th><th class="r">Toplam M USD</th><th class="r">Ortalama kayıp</th><th>Durum</th></tr></thead><tbody>
+      ${S.list.map((r) => `<tr${r === S.best ? ' class="best"' : r.fail ? ' class="no"' : ''}><td>${esc(r.d.w.name)}${r.d.w.id === d.w.id ? ' <b>(sizin)</b>' : ''}</td><td class="r">${f(r.d.w.Aal, 0)}</td><td class="r">${M(r.capex)}</td><td class="r">${M(r.lossPV)}</td><td class="r">${M(r.total)}</td><td class="r">${pc(r.lossAvgPct, 2)}</td><td>${r.fail ? 'yetersiz: ' + failTxt(r) : 'uygun'}</td></tr>`).join('')}</tbody></table></div></details>`;
+    return `
+    <div class="aim">Başlangıç noktası <b>sizin tasarımınız</b>: ${cfg(mine)} (${mine.fail ? '<b>teknik olarak yetersiz</b> – ' + failTxt(mine) : 'teknik olarak yeterli'}). Optimizasyon yalnız teknik olarak yeterli seçenekler arasında, <b>yatırım + ${p.years} yıllık kayıpların bugünkü değeri</b> en düşük olanı arar. Tasarımı 4. sekmede değiştirebilirsiniz.</div>
+    <div class="card"><h3>Sizin tasarımınız ve optimum</h3>
+      <div class="scroll"><table><thead><tr><th>Kapsam</th><th>Düzen</th><th class="r">Al mm²</th><th class="r">Yatırım M USD</th><th class="r">Kayıp BD M USD</th><th class="r">Toplam M USD</th><th class="r">Ortalama kayıp</th><th class="r">Sizin tasarıma göre fark</th><th>Teknik durum</th><th></th></tr></thead><tbody>
+        ${row('Sizin tasarımınız', mine, false)}
+        ${row('1) Aynı gerilim, devre ve demet – en uygun iletken', S.best, true)}
+        ${row(`2) Aynı gerilim (${d.V.Un} kV) – en uygun devre, demet ve iletken`, bV, true)}
+        ${row('3) Tüm gerilim seviyeleri – en uygun', bAll, true)}</tbody></table></div>
+      <div class="note">2) ve 3) satırları gerilim tablosundaki demet seçeneklerini ve taramadaki iletken ailelerini kullanır (1. sekme). N-1 ${p.n1 ? 'açık: tek devreler elenir' : 'kapalı'}.</div></div>
+    <div class="card"><h3>İletken kesiti – maliyet eğrisi (${d.V.Un} kV · ${CN[d.nc]} · ${d.n}× demet)</h3>
+      <div class="txt"><p>Kalın iletken yatırımı artırır (iletken + daha ağır direk/temel) ama direnci, dolayısıyla kayıpları düşürür. Toplam maliyetin en düşük olduğu kesit <b>ekonomik kesittir</b> (Kelvin yasası). Sol taraftaki gri bölgedeki iletkenler teknik olarak yetersizdir ve optimizasyona girmez.</p></div>
+      ${chartSweep(S, d.w.id)}${tbl}</div>
+    <div class="grid2">
+      <div class="card"><h3>Ekonomik girdiler</h3>${econ}</div>
+      <div class="card"><h3>Enerji fiyatı duyarlılığı (${d.V.Un} kV · ${CN[d.nc]} · ${d.n}× demet)</h3>
+        <table><thead><tr><th class="r">Enerji fiyatı</th><th>Optimum iletken</th><th class="r">Toplam M USD</th><th class="r">Ortalama kayıp</th></tr></thead><tbody>${sens}</tbody></table>
+        <div class="note">Enerji pahalılaştıkça ekonomik kesit büyür: kayıp maliyeti, ek iletken yatırımından daha ağır basar.</div></div></div>`;
   }
 
   // ---------- olaylar ----------
@@ -1546,9 +1681,25 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
     else return;
     save(); render();
   });
+  // eğri üzerinde gezinme: dikey çizgi + açıklama kutusu
+  view.addEventListener('mouseover', (e) => {
+    const h = e.target.closest('[data-cp]'), tip = document.getElementById('swTip'), ln = document.getElementById('swX');
+    if (!tip) return;
+    if (!h) { tip.style.display = 'none'; if (ln) ln.setAttribute('visibility', 'hidden'); return; }
+    const pt = chartPts[+h.dataset.cp]; if (!pt) return;
+    const r = pt.r, svg = document.getElementById('swChart'), k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+    ln.setAttribute('x1', pt.x); ln.setAttribute('x2', pt.x); ln.setAttribute('visibility', 'visible');
+    tip.innerHTML = `<b>${esc(r.d.w.name)}</b> · Al ${f(r.d.w.Aal, 0)} mm²<br>Yatırım ${M(r.capex)} · Kayıp BD ${M(r.lossPV)} M USD<br><b>Toplam ${M(r.total)} M USD</b> · ortalama kayıp ${pc(r.lossAvgPct, 2)}<br>${r.fail ? 'teknik olarak yetersiz: ' + failTxt(r) : 'teknik olarak yeterli'}`;
+    tip.style.display = 'block';
+    const left = pt.x * k + 14, wrap = svg.parentElement.getBoundingClientRect().width;
+    tip.style.left = (left + tip.offsetWidth > wrap ? pt.x * k - tip.offsetWidth - 14 : left) + 'px'; tip.style.top = '24px';
+  });
   view.addEventListener('click', (e) => {
-    const x = e.target.closest('[data-exp],[data-act],[data-pick]');
+    const x = e.target.closest('[data-exp],[data-act],[data-pick],[data-adopt]');
     if (!x) return;
+    if (x.dataset.adopt) { const [Un, nc, n, wid] = x.dataset.adopt.split('|'); ui.sel = { Un: +Un, nc: +nc, n: +n, wid }; save(); render(); toast('Tasarımınız güncellendi.'); return; }
+    if (x.dataset.act === 'useSmall') { const s = sweepSel(); if (s.small) ui.sel.wid = s.small.d.w.id; save(); render(); return; }
+    if (x.dataset.act === 'goOpt') { ui.tab = 'opt'; save(); render(); window.scrollTo(0, 0); return; }
     if (x.dataset.exp) { ui.open[x.dataset.exp] = !ui.open[x.dataset.exp]; render(); return; }
     if (x.dataset.act === 'voltReset') { p.volts = clone(E.DEF.volts); save(); render(); return; }
     if (x.dataset.act === 'selReset') { delete ui.sel.sp; delete ui.sel.deq; save(); render(); return; }
