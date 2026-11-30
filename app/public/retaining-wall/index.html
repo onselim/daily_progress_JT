@@ -2481,7 +2481,7 @@ I18N.addText("ku", "0|Amûra hesabê dîwarê piştgir\n1|Cureyê dîwar\n2|T �
       if (/itki/.test(n)) return ep.soil ? ep.soil.y : Hv / 3; return gm.H / 2;
     };
     const xOfH = (n) => { if (/^Gövde/.test(n)) return cS.x; if (/^Taban/.test(n)) return cB.x; if (/^Dolgu/.test(n)) return cH ? cH.x : gm.B; if (/^Diş/.test(n)) return cK ? cK.x : gm.B / 2; return null; };
-    const zOff = (i) => zc + ((i % 3) - 1) * 0.18 * len;
+    const zOff = () => zc;      // 1 m dilimin bileşkeleri dilim ortasında (z = 0,5 m); okları z'de kaydırmak yanlış bir dışmerkezlik izlenimi verir
     let iv = 0;
     all.forEach((f) => {
       const val = f.t === 'V' ? f.v : f.h; if (!val || Math.abs(val) < 1e-6) return;
@@ -2497,12 +2497,12 @@ I18N.addText("ku", "0|Amûra hesabê dîwarê piştgir\n1|Cureyê dîwar\n2|T �
       }
       iv++;
     });
-    if (U) { const L = U.v * kf; arrows.push({ kind: 'res', tail: [U.x, -L - 0.05, zc + 0.2], vec: [0, L, 0], col: COL.water, label: `U = ${fm(U.v)}` }); list.push({ n: U.n || 'Su kaldırması U', v: U.v, dir: '↑', at: `x = ${fm(U.x, 2)} m`, col: COL.water, kind: 'etki' }); }
+    if (U) { const L = U.v * kf; arrows.push({ kind: 'res', tail: [U.x, -L - 0.05, zc], vec: [0, L, 0], col: COL.water, label: `U = ${fm(U.v)}` }); list.push({ n: U.n || 'Su kaldırması U', v: U.v, dir: '↑', at: `x = ${fm(U.x, 2)} m`, col: COL.water, kind: 'etki' }); }
     // tepkiler
     const Ln = st.N * kf; arrows.push({ kind: 'res', w: 4, tail: [st.xr, -Ln, zc], vec: [0, Ln, 0], col: COL.bear, label: `N = ${fm(st.N)} (x = ${fm(st.xr, 2)} m)` });
     list.push({ n: 'Taban tepkisi N (bileşke)', v: st.N, dir: '↑', at: `x = ${fm(st.xr, 2)} m, e = ${fm(st.e, 2)} m`, col: COL.bear, kind: 'tepki' });
     const Rb = (st.Rf || 0) + (st.Rc || 0);
-    if (Rb > 0) { const L = Rb * kf; arrows.push({ kind: 'res', w: 4, tail: [gm.B * 0.55 - L, -0.02, len * 0.9], vec: [L, 0, 0], col: COL.res, label: `${TR('Sürtünme + adezyon')} = ${fm(Rb)}` }); list.push({ n: 'Taban sürtünmesi + adezyon', v: Rb, dir: '→', at: 'taban yüzeyi', col: COL.res, kind: 'tepki (kapasite)' }); }
+    if (Rb > 0) { const L = Rb * kf; arrows.push({ kind: 'res', w: 4, tail: [gm.B * 0.55 - L, -0.02, zc], vec: [L, 0, 0], col: COL.res, label: `${TR('Sürtünme + adezyon')} = ${fm(Rb)}` }); list.push({ n: 'Taban sürtünmesi + adezyon', v: Rb, dir: '→', at: 'taban yüzeyi', col: COL.res, kind: 'tepki (kapasite)' }); }
     if (st.Rp > 1e-6) { const L = st.Rp * kf, x0 = gm.keyOn ? gm.xk : 0, y = o.A0.pp.y; arrows.push({ kind: 'res', w: 4, tail: [x0 - L, y, zc], vec: [L, 0, 0], col: COL.res, label: `${TR('Pasif direnç')} = ${fm(st.Rp)}` }); list.push({ n: 'Pasif direnç (azaltılmış)', v: st.Rp, dir: '→', at: `y = ${fm(y, 2)} m`, col: COL.res, kind: 'tepki (kapasite)' }); }
     // zemin çizgileri
     lines.push({ pts: [[-0.6, gm.Df, 0], [-0.6, gm.Df, len], [0, gm.Df, len], [0, gm.Df, 0], [-0.6, gm.Df, 0]], col: '#8A6D3B', w: 1 });
