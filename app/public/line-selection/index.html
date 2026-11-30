@@ -1,0 +1,1579 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hat Seçimi – Ön Tasarım</title>
+<style>
+:root{--navy:#1F4E78;--blue:#4C78A8;--orange:#F58518;--green:#2E8B57;--red:#D64541;--bg:#F4F6F9;--card:#fff;--line:#D9DEE5;--ink:#1C2733;--mut:#5B6B7B;--l1:#8B4513;--l2:#222;--l3:#8C96A0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:14px}
+header{background:var(--navy);color:#fff;padding:10px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+header h1{font-size:17px;margin:0;font-weight:600}
+header .sp{flex:1}
+header button{font:inherit;padding:6px 10px;border-radius:6px;border:1px solid #fff3;background:#ffffff1f;color:#fff;cursor:pointer}
+header button:hover{background:#ffffff40}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:3px 10px;border-radius:12px;font-size:12px;font-weight:600;background:#ffffff26}
+.chip.ok{background:#2E8B5777}.chip.bad{background:#D6454199}
+main{padding:14px 18px;max-width:1600px;margin:0 auto}
+nav.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:12px;flex-wrap:wrap}
+nav.tabs button{font:inherit;padding:8px 14px;border:0;background:none;cursor:pointer;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-2px;font-weight:600}
+nav.tabs button.on{color:var(--navy);border-bottom-color:var(--orange)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.card h3{margin:0 0 8px;color:var(--navy);font-size:15.5px;display:flex;align-items:center;gap:8px}
+.card h3 .no{background:var(--navy);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.aim{margin:4px 0 8px;color:#33475B;line-height:1.55;background:#F7FAFD;border-left:3px solid var(--blue);padding:6px 10px;border-radius:0 6px 6px 0}
+.txt{line-height:1.6;color:#26323F}.txt p{margin:6px 0}.txt ul{margin:4px 0 6px 18px;padding:0}.txt li{margin:2px 0}
+.key{background:#FFF7EA;border:1px solid #F5D9A8;border-radius:8px;padding:8px 12px;margin:8px 0;line-height:1.55}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:12px;align-items:start}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.f{display:flex;flex-direction:column;font-size:12px;color:var(--mut)}
+.f.w2{grid-column:1/3}
+.f input,.f select{font:inherit;color:var(--ink);padding:5px 6px;border:1px solid var(--line);border-radius:5px;width:100%}
+.f label{display:flex;justify-content:space-between;gap:4px}
+.f .u{color:#8896A5}
+.f.chk{flex-direction:row;align-items:center;gap:6px;grid-column:1/3;color:var(--ink)}.f.chk input{width:auto}
+.f.big input{font-size:18px;font-weight:600;color:var(--navy)}
+.hint{grid-column:1/3;font-size:11.5px;color:var(--mut);background:#F2F6FB;border-radius:6px;padding:6px 8px;line-height:1.45}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:4px 6px;border-bottom:1px solid #E7EBF0;text-align:start;vertical-align:middle}
+th{background:#F0F4F8;color:var(--navy);font-weight:600;font-size:12px}
+td.r,th.r{text-align:end;font-variant-numeric:tabular-nums}
+th.c,td.c{text-align:center}
+td.s{color:#556;font-size:12px}
+tr.best td{background:#E6F4EC}
+tr.tot td{font-weight:700;background:#F7FAFD}
+tr.no td{color:#8A949E}
+tr.sub td{font-size:12px;background:#FAFBFC}
+tr.click{cursor:pointer}tr.click:hover td{background:#EAF1F8}
+table.ed input,table.ed select{font:inherit;font-size:12.5px;padding:3px 4px;border:1px solid var(--line);border-radius:4px;width:100%}
+table.ed td{padding:2px 3px}
+.btn{font:inherit;font-size:12px;padding:5px 9px;border-radius:6px;border:1px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer}
+.btn:hover{background:#EAF1F8}.btn.p{background:var(--blue);color:#fff}.btn.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.kpis{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.kpi{flex:1;min-width:150px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 11px}
+.kpi b{display:block;font-size:19px;color:var(--navy);overflow-wrap:anywhere}.kpi span{font-size:11.5px;color:var(--mut)}.kpi.ok{background:#E6F4EC}.kpi.bad{background:#FCE9E8}.kpi.warn{background:#FFF4DE}
+.st{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11.5px;font-weight:700}.st.ok{background:#E6F4EC;color:#1B6B3F}.st.fail{background:#FCE9E8;color:#A12622}.st.warn{background:#FFF4DE;color:#8A5A00}
+.res{margin:8px 0;padding:7px 10px;border-radius:7px;font-weight:600}.res.ok{background:#E6F4EC;color:#1B6B3F}.res.bad{background:#FCE9E8;color:#A12622}.res.warn{background:#FFF4DE;color:#8A5A00}
+.note{font-size:12.5px;color:var(--mut);line-height:1.5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:1100px){.grid2{grid-template-columns:1fr}}
+.frm{font-family:Consolas,"Cascadia Mono",monospace;background:#F7F9FB;border:1px solid #E3E8EE;border-radius:6px;padding:8px 10px;white-space:pre-wrap;font-size:12.5px;line-height:1.55;margin:6px 0}
+.scroll{overflow-x:auto}
+.wsel{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.wsel input{width:130px}.wsel select{min-width:260px;max-width:100%}
+.ctl{display:flex;gap:14px;flex-wrap:wrap;align-items:end;background:#F7FAFD;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:12px}
+.ctl .f{min-width:110px}
+svg text{font-family:"Segoe UI",Arial,sans-serif}
+.fig{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}.fig svg{flex:none;max-width:100%;height:auto}.fig .txt{flex:1;min-width:280px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1C2733;color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;display:none;z-index:50}
+@media print{header,nav.tabs,.noprint,#toast{display:none!important}main{padding:0}body{background:#fff}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Hat Seçimi – Ön Tasarım</h1>
+  <div class="chips" id="chips"></div>
+  <span class="sp"></span>
+  <button id="btnSave" title="Tüm girdileri bilgisayara dosya olarak kaydeder">💾 Dosyaya kaydet</button>
+  <button id="btnOpen" title="Daha önce kaydedilen dosyayı açar">📂 Dosyadan aç</button>
+  <button id="btnReset" title="Varsayılan değerlere döner (80 MW, 30 km)">↺ Varsayılanlar</button>
+  <button id="btnPrint">Yazdır</button>
+  <input type="file" id="fileIn" accept=".json" style="display:none">
+</header>
+<main>
+  <nav class="tabs" id="tabs"></nav>
+  <div id="view"></div>
+</main>
+<div id="toast"></div>
+<script>
+/* Hasçelik Kablo genel kataloğundan (HSC-01/2017) faz iletkenleri – katalog/hascelik_elektrik_cikar.py ile üretildi.
+   Birimler: D mm, A/Aal/Ast mm², wkg kg/m, UTS daN, R20 Ω/km (DC 20 °C), Ik A (katalog akım kapasitesi), p = katalog sayfası. */
+(function (root) { root.LINE_CATALOG = { src: "Hasçelik Kablo genel katalog (Versiyon HSC-01/2017)", list: [
+{"id":"e0","fam":"ACSR","std":"ASTM B232","name":"ACSR Turkey","D":5.0,"A":15.5,"Aal":13.300247,"Ast":2.216708,"nAl":6,"nSt":1,"wkg":0.054,"UTS":530.0,"R20":2.114,"Ik":110.0,"p":125},
+{"id":"e1","fam":"ACSR","std":"ASTM B232","name":"ACSR Swan","D":6.4,"A":24.7,"Aal":21.179361,"Ast":3.529894,"nAl":6,"nSt":1,"wkg":0.085,"UTS":828.0,"R20":1.328,"Ik":145.0,"p":125},
+{"id":"e2","fam":"ACSR","std":"ASTM B232","name":"ACSR Sparrow","D":8.0,"A":39.2,"Aal":33.59415,"Ast":5.599025,"nAl":6,"nSt":1,"wkg":0.136,"UTS":1268.0,"R20":0.834,"Ik":195.0,"p":125},
+{"id":"e3","fam":"ACSR","std":"ASTM B232","name":"ACSR Robin","D":9.0,"A":49.5,"Aal":42.411501,"Ast":7.068583,"nAl":6,"nSt":1,"wkg":0.171,"UTS":1580.0,"R20":0.662,"Ik":200.0,"p":125},
+{"id":"e4","fam":"ACSR","std":"ASTM B232","name":"ACSR Grouse","D":9.3,"A":54.7,"Aal":40.536598,"Ast":14.119574,"nAl":8,"nSt":1,"wkg":0.222,"UTS":2314.0,"R20":0.68,"Ik":200.0,"p":127},
+{"id":"e5","fam":"ACSR","std":"ASTM B232","name":"ACSR Raven","D":10.1,"A":62.4,"Aal":53.51813,"Ast":8.919688,"nAl":6,"nSt":1,"wkg":0.216,"UTS":1949.0,"R20":0.524,"Ik":255.0,"p":125},
+{"id":"e6","fam":"ACSR","std":"ASTM B232","name":"ACSR Quail","D":11.3,"A":78.6,"Aal":67.332499,"Ast":8.972703,"nAl":6,"nSt":1,"wkg":0.273,"UTS":2363.0,"R20":0.416,"Ik":295.0,"p":125},
+{"id":"e7","fam":"ACSR","std":"ASTM B232","name":"ACSR Petrel","D":11.7,"A":81.7,"Aal":51.606314,"Ast":30.103683,"nAl":12,"nSt":7,"wkg":0.378,"UTS":4228.0,"R20":0.522,"Ik":250.0,"p":127},
+{"id":"e8","fam":"ACSR","std":"ASTM B232","name":"ACSR Minorca","D":12.2,"A":88.8,"Aal":56.111358,"Ast":32.731626,"nAl":12,"nSt":7,"wkg":0.412,"UTS":5028.0,"R20":0.479,"Ik":265.0,"p":127},
+{"id":"e9","fam":"ACSR","std":"ASTM B232","name":"ACSR Pigeon","D":12.8,"A":99.3,"Aal":85.117526,"Ast":14.186254,"nAl":6,"nSt":1,"wkg":0.344,"UTS":2946.0,"R20":0.33,"Ik":340.0,"p":125},
+{"id":"e10","fam":"ACSR","std":"ASTM B232","name":"ACSR Leghorn","D":13.5,"A":108.0,"Aal":68.198636,"Ast":39.782538,"nAl":12,"nSt":7,"wkg":0.5,"UTS":6052.0,"R20":0.395,"Ik":300.0,"p":127},
+{"id":"e11","fam":"ACSR","std":"ASTM B232","name":"ACSR Penguin","D":14.3,"A":125.1,"Aal":107.220515,"Ast":17.870086,"nAl":6,"nSt":1,"wkg":0.433,"UTS":3716.0,"R20":0.261,"Ik":390.0,"p":125},
+{"id":"e12","fam":"ACSR","std":"ASTM B232","name":"ACSR Gunea","D":14.6,"A":127.2,"Aal":80.359427,"Ast":46.876332,"nAl":12,"nSt":7,"wkg":0.591,"UTS":6808.0,"R20":0.334,"Ik":330.0,"p":127},
+{"id":"e13","fam":"ACSR","std":"ASTM B232","name":"ACSR Dotterel","D":15.4,"A":141.6,"Aal":89.407214,"Ast":52.154208,"nAl":12,"nSt":7,"wkg":0.657,"UTS":7678.0,"R20":0.3,"Ik":350.0,"p":127},
+{"id":"e14","fam":"ACSR","std":"ASTM B232","name":"ACSR Waxwing","D":15.5,"A":142.5,"Aal":134.983084,"Ast":7.49906,"nAl":18,"nSt":1,"wkg":0.432,"UTS":3062.0,"R20":0.212,"Ik":480.0,"p":125},
+{"id":"e15","fam":"ACSR","std":"ASTM B232","name":"ACSR Dorking","D":16.0,"A":152.8,"Aal":96.509726,"Ast":56.29734,"nAl":12,"nSt":7,"wkg":0.709,"UTS":8321.0,"R20":0.278,"Ik":370.0,"p":127},
+{"id":"e16","fam":"ACSR","std":"ASTM B232","name":"ACSR Partridge","D":16.3,"A":156.9,"Aal":134.874385,"Ast":21.991149,"nAl":26,"nSt":7,"wkg":0.546,"UTS":5028.0,"R20":0.21,"Ik":490.0,"p":125},
+{"id":"e17","fam":"ACSR","std":"ASTM B232","name":"ACSR Cochin","D":16.9,"A":169.5,"Aal":107.036261,"Ast":62.437819,"nAl":12,"nSt":7,"wkg":0.785,"UTS":9211.0,"R20":0.251,"Ik":390.0,"p":127},
+{"id":"e18","fam":"ACSR","std":"ASTM B232","name":"ACSR Orstrich","D":17.3,"A":176.9,"Aal":152.190843,"Ast":24.709255,"nAl":26,"nSt":7,"wkg":0.615,"UTS":5652.0,"R20":0.187,"Ik":530.0,"p":125},
+{"id":"e19","fam":"ACSR","std":"ASTM B232","name":"ACSR Merlin","D":17.4,"A":179.7,"Aal":170.224213,"Ast":9.456901,"nAl":18,"nSt":1,"wkg":0.543,"UTS":3836.0,"R20":0.168,"Ik":560.0,"p":125},
+{"id":"e20","fam":"ACSR","std":"ASTM B232","name":"ACSR Brahma","D":18.1,"A":194.6,"Aal":102.787885,"Ast":91.779744,"nAl":16,"nSt":19,"wkg":1.007,"UTS":12637.0,"R20":0.252,"Ik":380.0,"p":127},
+{"id":"e21","fam":"ACSR","std":"ASTM B232","name":"ACSR Linnet","D":18.3,"A":198.4,"Aal":170.552824,"Ast":27.832547,"nAl":26,"nSt":7,"wkg":0.689,"UTS":6275.0,"R20":0.166,"Ik":570.0,"p":125},
+{"id":"e22","fam":"ACSR","std":"ASTM B232","name":"ACSR Oriole","D":18.8,"A":210.3,"Aal":170.49659,"Ast":39.782538,"nAl":30,"nSt":7,"wkg":0.784,"UTS":7698.0,"R20":0.165,"Ik":575.0,"p":125},
+{"id":"e23","fam":"ACSR","std":"ASTM B232","name":"ACSR Chickadee","D":18.9,"A":212.1,"Aal":200.93014,"Ast":11.162786,"nAl":18,"nSt":1,"wkg":0.643,"UTS":4423.0,"R20":0.122,"Ik":620.0,"p":125},
+{"id":"e24","fam":"ACSR","std":"ASTM B232","name":"ACSR Brant","D":19.6,"A":227.7,"Aal":201.556417,"Ast":26.127684,"nAl":24,"nSt":7,"wkg":0.762,"UTS":6497.0,"R20":0.142,"Ik":630.0,"p":125},
+{"id":"e25","fam":"ACSR","std":"ASTM B232","name":"ACSR Ibis","D":19.9,"A":234.0,"Aal":201.336505,"Ast":32.731626,"nAl":26,"nSt":7,"wkg":0.814,"UTS":7253.0,"R20":0.141,"Ik":635.0,"p":125},
+{"id":"e26","fam":"ACSR","std":"ASTM B232","name":"ACSR Lark","D":20.4,"A":247.8,"Aal":200.898567,"Ast":46.876332,"nAl":30,"nSt":7,"wkg":0.927,"UTS":9030.0,"R20":0.14,"Ik":645.0,"p":125},
+{"id":"e27","fam":"ACSR","std":"ASTM B232","name":"ACSR Palican","D":20.7,"A":255.8,"Aal":242.305387,"Ast":13.46141,"nAl":18,"nSt":1,"wkg":0.771,"UTS":5251.0,"R20":0.118,"Ik":700.0,"p":125},
+{"id":"e28","fam":"ACSR","std":"ASTM B232","name":"ACSR Flicker","D":21.2,"A":278.0,"Aal":241.583449,"Ast":31.40391,"nAl":24,"nSt":7,"wkg":0.915,"UTS":7654.0,"R20":0.118,"Ik":710.0,"p":125},
+{"id":"e29","fam":"ACSR","std":"ASTM B232","name":"ACSR Hawk","D":21.8,"A":280.8,"Aal":241.64628,"Ast":39.193175,"nAl":26,"nSt":7,"wkg":0.978,"UTS":8677.0,"R20":0.117,"Ik":715.0,"p":125},
+{"id":"e30","fam":"ACSR","std":"ASTM B232","name":"ACSR Hen","D":22.4,"A":297.6,"Aal":241.274316,"Ast":56.29734,"nAl":30,"nSt":7,"wkg":1.112,"UTS":10591.0,"R20":0.117,"Ik":725.0,"p":125},
+{"id":"e31","fam":"ACSR","std":"ASTM B232","name":"ACSR Osprey","D":22.4,"A":298.2,"Aal":282.473319,"Ast":15.692962,"nAl":18,"nSt":1,"wkg":0.899,"UTS":6096.0,"R20":0.101,"Ik":775.0,"p":125},
+{"id":"e32","fam":"ACSR","std":"ASTM B232","name":"ACSR Parakeet","D":23.2,"A":318.9,"Aal":282.307914,"Ast":36.59547,"nAl":24,"nSt":7,"wkg":1.067,"UTS":8811.0,"R20":0.101,"Ik":785.0,"p":125},
+{"id":"e33","fam":"ACSR","std":"ASTM B232","name":"ACSR Dove","D":23.6,"A":328.5,"Aal":282.585003,"Ast":45.918068,"nAl":26,"nSt":7,"wkg":1.14,"UTS":10557.0,"R20":0.101,"Ik":790.0,"p":125},
+{"id":"e34","fam":"ACSR","std":"ASTM B232","name":"ACSR Kingbird","D":23.9,"A":340.9,"Aal":323.011645,"Ast":17.945091,"nAl":18,"nSt":1,"wkg":1.027,"UTS":6983.0,"R20":0.089,"Ik":845.0,"p":125},
+{"id":"e35","fam":"ACSR","std":"ASTM B232","name":"ACSR Peacock","D":24.2,"A":345.9,"Aal":306.133753,"Ast":39.782538,"nAl":24,"nSt":7,"wkg":1.161,"UTS":9612.0,"R20":0.093,"Ik":830.0,"p":125},
+{"id":"e36","fam":"ACSR","std":"ASTM B232","name":"ACSR Squab","D":24.5,"A":355.6,"Aal":305.833574,"Ast":49.810501,"nAl":26,"nSt":7,"wkg":1.24,"UTS":10813.0,"R20":0.093,"Ik":835.0,"p":125},
+{"id":"e37","fam":"ACSR","std":"ASTM B232","name":"ACSR Rook","D":24.8,"A":365.0,"Aal":323.073849,"Ast":41.879943,"nAl":24,"nSt":7,"wkg":1.282,"UTS":9760.0,"R20":0.088,"Ik":855.0,"p":125},
+{"id":"e38","fam":"ACSR","std":"ASTM B232","name":"ACSR Grosbeak","D":25.2,"A":374.4,"Aal":321.84313,"Ast":52.493421,"nAl":26,"nSt":7,"wkg":1.302,"UTS":11325.0,"R20":0.088,"Ik":855.0,"p":125},
+{"id":"e39","fam":"ACSR","std":"ASTM B232","name":"ACSR Teal","D":25.2,"A":376.1,"Aal":307.061622,"Ast":69.62272,"nAl":30,"nSt":19,"wkg":1.399,"UTS":13550.0,"R20":0.092,"Ik":845.0,"p":125},
+{"id":"e40","fam":"ACSR","std":"ASTM B232","name":"ACSR Flamingo","D":25.4,"A":381.0,"Aal":337.273219,"Ast":43.720602,"nAl":24,"nSt":7,"wkg":1.277,"UTS":10546.0,"R20":0.084,"Ik":880.0,"p":125},
+{"id":"e41","fam":"ACSR","std":"ASTM B232","name":"ACSR Gannet","D":25.8,"A":393.2,"Aal":338.261093,"Ast":54.898703,"nAl":26,"nSt":7,"wkg":1.365,"UTS":11748.0,"R20":0.084,"Ik":885.0,"p":125},
+{"id":"e42","fam":"ACSR","std":"ASTM B232","name":"ACSR Egret","D":25.9,"A":396.1,"Aal":322.563026,"Ast":73.54437,"nAl":30,"nSt":19,"wkg":1.47,"UTS":14017.0,"R20":0.088,"Ik":870.0,"p":125},
+{"id":"e43","fam":"ACSR","std":"ASTM B232","name":"ACSR Scoter","D":25.9,"A":397.9,"Aal":322.563026,"Ast":75.264706,"nAl":30,"nSt":7,"wkg":1.478,"UTS":13527.0,"R20":0.088,"Ik":870.0,"p":125},
+{"id":"e44","fam":"ACSR","std":"ASTM B232","name":"ACSR Stilit","D":26.3,"A":410.2,"Aal":363.270527,"Ast":46.876332,"nAl":24,"nSt":7,"wkg":1.372,"UTS":11350.0,"R20":0.078,"Ik":920.0,"p":126},
+{"id":"e45","fam":"ACSR","std":"ASTM B232","name":"ACSR Coot","D":26.4,"A":413.1,"Aal":401.86028,"Ast":11.162786,"nAl":36,"nSt":1,"wkg":1.198,"UTS":7480.0,"R20":0.072,"Ik":975.0,"p":126},
+{"id":"e46","fam":"ACSR","std":"ASTM B232","name":"ACSR Starling","D":26.7,"A":421.0,"Aal":361.932365,"Ast":59.147393,"nAl":26,"nSt":7,"wkg":1.466,"UTS":12640.0,"R20":0.078,"Ik":930.0,"p":126},
+{"id":"e47","fam":"ACSR","std":"ASTM B232","name":"ACSR Tern","D":27.0,"A":431.6,"Aal":403.771625,"Ast":27.832547,"nAl":45,"nSt":7,"wkg":1.333,"UTS":9830.0,"R20":0.071,"Ik":970.0,"p":126},
+{"id":"e48","fam":"ACSR","std":"ASTM B232","name":"ACSR Redwing","D":27.4,"A":444.5,"Aal":362.06227,"Ast":82.409866,"nAl":30,"nSt":19,"wkg":1.653,"UTS":15400.0,"R20":0.078,"Ik":940.0,"p":126},
+{"id":"e49","fam":"ACSR","std":"ASTM B232","name":"ACSR Cuckod","D":27.7,"A":454.5,"Aal":402.332461,"Ast":52.154208,"nAl":24,"nSt":7,"wkg":1.522,"UTS":12420.0,"R20":0.071,"Ik":985.0,"p":126},
+{"id":"e50","fam":"ACSR","std":"ASTM B232","name":"ACSR Condor","D":27.7,"A":454.5,"Aal":402.332461,"Ast":52.154208,"nAl":54,"nSt":7,"wkg":1.514,"UTS":12550.0,"R20":0.071,"Ik":975.0,"p":126},
+{"id":"e51","fam":"ACSR","std":"ASTM B232","name":"ACSR Drake","D":28.1,"A":468.0,"Aal":402.558656,"Ast":65.437411,"nAl":26,"nSt":7,"wkg":1.628,"UTS":14020.0,"R20":0.071,"Ik":995.0,"p":126},
+{"id":"e52","fam":"ACSR","std":"ASTM B232","name":"ACSR Ruddy","D":28.7,"A":487.2,"Aal":455.503053,"Ast":31.667254,"nAl":45,"nSt":7,"wkg":1.511,"UTS":10860.0,"R20":0.062,"Ik":1050.0,"p":126},
+{"id":"e53","fam":"ACSR","std":"ASTM B232","name":"ACSR Mallard","D":29.0,"A":495.6,"Aal":403.842311,"Ast":91.779744,"nAl":30,"nSt":19,"wkg":1.838,"UTS":17090.0,"R20":0.07,"Ik":1005.0,"p":126},
+{"id":"e54","fam":"ACSR","std":"ASTM B232","name":"ACSR Catbird","D":29.0,"A":498.1,"Aal":484.610773,"Ast":13.46141,"nAl":36,"nSt":1,"wkg":1.438,"UTS":810.0,"R20":0.06,"Ik":1095.0,"p":126},
+{"id":"e55","fam":"ACSR","std":"ASTM B232","name":"ACSR Canary","D":29.5,"A":515.4,"Aal":456.27989,"Ast":59.147393,"nAl":54,"nSt":7,"wkg":1.725,"UTS":14200.0,"R20":0.062,"Ik":1055.0,"p":126},
+{"id":"e56","fam":"ACSR","std":"ASTM B232","name":"ACSR Rail","D":29.6,"A":517.3,"Aal":483.844539,"Ast":33.54145,"nAl":45,"nSt":7,"wkg":1.6,"UTS":11530.0,"R20":0.059,"Ik":1090.0,"p":126},
+{"id":"e57","fam":"ACSR","std":"ASTM B232","name":"ACSR Tanager","D":30.1,"A":537.3,"Aal":522.792433,"Ast":14.522012,"nAl":36,"nSt":1,"wkg":1.557,"UTS":9520.0,"R20":0.056,"Ik":1130.0,"p":126},
+{"id":"e58","fam":"ACSR","std":"ASTM B232","name":"ACSR Cardinal","D":30.4,"A":547.3,"Aal":484.52595,"Ast":62.808919,"nAl":54,"nSt":7,"wkg":1.829,"UTS":15040.0,"R20":0.059,"Ik":1095.0,"p":126},
+{"id":"e59","fam":"ACSR","std":"ASTM B232","name":"ACSR Ortolan","D":30.8,"A":560.2,"Aal":523.870392,"Ast":36.312334,"nAl":45,"nSt":7,"wkg":1.734,"UTS":12330.0,"R20":0.055,"Ik":1150.0,"p":126},
+{"id":"e60","fam":"ACSR","std":"ASTM B232","name":"ACSR Curlew","D":31.7,"A":593.6,"Aal":525.49546,"Ast":68.119782,"nAl":54,"nSt":7,"wkg":1.981,"UTS":16290.0,"R20":0.054,"Ik":1150.0,"p":126},
+{"id":"e61","fam":"ACSR","std":"ASTM B232","name":"ACSR Bluejay","D":32.0,"A":604.4,"Aal":565.486678,"Ast":38.900143,"nAl":45,"nSt":7,"wkg":1.872,"UTS":13260.0,"R20":0.051,"Ik":1125.0,"p":126},
+{"id":"e62","fam":"ACSR","std":"ASTM B232","name":"ACSR Bunting","D":33.1,"A":647.7,"Aal":605.763466,"Ast":41.879943,"nAl":45,"nSt":7,"wkg":2.0,"UTS":14240.0,"R20":0.048,"Ik":1255.0,"p":126},
+{"id":"e63","fam":"ACSR","std":"ASTM B232","name":"ACSR Skylark","D":33.5,"A":664.0,"Aal":646.02329,"Ast":17.945091,"nAl":36,"nSt":1,"wkg":1.917,"UTS":11750.0,"R20":0.045,"Ik":1310.0,"p":126},
+{"id":"e64","fam":"ACSR","std":"ASTM B232","name":"ACSR Grackle","D":34.0,"A":679.7,"Aal":602.79042,"Ast":76.894486,"nAl":54,"nSt":19,"wkg":2.281,"UTS":18650.0,"R20":0.047,"Ik":1260.0,"p":126},
+{"id":"e65","fam":"ACSR","std":"ASTM B232","name":"ACSR Bittern","D":34.2,"A":689.059654,"Aal":644.403878,"Ast":44.655776,"nAl":45,"nSt":7,"wkg":2.134,"UTS":15170.0,"R20":0.045,"Ik":1310.0,"p":126},
+{"id":"e66","fam":"ACSR","std":"ASTM B232","name":"ACSR Pheasant","D":35.1,"A":726.8,"Aal":645.078928,"Ast":81.709997,"nAl":54,"nSt":19,"wkg":2.433,"UTS":19400.0,"R20":0.044,"Ik":1310.0,"p":126},
+{"id":"e67","fam":"ACSR","std":"ASTM B232","name":"ACSR Dipper","D":35.2,"A":731.4,"Aal":684.23888,"Ast":46.876332,"nAl":45,"nSt":7,"wkg":2.267,"UTS":16110.0,"R20":0.042,"Ik":1360.0,"p":126},
+{"id":"e68","fam":"ACSR","std":"ASTM B232","name":"ACSR Martin","D":36.2,"A":772.1,"Aal":685.386818,"Ast":86.67175,"nAl":54,"nSt":19,"wkg":2.585,"UTS":20600.0,"R20":0.042,"Ik":1365.0,"p":126},
+{"id":"e69","fam":"ACSR","std":"ASTM B232","name":"ACSR Bobolink","D":36.2,"A":775.4,"Aal":725.268473,"Ast":50.142018,"nAl":45,"nSt":7,"wkg":2.4,"UTS":17040.0,"R20":0.04,"Ik":1410.0,"p":126},
+{"id":"e70","fam":"ACSR","std":"ASTM B232","name":"ACSR Nuthatch","D":37.2,"A":817.0,"Aal":764.20223,"Ast":52.833734,"nAl":45,"nSt":7,"wkg":2.533,"UTS":17840.0,"R20":0.037,"Ik":1455.0,"p":126},
+{"id":"e71","fam":"ACSR","std":"ASTM B232","name":"ACSR Plover","D":37.2,"A":818.7,"Aal":726.91616,"Ast":91.779744,"nAl":54,"nSt":19,"wkg":2.738,"UTS":21850.0,"R20":0.039,"Ik":1415.0,"p":126},
+{"id":"e72","fam":"ACSR","std":"ASTM B232","name":"ACSR Parrot","D":38.3,"A":863.1,"Aal":766.057734,"Ast":97.03398,"nAl":54,"nSt":19,"wkg":2.89,"UTS":23010.0,"R20":0.037,"Ik":1460.0,"p":126},
+{"id":"e73","fam":"ACSR","std":"ASTM B232","name":"ACSR Lapwing","D":38.2,"A":863.1,"Aal":807.529113,"Ast":55.595823,"nAl":45,"nSt":7,"wkg":2.667,"UTS":18780.0,"R20":0.036,"Ik":1505.0,"p":126},
+{"id":"e74","fam":"ACSR","std":"ASTM B232","name":"ACSR Falcon","D":39.3,"A":908.6,"Aal":806.225666,"Ast":102.434456,"nAl":54,"nSt":19,"wkg":3.042,"UTS":24250.0,"R20":0.035,"Ik":1510.0,"p":126},
+{"id":"e75","fam":"ACSR","std":"ASTM B232","name":"ACSR Chukar","D":42.7,"A":976.7,"Aal":903.176472,"Ast":73.54437,"nAl":84,"nSt":19,"wkg":3.087,"UTS":22690.0,"R20":0.032,"Ik":1620.0,"p":126},
+{"id":"e76","fam":"ACSR","std":"ASTM B232","name":"ACSR Kiwi","D":44.1,"A":1147.3,"Aal":1099.764146,"Ast":47.520673,"nAl":72,"nSt":7,"wkg":3.427,"UTS":22160.0,"R20":0.026,"Ik":1795.0,"p":126},
+{"id":"e77","fam":"ACSR","std":"ASTM B232","name":"ACSR Bluebird","D":44.8,"A":1181.6,"Aal":1092.843531,"Ast":88.842984,"nAl":84,"nSt":19,"wkg":3.738,"UTS":26830.0,"R20":0.026,"Ik":1815.0,"p":126},
+{"id":"e78","fam":"ACSR","std":"ASTM B232","name":"ACSR Thrasher","D":45.8,"A":1236.598648,"Aal":1171.415392,"Ast":65.183257,"nAl":76,"nSt":19,"wkg":3.761,"UTS":25230.0,"R20":0.025,"Ik":1875.0,"p":126},
+{"id":"e79","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Mole","D":4.5,"A":12.4,"Aal":10.6,"Ast":1.8,"nAl":6,"nSt":1,"wkg":0.043,"UTS":414.0,"R20":2.702,"p":129},
+{"id":"e80","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Squirrel","D":6.33,"A":24.5,"Aal":21.0,"Ast":3.5,"nAl":6,"nSt":1,"wkg":0.085,"UTS":787.0,"R20":1.365,"p":129},
+{"id":"e81","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Gopher","D":7.08,"A":30.6,"Aal":26.2,"Ast":4.4,"nAl":6,"nSt":1,"wkg":0.106,"UTS":958.0,"R20":1.091,"p":129},
+{"id":"e82","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Weasel","D":7.77,"A":36.9,"Aal":31.6,"Ast":5.3,"nAl":6,"nSt":1,"wkg":0.128,"UTS":1138.0,"R20":0.906,"p":129},
+{"id":"e83","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Fox","D":8.37,"A":42.8,"Aal":36.7,"Ast":6.1,"nAl":6,"nSt":1,"wkg":0.148,"UTS":1321.0,"R20":0.781,"p":129},
+{"id":"e84","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Ferret","D":9.0,"A":49.5,"Aal":42.4,"Ast":7.1,"nAl":6,"nSt":1,"wkg":0.171,"UTS":1527.0,"R20":0.675,"p":129},
+{"id":"e85","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Rabbit","D":10.1,"A":61.7,"Aal":52.9,"Ast":8.8,"nAl":6,"nSt":1,"wkg":0.214,"UTS":1842.0,"R20":0.541,"p":129},
+{"id":"e86","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Mink","D":11.0,"A":73.6,"Aal":63.1,"Ast":10.5,"nAl":6,"nSt":1,"wkg":0.255,"UTS":2167.0,"R20":0.454,"p":129},
+{"id":"e87","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Beaver","D":12.0,"A":87.5,"Aal":75.0,"Ast":12.5,"nAl":6,"nSt":1,"wkg":0.303,"UTS":2576.0,"R20":0.382,"p":129},
+{"id":"e88","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Raccon","D":12.3,"A":92.0,"Aal":78.8,"Ast":13.1,"nAl":6,"nSt":1,"wkg":0.318,"UTS":2706.0,"R20":0.363,"p":129},
+{"id":"e89","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Otter","D":12.7,"A":97.9,"Aal":83.9,"Ast":14.0,"nAl":6,"nSt":1,"wkg":0.339,"UTS":2881.0,"R20":0.341,"p":129},
+{"id":"e90","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Skunk","D":13.0,"A":100.1,"Aal":63.2,"Ast":36.9,"nAl":12,"nSt":7,"wkg":0.463,"UTS":5279.0,"R20":0.456,"p":129},
+{"id":"e91","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Cat","D":13.5,"A":111.3,"Aal":95.4,"Ast":15.9,"nAl":6,"nSt":1,"wkg":0.385,"UTS":3276.0,"R20":0.3,"p":129},
+{"id":"e92","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Horse","D":14.0,"A":116.2,"Aal":73.4,"Ast":42.8,"nAl":12,"nSt":7,"wkg":0.537,"UTS":6126.0,"R20":0.393,"p":129},
+{"id":"e93","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Dog","D":14.2,"A":118.5,"Aal":105.0,"Ast":13.6,"nAl":6,"nSt":7,"wkg":0.394,"UTS":3265.0,"R20":0.273,"p":129},
+{"id":"e94","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Hare","D":14.2,"A":122.5,"Aal":105.0,"Ast":17.5,"nAl":6,"nSt":1,"wkg":0.424,"UTS":3604.0,"R20":0.273,"p":129},
+{"id":"e95","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Cougar","D":15.3,"A":138.8,"Aal":131.5,"Ast":7.3,"nAl":18,"nSt":1,"wkg":0.419,"UTS":2974.0,"R20":0.218,"p":129},
+{"id":"e96","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Coyote","D":15.9,"A":151.8,"Aal":131.7,"Ast":20.1,"nAl":26,"nSt":7,"wkg":0.521,"UTS":4586.0,"R20":0.219,"p":129},
+{"id":"e97","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Tiger","D":16.5,"A":161.9,"Aal":131.2,"Ast":30.6,"nAl":30,"nSt":7,"wkg":0.602,"UTS":5787.0,"R20":0.22,"p":129},
+{"id":"e98","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Dingo","D":16.8,"A":167.5,"Aal":158.7,"Ast":8.8,"nAl":18,"nSt":1,"wkg":0.505,"UTS":3587.0,"R20":0.181,"p":129},
+{"id":"e99","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Caracal","D":18.1,"A":194.5,"Aal":184.2,"Ast":10.2,"nAl":18,"nSt":1,"wkg":0.587,"UTS":4074.0,"R20":0.156,"p":129},
+{"id":"e100","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Wolf","D":18.1,"A":194.9,"Aal":158.1,"Ast":36.9,"nAl":30,"nSt":7,"wkg":0.725,"UTS":6891.0,"R20":0.182,"p":129},
+{"id":"e101","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Jaguar","D":19.3,"A":222.3,"Aal":210.6,"Ast":11.7,"nAl":18,"nSt":1,"wkg":0.671,"UTS":4657.0,"R20":0.136,"p":129},
+{"id":"e102","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Lynx","D":19.5,"A":226.2,"Aal":183.4,"Ast":42.8,"nAl":30,"nSt":7,"wkg":0.842,"UTS":7997.0,"R20":0.157,"p":129},
+{"id":"e103","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Panther","D":21.0,"A":261.5,"Aal":212.1,"Ast":49.5,"nAl":30,"nSt":7,"wkg":0.973,"UTS":9246.0,"R20":0.136,"p":129},
+{"id":"e104","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Lion","D":22.3,"A":293.9,"Aal":238.3,"Ast":55.6,"nAl":30,"nSt":7,"wkg":1.093,"UTS":10047.0,"R20":0.121,"p":129},
+{"id":"e105","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Bear","D":23.5,"A":326.1,"Aal":264.4,"Ast":61.7,"nAl":30,"nSt":7,"wkg":1.213,"UTS":11150.0,"R20":0.109,"p":129},
+{"id":"e106","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Goat","D":26.0,"A":400.0,"Aal":324.3,"Ast":75.7,"nAl":30,"nSt":7,"wkg":1.488,"UTS":13513.0,"R20":0.089,"p":129},
+{"id":"e107","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Antelope","D":26.7,"A":422.6,"Aal":374.1,"Ast":48.5,"nAl":54,"nSt":7,"wkg":1.414,"UTS":11888.0,"R20":0.077,"p":129},
+{"id":"e108","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Bison","D":27.0,"A":431.2,"Aal":381.7,"Ast":49.5,"nAl":54,"nSt":7,"wkg":1.443,"UTS":12130.0,"R20":0.075,"p":129},
+{"id":"e109","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Sheep","D":27.9,"A":462.6,"Aal":375.1,"Ast":87.5,"nAl":30,"nSt":7,"wkg":1.721,"UTS":15630.0,"R20":0.077,"p":129},
+{"id":"e110","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Zebra","D":28.6,"A":484.5,"Aal":428.9,"Ast":55.6,"nAl":54,"nSt":7,"wkg":1.621,"UTS":13192.0,"R20":0.067,"p":129},
+{"id":"e111","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Deer","D":29.9,"A":529.8,"Aal":429.6,"Ast":100.2,"nAl":30,"nSt":7,"wkg":1.971,"UTS":17900.0,"R20":0.067,"p":129},
+{"id":"e112","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Camel","D":30.2,"A":537.7,"Aal":476.0,"Ast":61.7,"nAl":54,"nSt":7,"wkg":1.799,"UTS":14640.0,"R20":0.06,"p":129},
+{"id":"e113","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Elk","D":31.5,"A":588.5,"Aal":477.1,"Ast":111.3,"nAl":30,"nSt":7,"wkg":2.19,"UTS":19880.0,"R20":0.06,"p":129},
+{"id":"e114","fam":"ACSR","std":"BS 215-2 / EN 50182","name":"ACSR Moose","D":31.8,"A":597.0,"Aal":528.5,"Ast":68.5,"nAl":54,"nSt":7,"wkg":1.997,"UTS":15992.0,"R20":0.054,"p":129},
+{"id":"e115","fam":"ACSR","std":"CSA (Kanada)","name":"ACSR Swan","D":6.36,"A":24.71,"Aal":21.18,"Ast":3.53,"nAl":6,"nSt":1,"wkg":0.086,"UTS":814.932615,"R20":1.355,"p":124},
+{"id":"e116","fam":"ACSR","std":"CSA (Kanada)","name":"ACSR Swallow","D":7.14,"A":31.14,"Aal":26.69,"Ast":4.45,"nAl":6,"nSt":1,"wkg":0.108,"UTS":1003.220295,"R20":1.074,"p":124},
+{"id":"e117","fam":"ACSR","std":"CSA (Kanada)","name":"ACSR Sparrow","D":8.01,"A":39.19,"Aal":33.59,"Ast":5.6,"nAl":6,"nSt":1,"wkg":0.136,"UTS":1239.56056,"R20":0.854,"p":124},
+{"id":"e118","fam":"ACSR","std":"CSA (Kanada)","name":"ACSR Robin","D":9.0,"A":49.48,"Aal":42.41,"Ast":7.07,"nAl":6,"nSt":1,"wkg":0.171,"UTS":1548.470035,"R20":0.677,"p":124},
+{"id":"e119","fam":"ACSR","std":"CSA (Kanada)","name":"ACSR Rawen","D":10.11,"A":62.44,"Aal":53.52,"Ast":8.92,"nAl":6,"nSt":1,"wkg":0.216,"UTS":1907.393425,"R20":0.536,"p":124},
+{"id":"e120","fam":"ACSR","std":"CSA (Kanada)","name":"ACSR Quail","D":11.34,"A":78.55,"Aal":67.33,"Ast":11.22,"nAl":6,"nSt":1,"wkg":0.272,"UTS":2373.2093,"R20":0.426,"p":124},
+{"id":"e121","fam":"ACSR","std":"CSA (Kanada)","name":"ACSR Pigeon","D":12.75,"A":99.3,"Aal":85.12,"Ast":14.18,"nAl":6,"nSt":1,"wkg":0.344,"UTS":2976.318275,"R20":0.337,"p":124},
+{"id":"e122","fam":"ACSR","std":"CSA (Kanada)","name":"ACSR Waxwing","D":15.45,"A":142.48,"Aal":134.98,"Ast":7.5,"nAl":18,"nSt":1,"wkg":0.43,"UTS":3157.7413,"R20":0.213,"p":124},
+{"id":"e123","fam":"ACSR","std":"CSA (Kanada)","name":"ACSR Partridge","D":16.28,"A":156.86,"Aal":134.87,"Ast":21.99,"nAl":26,"nSt":7,"wkg":0.544,"UTS":5000.410835,"R20":0.214,"p":124},
+{"id":"e124","fam":"ACSR","std":"CSA (Kanada)","name":"ACSR Pheobe","D":16.4,"A":160.54,"Aal":152.09,"Ast":8.45,"nAl":18,"nSt":1,"wkg":0.485,"UTS":3557.85262,"R20":0.19,"p":124},
+{"id":"e125","fam":"ACSR","std":"CSA (Kanada)","name":"ACSR Ostrich","D":17.28,"A":174.9,"Aal":152.19,"Ast":24.71,"nAl":26,"nSt":7,"wkg":0.613,"UTS":5625.09444,"R20":0.19,"p":124},
+{"id":"e126","fam":"ACSR","std":"CSA (Kanada)","name":"ACSR Hawk","D":21.77,"A":280.84,"Aal":241.65,"Ast":39.19,"nAl":26,"nSt":7,"wkg":0.973,"UTS":8627.89067,"R20":0.12,"p":124},
+{"id":"e127","fam":"ACSR","std":"CSA (Kanada)","name":"ACSR Drake","D":28.11,"A":468.0,"Aal":402.56,"Ast":65.44,"nAl":26,"nSt":7,"wkg":1.622,"UTS":13891.119725,"R20":0.072,"p":124},
+{"id":"e128","fam":"ACSR","std":"CSA (Kanada)","name":"ACSR Cardinal","D":30.42,"A":547.34,"Aal":484.53,"Ast":62.81,"nAl":54,"nSt":7,"wkg":1.83,"UTS":15287.586685,"R20":0.06,"p":124},
+{"id":"e129","fam":"ACSR","std":"CSA (Kanada)","name":"ACSR Pheasent","D":35.1,"A":726.79,"Aal":654.08,"Ast":81.71,"nAl":54,"nSt":19,"wkg":2.434,"UTS":19988.894695,"R20":0.045,"p":124},
+{"id":"e130","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 16/2,5","D":5.4,"A":17.8,"Aal":15.3,"Ast":2.5,"nAl":6,"nSt":1,"wkg":0.062,"UTS":580.0,"R20":1.876,"Ik":105.0,"p":128},
+{"id":"e131","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 25/4","D":6.8,"A":27.8,"Aal":23.9,"Ast":4.0,"nAl":6,"nSt":1,"wkg":0.096,"UTS":895.0,"R20":1.201,"Ik":140.0,"p":128},
+{"id":"e132","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 35/6","D":8.1,"A":40.1,"Aal":34.4,"Ast":5.7,"nAl":6,"nSt":1,"wkg":0.139,"UTS":1237.0,"R20":0.834,"Ik":170.0,"p":128},
+{"id":"e133","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 50/8","D":9.6,"A":56.3,"Aal":48.3,"Ast":8.0,"nAl":6,"nSt":1,"wkg":0.195,"UTS":1681.0,"R20":0.593,"Ik":210.0,"p":128},
+{"id":"e134","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 44/32","D":11.2,"A":75.6,"Aal":44.0,"Ast":31.7,"nAl":14,"nSt":7,"wkg":0.369,"UTS":4424.0,"R20":0.657,"p":128},
+{"id":"e135","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 50/30","D":11.7,"A":81.0,"Aal":51.2,"Ast":29.8,"nAl":12,"nSt":7,"wkg":0.375,"UTS":4298.0,"R20":0.564,"p":128},
+{"id":"e136","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 70/12","D":11.7,"A":81.3,"Aal":69.9,"Ast":11.4,"nAl":26,"nSt":7,"wkg":0.282,"UTS":2627.0,"R20":0.413,"Ik":290.0,"p":128},
+{"id":"e137","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 95/15","D":13.6,"A":109.7,"Aal":94.4,"Ast":15.3,"nAl":26,"nSt":7,"wkg":0.381,"UTS":3493.0,"R20":0.306,"Ik":350.0,"p":128},
+{"id":"e138","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 120/20","D":15.5,"A":141.4,"Aal":121.6,"Ast":19.8,"nAl":26,"nSt":7,"wkg":0.491,"UTS":4450.0,"R20":0.237,"Ik":410.0,"p":128},
+{"id":"e139","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 95/55","D":16.0,"A":152.8,"Aal":96.5,"Ast":56.3,"nAl":12,"nSt":7,"wkg":0.707,"UTS":7785.0,"R20":0.299,"p":128},
+{"id":"e140","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 125/30","D":16.3,"A":157.8,"Aal":127.9,"Ast":29.8,"nAl":30,"nSt":7,"wkg":0.587,"UTS":5641.0,"R20":0.226,"Ik":425.0,"p":128},
+{"id":"e141","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 150/25","D":17.1,"A":173.1,"Aal":148.9,"Ast":24.2,"nAl":26,"nSt":7,"wkg":0.601,"UTS":5367.0,"R20":0.194,"Ik":470.0,"p":128},
+{"id":"e142","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 105/75","D":17.5,"A":181.2,"Aal":105.7,"Ast":75.5,"nAl":14,"nSt":19,"wkg":0.885,"UTS":10582.0,"R20":0.274,"p":128},
+{"id":"e143","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 120/70","D":18.0,"A":193.4,"Aal":122.1,"Ast":71.3,"nAl":12,"nSt":7,"wkg":0.895,"UTS":9792.0,"R20":0.236,"p":128},
+{"id":"e144","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 170/40","D":18.9,"A":211.8,"Aal":171.8,"Ast":40.1,"nAl":30,"nSt":7,"wkg":0.788,"UTS":7489.0,"R20":0.168,"Ik":520.0,"p":128},
+{"id":"e145","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 185/30","D":19.0,"A":213.6,"Aal":183.8,"Ast":29.8,"nAl":26,"nSt":7,"wkg":0.741,"UTS":6527.0,"R20":0.157,"Ik":535.0,"p":128},
+{"id":"e146","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 210/35","D":20.3,"A":243.2,"Aal":209.1,"Ast":34.1,"nAl":26,"nSt":7,"wkg":0.844,"UTS":7336.0,"R20":0.138,"Ik":590.0,"p":128},
+{"id":"e147","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 230/30","D":21.0,"A":260.8,"Aal":231.0,"Ast":29.8,"nAl":24,"nSt":7,"wkg":0.871,"UTS":7213.0,"R20":0.125,"Ik":630.0,"p":128},
+{"id":"e148","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 210/50","D":21.0,"A":261.5,"Aal":212.1,"Ast":49.5,"nAl":30,"nSt":7,"wkg":0.973,"UTS":9246.0,"R20":0.136,"Ik":610.0,"p":128},
+{"id":"e149","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 240/40","D":21.8,"A":282.5,"Aal":243.1,"Ast":39.5,"nAl":26,"nSt":7,"wkg":0.98,"UTS":8512.0,"R20":0.118,"Ik":645.0,"p":128},
+{"id":"e150","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 265/35","D":22.4,"A":297.7,"Aal":263.7,"Ast":34.1,"nAl":24,"nSt":7,"wkg":0.994,"UTS":8104.0,"R20":0.109,"Ik":680.0,"p":128},
+{"id":"e151","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 305/40","D":24.1,"A":344.1,"Aal":304.6,"Ast":39.5,"nAl":54,"nSt":7,"wkg":1.151,"UTS":9680.0,"R20":0.094,"Ik":740.0,"p":128},
+{"id":"e152","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 300/50","D":24.4,"A":353.7,"Aal":304.3,"Ast":49.5,"nAl":26,"nSt":7,"wkg":1.227,"UTS":10509.0,"R20":0.094,"Ik":740.0,"p":128},
+{"id":"e153","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 340/30","D":25.0,"A":369.1,"Aal":339.3,"Ast":29.8,"nAl":48,"nSt":7,"wkg":1.171,"UTS":9171.0,"R20":0.085,"Ik":790.0,"p":128},
+{"id":"e154","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 385/35","D":26.7,"A":420.1,"Aal":386.0,"Ast":34.1,"nAl":48,"nSt":7,"wkg":1.334,"UTS":10256.0,"R20":0.074,"Ik":850.0,"p":128},
+{"id":"e155","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 380/50","D":27.0,"A":431.2,"Aal":381.7,"Ast":49.5,"nAl":54,"nSt":7,"wkg":1.443,"UTS":12130.0,"R20":0.075,"Ik":840.0,"p":128},
+{"id":"e156","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 450/40","D":28.7,"A":488.2,"Aal":448.7,"Ast":39.5,"nAl":48,"nSt":7,"wkg":1.549,"UTS":11905.0,"R20":0.064,"Ik":920.0,"p":128},
+{"id":"e157","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 435/55","D":28.0,"A":490.6,"Aal":434.3,"Ast":56.3,"nAl":54,"nSt":7,"wkg":1.641,"UTS":13359.0,"R20":0.066,"Ik":900.0,"p":128},
+{"id":"e158","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 495/35","D":29.9,"A":528.4,"Aal":494.4,"Ast":34.1,"nAl":45,"nSt":7,"wkg":1.633,"UTS":11796.0,"R20":0.058,"Ik":985.0,"p":128},
+{"id":"e159","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 490/65","D":30.6,"A":553.8,"Aal":490.3,"Ast":63.6,"nAl":54,"nSt":7,"wkg":1.853,"UTS":15081.0,"R20":0.059,"Ik":960.0,"p":128},
+{"id":"e160","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 510/45","D":30.7,"A":558.8,"Aal":513.5,"Ast":45.3,"nAl":48,"nSt":7,"wkg":1.765,"UTS":13331.0,"R20":0.056,"Ik":995.0,"p":128},
+{"id":"e161","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 570/40","D":32.2,"A":610.6,"Aal":571.2,"Ast":39.5,"nAl":45,"nSt":7,"wkg":1.887,"UTS":13640.0,"R20":0.05,"Ik":1050.0,"p":128},
+{"id":"e162","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 560/50","D":32.2,"A":611.2,"Aal":561.7,"Ast":49.5,"nAl":48,"nSt":7,"wkg":1.94,"UTS":14628.0,"R20":0.051,"Ik":1040.0,"p":128},
+{"id":"e163","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 550/70","D":32.4,"A":620.9,"Aal":549.7,"Ast":71.3,"nAl":54,"nSt":7,"wkg":2.077,"UTS":16632.0,"R20":0.052,"Ik":1020.0,"p":128},
+{"id":"e164","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 650/45","D":34.4,"A":698.8,"Aal":653.5,"Ast":45.3,"nAl":45,"nSt":7,"wkg":2.16,"UTS":15618.0,"R20":0.044,"Ik":1120.0,"p":128},
+{"id":"e165","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 680/85","D":36.0,"A":764.5,"Aal":678.6,"Ast":86.0,"nAl":54,"nSt":19,"wkg":2.55,"UTS":20656.0,"R20":0.042,"Ik":1150.0,"p":128},
+{"id":"e166","fam":"ACSR","std":"DIN 48204 / EN 50182","name":"ACSR 1045/45","D":43.0,"A":1090.9,"Aal":1045.6,"Ast":45.3,"nAl":72,"nSt":7,"wkg":3.248,"UTS":21892.0,"R20":0.027,"Ik":1580.0,"p":128},
+{"id":"e167","fam":"ACSR","std":"EN 50182 (Finlandiya)","name":"ACSR 34/6 SPARROW","D":8.04,"A":39.5,"Aal":33.8,"Ast":5.6,"nAl":6,"nSt":1,"wkg":0.137,"UTS":1218.0,"R20":0.846,"p":130},
+{"id":"e168","fam":"ACSR","std":"EN 50182 (Finlandiya)","name":"ACSR 54/9 RAVEN","D":10.11,"A":62.4,"Aal":53.5,"Ast":8.9,"nAl":6,"nSt":1,"wkg":0.216,"UTS":1864.0,"R20":0.535,"p":130},
+{"id":"e169","fam":"ACSR","std":"EN 50182 (Finlandiya)","name":"ACSR 42/25 SAVO","D":10.6,"A":67.1,"Aal":42.4,"Ast":24.7,"nAl":12,"nSt":7,"wkg":0.31,"UTS":3653.0,"R20":0.681,"p":130},
+{"id":"e170","fam":"ACSR","std":"EN 50182 (Finlandiya)","name":"ACSR 85/14 PIGEON","D":12.75,"A":99.3,"Aal":85.1,"Ast":14.2,"nAl":6,"nSt":1,"wkg":0.344,"UTS":2922.0,"R20":0.336,"p":130},
+{"id":"e171","fam":"ACSR","std":"EN 50182 (Finlandiya)","name":"ACSR 106/25 SUURSAVO","D":14.84,"A":130.6,"Aal":105.9,"Ast":24.7,"nAl":30,"nSt":7,"wkg":0.486,"UTS":4797.0,"R20":0.272,"p":130},
+{"id":"e172","fam":"ACSR","std":"EN 50182 (Finlandiya)","name":"ACSR 93/39 IMATRA","D":14.92,"A":132.4,"Aal":92.9,"Ast":39.5,"nAl":10,"nSt":7,"wkg":0.565,"UTS":6035.0,"R20":0.31,"p":130},
+{"id":"e173","fam":"ACSR","std":"EN 50182 (Finlandiya)","name":"ACSR 89/52 DOTTEREL","D":15.4,"A":141.6,"Aal":89.4,"Ast":52.2,"nAl":12,"nSt":7,"wkg":0.655,"UTS":7212.0,"R20":0.323,"p":130},
+{"id":"e174","fam":"ACSR","std":"EN 50182 (Finlandiya)","name":"ACSR 152/25OSTRICH","D":17.28,"A":176.9,"Aal":152.2,"Ast":24.7,"nAl":26,"nSt":7,"wkg":0.614,"UTS":5478.0,"R20":0.189,"p":130},
+{"id":"e175","fam":"ACSR","std":"EN 50182 (Finlandiya)","name":"ACSR 148/68 KUOPIO","D":19.08,"A":215.3,"Aal":148.3,"Ast":67.1,"nAl":42,"nSt":19,"wkg":0.937,"UTS":10516.0,"R20":0.195,"p":130},
+{"id":"e176","fam":"ACSR","std":"EN 50182 (Finlandiya)","name":"ACSR 305/39 DUCK","D":24.12,"A":344.1,"Aal":304.6,"Ast":39.5,"nAl":54,"nSt":7,"wkg":1.151,"R20":0.094,"p":130},
+{"id":"e177","fam":"ACSR","std":"EN 50182 (Finlandiya)","name":"ACSR 565/72 FINCH","D":32.85,"A":636.6,"Aal":565.0,"Ast":71.6,"nAl":54,"nSt":19,"wkg":2.123,"UTS":17414.0,"R20":0.051,"p":130},
+{"id":"e178","fam":"ACSR","std":"EN 50182 (İsveç)","name":"ACSR RAVEN","D":10.11,"A":62.4,"Aal":53.5,"Ast":8.9,"nAl":6,"nSt":1,"wkg":0.216,"UTS":1864.0,"R20":0.535,"p":131},
+{"id":"e179","fam":"ACSR","std":"EN 50182 (İsveç)","name":"ACSR PIGEON","D":12.75,"A":99.3,"Aal":85.1,"Ast":14.2,"nAl":6,"nSt":1,"wkg":0.344,"UTS":2922.0,"R20":0.336,"p":131},
+{"id":"e180","fam":"ACSR","std":"EN 50182 (İsveç)","name":"ACSR DOTTEREL","D":15.4,"A":141.6,"Aal":89.4,"Ast":52.2,"nAl":12,"nSt":7,"wkg":0.655,"UTS":7212.0,"R20":0.323,"p":131},
+{"id":"e181","fam":"ACSR","std":"EN 50182 (İsveç)","name":"ACSR PARTRIDGE","D":16.3,"A":156.9,"Aal":134.9,"Ast":22.0,"nAl":26,"nSt":7,"wkg":0.545,"UTS":4866.0,"R20":0.214,"p":131},
+{"id":"e182","fam":"ACSR","std":"EN 50182 (İsveç)","name":"ACSR ODEN","D":17.6,"A":184.9,"Aal":116.8,"Ast":68.1,"nAl":12,"nSt":7,"wkg":0.855,"UTS":9362.0,"R20":0.247,"p":131},
+{"id":"e183","fam":"ACSR","std":"EN 50182 (İsveç)","name":"ACSR IBIS","D":19.9,"A":234.1,"Aal":201.3,"Ast":32.7,"nAl":26,"nSt":7,"wkg":0.812,"UTS":7053.0,"R20":0.143,"p":131},
+{"id":"e184","fam":"ACSR","std":"EN 50182 (İsveç)","name":"ACSR ATLE","D":20.1,"A":241.2,"Aal":152.3,"Ast":88.8,"nAl":12,"nSt":7,"wkg":1.115,"UTS":12210.0,"R20":0.189,"p":131},
+{"id":"e185","fam":"ACSR","std":"EN 50182 (İsveç)","name":"ACSR YMER","D":22.9,"A":315.6,"Aal":251.0,"Ast":64.7,"nAl":32,"nSt":7,"wkg":1.2,"UTS":11256.0,"R20":0.115,"p":131},
+{"id":"e186","fam":"ACSR","std":"EN 50182 (İsveç)","name":"ACSR DOVE","D":23.6,"A":328.5,"Aal":282.6,"Ast":45.9,"nAl":26,"nSt":7,"wkg":1.14,"UTS":9756.0,"R20":0.102,"p":131},
+{"id":"e187","fam":"ACSR","std":"EN 50182 (İsveç)","name":"ACSR CONDOR","D":27.7,"A":454.5,"Aal":402.3,"Ast":52.2,"nAl":54,"nSt":7,"wkg":1.521,"UTS":12375.0,"R20":0.071,"p":131},
+{"id":"e188","fam":"ACSR","std":"EN 50182 (İsveç)","name":"ACSR MORKULLA","D":31.7,"A":592.0,"Aal":562.7,"Ast":29.3,"nAl":42,"nSt":7,"wkg":1.784,"UTS":12347.0,"R20":0.051,"p":131},
+{"id":"e189","fam":"ACSR","std":"EN 50182 (İsveç)","name":"ACSR CURLEW","D":31.7,"A":593.6,"Aal":525.5,"Ast":68.1,"nAl":54,"nSt":7,"wkg":1.986,"UTS":15901.0,"R20":0.055,"p":131},
+{"id":"e190","fam":"ACSR","std":"EN 50182 (İsveç)","name":"ACSR RIPA","D":35.2,"A":772.9,"Aal":734.9,"Ast":38.0,"nAl":42,"nSt":7,"wkg":2.328,"UTS":16093.0,"R20":0.039,"p":131},
+{"id":"e191","fam":"ACSR","std":"EN 50182 (İsveç)","name":"ACSR SKATA","D":35.2,"A":774.2,"Aal":685.4,"Ast":88.8,"nAl":54,"nSt":7,"wkg":2.59,"UTS":20739.0,"R20":0.042,"p":131},
+{"id":"e192","fam":"ACSR","std":"EN 50182 (İsveç)","name":"ACSR FALCON","D":39.3,"A":908.7,"Aal":806.2,"Ast":102.4,"nAl":54,"nSt":19,"wkg":3.032,"UTS":24577.0,"R20":0.035,"p":131},
+{"id":"e193","fam":"ACSR","std":"EN 50182 (İsveç)","name":"ACSR ORRE","D":39.2,"A":908.8,"Aal":864.7,"Ast":44.0,"nAl":42,"nSt":7,"wkg":2.733,"UTS":18855.0,"R20":0.033,"p":131},
+{"id":"e194","fam":"ACSR","std":"NF C 34-125 (Fransa)","name":"ACSR CANNA 37,7","D":8.3,"A":37.7,"Aal":28.3,"Ast":9.42,"nAl":9,"nSt":3,"wkg":0.152,"UTS":1626.0,"R20":1.0187,"p":133},
+{"id":"e195","fam":"ACSR","std":"NF C 34-125 (Fransa)","name":"ACSR CANNA 59,7","D":10.0,"A":59.7,"Aal":37.7,"Ast":22.0,"nAl":12,"nSt":7,"wkg":0.276,"UTS":3270.0,"R20":0.766,"p":133},
+{"id":"e196","fam":"ACSR","std":"NF C 34-125 (Fransa)","name":"ACSR CANNA 75,5","D":11.3,"A":75.5,"Aal":47.7,"Ast":27.8,"nAl":12,"nSt":7,"wkg":0.349,"UTS":4115.0,"R20":0.6052,"p":133},
+{"id":"e197","fam":"ACSR","std":"NF C 34-125 (Fransa)","name":"ACSR CANNA 93,3","D":12.5,"A":93.3,"Aal":58.9,"Ast":34.4,"nAl":12,"nSt":7,"wkg":0.431,"UTS":4948.0,"R20":0.4902,"p":133},
+{"id":"e198","fam":"ACSR","std":"NF C 34-125 (Fransa)","name":"ACSR CANNA 116,2","D":14.0,"A":116.2,"Aal":94.2,"Ast":22.0,"nAl":30,"nSt":7,"wkg":0.433,"UTS":4317.0,"R20":0.3067,"p":133},
+{"id":"e199","fam":"ACSR","std":"NF C 34-125 (Fransa)","name":"ACSR CANNA 147,1","D":15.8,"A":147.1,"Aal":119.3,"Ast":27.8,"nAl":30,"nSt":7,"wkg":0.547,"UTS":5403.0,"R20":0.2423,"p":133},
+{"id":"e200","fam":"ACSR","std":"NF C 34-125 (Fransa)","name":"ACSR CANNA 181,6","D":17.5,"A":181.6,"Aal":147.3,"Ast":34.4,"nAl":30,"nSt":7,"wkg":0.676,"UTS":6494.0,"R20":0.1963,"p":133},
+{"id":"e201","fam":"ACSR","std":"NF C 34-125 (Fransa)","name":"ACSR CANNA 228","D":19.6,"A":227.8,"Aal":184.7,"Ast":43.1,"nAl":30,"nSt":7,"wkg":0.848,"UTS":8054.0,"R20":0.1565,"p":133},
+{"id":"e202","fam":"ACSR","std":"NF C 34-125 (Fransa)","name":"ACSR CANNA 288","D":22.1,"A":288.3,"Aal":233.8,"Ast":54.6,"nAl":30,"nSt":7,"wkg":1.073,"UTS":9858.0,"R20":0.1236,"p":133},
+{"id":"e203","fam":"ACSR","std":"UNE 21018 (İspanya)","name":"ACSR LA-30","D":7.14,"A":31.1,"Aal":26.7,"Ast":4.45,"nAl":6,"nSt":1,"wkg":0.1078,"UTS":974.0,"R20":1.0736,"p":132},
+{"id":"e204","fam":"ACSR","std":"UNE 21018 (İspanya)","name":"ACSR LA-56","D":9.45,"A":54.6,"Aal":46.8,"Ast":7.79,"nAl":6,"nSt":1,"wkg":0.1888,"UTS":1629.0,"R20":0.6129,"p":132},
+{"id":"e205","fam":"ACSR","std":"UNE 21018 (İspanya)","name":"ACSR LA-78","D":11.34,"A":78.6,"Aal":67.3,"Ast":11.2,"nAl":6,"nSt":1,"wkg":0.2718,"UTS":2312.0,"R20":0.4256,"p":132},
+{"id":"e206","fam":"ACSR","std":"UNE 21018 (İspanya)","name":"ACSR LA-110","D":14.0,"A":116.2,"Aal":94.2,"Ast":22.0,"nAl":30,"nSt":7,"wkg":0.4325,"UTS":4317.0,"R20":0.3067,"p":132},
+{"id":"e207","fam":"ACSR","std":"UNE 21018 (İspanya)","name":"ACSR LA-145","D":15.75,"A":147.1,"Aal":119.3,"Ast":27.8,"nAl":30,"nSt":7,"wkg":0.5474,"UTS":5403.0,"R20":0.2423,"p":132},
+{"id":"e208","fam":"ACSR","std":"UNE 21018 (İspanya)","name":"ACSR LA-180","D":17.5,"A":181.6,"Aal":147.3,"Ast":34.4,"nAl":30,"nSt":7,"wkg":0.6758,"UTS":6494.0,"R20":0.1963,"p":132},
+{"id":"e209","fam":"ACSR","std":"UNE 21018 (İspanya)","name":"ACSR LA-280 HAWK","D":21.8,"A":281.1,"Aal":241.6,"Ast":39.5,"nAl":26,"nSt":7,"wkg":0.9762,"UTS":8489.0,"R20":0.1195,"p":132},
+{"id":"e210","fam":"ACSR","std":"UNE 21018 (İspanya)","name":"ACSR LA-380 GULL","D":25.4,"A":381.0,"Aal":337.3,"Ast":43.7,"nAl":54,"nSt":7,"wkg":1.2746,"UTS":10718.0,"R20":0.0857,"p":132},
+{"id":"e211","fam":"ACSR","std":"UNE 21018 (İspanya)","name":"ACSR LA-545 CARDINAL","D":30.42,"A":547.3,"Aal":484.5,"Ast":62.8,"nAl":54,"nSt":7,"wkg":1.8311,"UTS":14904.0,"R20":0.0597,"p":132},
+{"id":"e212","fam":"ACSR","std":"UNE 21018 (İspanya)","name":"ACSR LA-635 FINCH","D":32.85,"A":636.6,"Aal":565.0,"Ast":71.6,"nAl":54,"nSt":19,"wkg":2.123,"UTS":17414.0,"R20":0.0512,"p":132},
+{"id":"e213","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW SWAN","D":6.36,"A":24.7,"Aal":21.2,"Ast":3.53,"nAl":6,"nSt":1,"wkg":0.081,"UTS":790.0,"R20":1.282,"p":138},
+{"id":"e214","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW SWANATE","D":6.53,"A":26.5,"Aal":21.1,"Ast":5.35,"nAl":7,"nSt":1,"wkg":0.093,"UTS":1010.0,"R20":1.251,"p":138},
+{"id":"e215","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW SPARROW","D":8.01,"A":39.2,"Aal":33.6,"Ast":5.6,"nAl":6,"nSt":1,"wkg":0.129,"UTS":1230.0,"R20":0.808,"p":138},
+{"id":"e216","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW SPARATE","D":8.24,"A":42.1,"Aal":33.5,"Ast":8.55,"nAl":7,"nSt":1,"wkg":0.149,"UTS":1560.0,"R20":0.787,"p":138},
+{"id":"e217","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW ROBIN","D":9.0,"A":49.5,"Aal":42.4,"Ast":7.07,"nAl":6,"nSt":1,"wkg":0.163,"UTS":1530.0,"R20":0.64,"p":138},
+{"id":"e218","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW GROUSE","D":9.32,"A":54.8,"Aal":40.5,"Ast":14.3,"nAl":8,"nSt":1,"wkg":0.205,"UTS":2170.0,"R20":0.635,"p":139},
+{"id":"e219","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW RAVEN","D":10.11,"A":62.4,"Aal":53.5,"Ast":8.92,"nAl":6,"nSt":1,"wkg":0.205,"UTS":1890.0,"R20":0.507,"p":138},
+{"id":"e220","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW QUAIL","D":11.34,"A":78.6,"Aal":67.3,"Ast":11.22,"nAl":6,"nSt":1,"wkg":0.259,"UTS":2280.0,"R20":0.403,"p":138},
+{"id":"e221","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW PETREL","D":11.71,"A":81.7,"Aal":51.6,"Ast":30.1,"nAl":12,"nSt":7,"wkg":0.342,"UTS":4410.0,"R20":0.469,"p":139},
+{"id":"e222","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW MINORCA","D":12.22,"A":88.9,"Aal":56.1,"Ast":32.8,"nAl":12,"nSt":7,"wkg":0.372,"UTS":4800.0,"R20":0.431,"p":139},
+{"id":"e223","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW PIGEON","D":12.75,"A":99.3,"Aal":85.1,"Ast":14.19,"nAl":6,"nSt":1,"wkg":0.326,"UTS":2800.0,"R20":0.319,"p":138},
+{"id":"e224","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW LEGHORN","D":13.46,"A":108.0,"Aal":68.2,"Ast":39.8,"nAl":12,"nSt":7,"wkg":0.452,"UTS":5780.0,"R20":0.354,"p":139},
+{"id":"e225","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW PENGUIN","D":14.31,"A":125.1,"Aal":107.2,"Ast":17.87,"nAl":6,"nSt":1,"wkg":0.411,"UTS":3420.0,"R20":0.253,"p":138},
+{"id":"e226","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW GUINEA","D":14.63,"A":127.6,"Aal":80.6,"Ast":47.0,"nAl":12,"nSt":7,"wkg":0.534,"UTS":6800.0,"R20":0.3,"p":139},
+{"id":"e227","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW DOTTEREL","D":15.42,"A":141.7,"Aal":89.5,"Ast":52.2,"nAl":12,"nSt":7,"wkg":0.594,"UTS":7540.0,"R20":0.27,"p":139},
+{"id":"e228","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW WAXWING","D":15.45,"A":142.5,"Aal":135.0,"Ast":7.5,"nAl":18,"nSt":1,"wkg":0.421,"UTS":3030.0,"R20":0.21,"p":138},
+{"id":"e229","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW DORKING","D":16.03,"A":153.1,"Aal":96.7,"Ast":56.4,"nAl":12,"nSt":7,"wkg":0.641,"UTS":8130.0,"R20":0.25,"p":139},
+{"id":"e230","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW PARTRIDGE","D":16.28,"A":156.9,"Aal":134.9,"Ast":21.99,"nAl":26,"nSt":7,"wkg":0.52,"UTS":4800.0,"R20":0.204,"p":138},
+{"id":"e231","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW COCHIN","D":16.84,"A":169.6,"Aal":107.1,"Ast":62.5,"nAl":12,"nSt":7,"wkg":0.709,"UTS":8800.0,"R20":0.226,"p":139},
+{"id":"e232","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW OSTRICH","D":17.28,"A":176.9,"Aal":152.2,"Ast":24.71,"nAl":26,"nSt":7,"wkg":0.584,"UTS":5400.0,"R20":0.18,"p":138},
+{"id":"e233","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW MERLIN","D":17.35,"A":179.7,"Aal":170.2,"Ast":9.46,"nAl":18,"nSt":1,"wkg":0.532,"UTS":3800.0,"R20":0.166,"p":138},
+{"id":"e234","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW BRAHMA","D":18.14,"A":194.8,"Aal":103.0,"Ast":91.9,"nAl":16,"nSt":19,"wkg":0.894,"UTS":12000.0,"R20":0.216,"p":139},
+{"id":"e235","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW LINNET","D":18.31,"A":198.4,"Aal":170.6,"Ast":27.83,"nAl":26,"nSt":7,"wkg":0.654,"UTS":6000.0,"R20":0.161,"p":138},
+{"id":"e236","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW ORIOLE","D":18.83,"A":210.3,"Aal":170.5,"Ast":39.78,"nAl":30,"nSt":7,"wkg":0.736,"UTS":7450.0,"R20":0.158,"p":138},
+{"id":"e237","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW CHICKADEE","D":18.85,"A":212.1,"Aal":200.9,"Ast":11.16,"nAl":18,"nSt":1,"wkg":0.628,"UTS":4350.0,"R20":0.141,"p":138},
+{"id":"e238","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW BRANT","D":19.62,"A":227.7,"Aal":201.6,"Ast":26.13,"nAl":24,"nSt":7,"wkg":0.73,"UTS":6250.0,"R20":0.138,"p":138},
+{"id":"e239","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW IBIS","D":19.88,"A":234.1,"Aal":201.3,"Ast":32.73,"nAl":26,"nSt":7,"wkg":0.773,"UTS":7020.0,"R20":0.136,"p":138},
+{"id":"e240","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW LARK","D":20.44,"A":247.8,"Aal":200.9,"Ast":46.88,"nAl":30,"nSt":7,"wkg":0.869,"UTS":8730.0,"R20":0.134,"p":138},
+{"id":"e241","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW PELICAN","D":20.7,"A":255.8,"Aal":242.3,"Ast":13.46,"nAl":18,"nSt":1,"wkg":0.754,"UTS":5100.0,"R20":0.117,"p":138},
+{"id":"e242","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW FLICKER","D":21.49,"A":273.0,"Aal":241.6,"Ast":31.4,"nAl":24,"nSt":7,"wkg":0.876,"UTS":7430.0,"R20":0.115,"p":138},
+{"id":"e243","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW HAWK","D":21.77,"A":280.8,"Aal":241.7,"Ast":39.19,"nAl":26,"nSt":7,"wkg":0.928,"UTS":8430.0,"R20":0.114,"p":138},
+{"id":"e244","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW HEN","D":22.4,"A":297.6,"Aal":241.3,"Ast":56.3,"nAl":30,"nSt":7,"wkg":1.043,"UTS":10400.0,"R20":0.112,"p":138},
+{"id":"e245","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW OSPREY","D":22.35,"A":298.2,"Aal":282.5,"Ast":15.69,"nAl":18,"nSt":1,"wkg":0.879,"UTS":5890.0,"R20":0.1,"p":138},
+{"id":"e246","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW PARAKEET","D":23.22,"A":318.9,"Aal":282.3,"Ast":36.6,"nAl":24,"nSt":7,"wkg":1.022,"UTS":8570.0,"R20":0.098,"p":138},
+{"id":"e247","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW DOVE","D":23.55,"A":328.5,"Aal":282.6,"Ast":45.92,"nAl":26,"nSt":7,"wkg":1.084,"UTS":9750.0,"R20":0.097,"p":138},
+{"id":"e248","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW SWIFT","D":23.66,"A":332.0,"Aal":323.0,"Ast":8.97,"nAl":36,"nSt":1,"wkg":0.946,"UTS":6060.0,"R20":0.088,"p":138},
+{"id":"e249","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW KINGBIRD","D":23.9,"A":341.0,"Aal":323.0,"Ast":17.95,"nAl":18,"nSt":1,"wkg":1.005,"UTS":6680.0,"R20":0.088,"p":138},
+{"id":"e250","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW PEACOCK","D":24.19,"A":345.9,"Aal":306.1,"Ast":39.78,"nAl":24,"nSt":7,"wkg":1.111,"UTS":9330.0,"R20":0.091,"p":138},
+{"id":"e251","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW EAGLE","D":24.22,"A":347.9,"Aal":282.1,"Ast":65.82,"nAl":30,"nSt":7,"wkg":1.217,"UTS":11900.0,"R20":0.095,"p":138},
+{"id":"e252","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW SQUAB","D":24.51,"A":355.6,"Aal":305.8,"Ast":49.81,"nAl":26,"nSt":7,"wkg":1.178,"UTS":10500.0,"R20":0.09,"p":138},
+{"id":"e253","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW ROOK","D":24.84,"A":365.0,"Aal":323.1,"Ast":41.88,"nAl":24,"nSt":7,"wkg":1.168,"UTS":9800.0,"R20":0.086,"p":138},
+{"id":"e254","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW GROSBEAK","D":25.15,"A":374.3,"Aal":321.8,"Ast":52.49,"nAl":26,"nSt":7,"wkg":1.238,"UTS":11000.0,"R20":0.085,"p":138},
+{"id":"e255","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW TEAL","D":25.24,"A":376.7,"Aal":307.1,"Ast":69.62,"nAl":30,"nSt":19,"wkg":1.313,"UTS":12660.0,"R20":0.088,"p":138},
+{"id":"e256","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW WOOD DUCK","D":25.27,"A":378.7,"Aal":307.1,"Ast":71.65,"nAl":30,"nSt":7,"wkg":1.323,"UTS":12600.0,"R20":0.088,"p":138},
+{"id":"e257","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW FLAMINGO","D":25.38,"A":381.0,"Aal":337.3,"Ast":43.72,"nAl":24,"nSt":7,"wkg":1.224,"UTS":10300.0,"R20":0.082,"p":138},
+{"id":"e258","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW GANNET","D":25.76,"A":393.2,"Aal":338.3,"Ast":54.9,"nAl":26,"nSt":7,"wkg":1.298,"UTS":11600.0,"R20":0.081,"p":138},
+{"id":"e259","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW EGRET","D":25.9,"A":396.1,"Aal":322.6,"Ast":73.54,"nAl":30,"nSt":19,"wkg":1.381,"UTS":13300.0,"R20":0.084,"p":138},
+{"id":"e260","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW SCOTER","D":25.9,"A":397.8,"Aal":322.6,"Ast":75.26,"nAl":30,"nSt":7,"wkg":1.391,"UTS":13000.0,"R20":0.083,"p":138},
+{"id":"e261","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW STILT","D":26.32,"A":410.1,"Aal":363.3,"Ast":46.88,"nAl":24,"nSt":7,"wkg":1.314,"UTS":11000.0,"R20":0.076,"p":138},
+{"id":"e262","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW COOT","D":26.41,"A":413.0,"Aal":401.9,"Ast":11.16,"nAl":36,"nSt":1,"wkg":1.182,"UTS":7380.0,"R20":0.071,"p":138},
+{"id":"e263","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW STARLING","D":26.68,"A":421.1,"Aal":361.9,"Ast":59.15,"nAl":26,"nSt":7,"wkg":1.393,"UTS":12200.0,"R20":0.076,"p":138},
+{"id":"e264","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW TERN","D":27.03,"A":431.6,"Aal":403.8,"Ast":27.83,"nAl":45,"nSt":7,"wkg":1.298,"UTS":9540.0,"R20":0.07,"p":138},
+{"id":"e265","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW REDWING","D":27.43,"A":444.5,"Aal":362.1,"Ast":82.41,"nAl":30,"nSt":19,"wkg":1.552,"UTS":14800.0,"R20":0.074,"p":138},
+{"id":"e266","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW CONDOR","D":27.72,"A":454.5,"Aal":402.3,"Ast":52.15,"nAl":54,"nSt":7,"wkg":1.459,"UTS":12400.0,"R20":0.069,"p":138},
+{"id":"e267","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW CUCKCOO","D":27.74,"A":454.5,"Aal":402.3,"Ast":52.15,"nAl":24,"nSt":7,"wkg":1.459,"UTS":12200.0,"R20":0.069,"p":138},
+{"id":"e268","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW DRAKE","D":28.11,"A":468.0,"Aal":402.6,"Ast":65.44,"nAl":26,"nSt":7,"wkg":1.549,"UTS":13600.0,"R20":0.068,"p":138},
+{"id":"e269","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW RUDDY","D":28.73,"A":487.2,"Aal":455.5,"Ast":31.67,"nAl":45,"nSt":7,"wkg":1.47,"UTS":10700.0,"R20":0.062,"p":138},
+{"id":"e270","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW MALLARD","D":28.96,"A":495.6,"Aal":403.8,"Ast":91.78,"nAl":30,"nSt":19,"wkg":1.726,"UTS":16500.0,"R20":0.067,"p":138},
+{"id":"e271","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW CATBIRD","D":28.95,"A":498.1,"Aal":484.6,"Ast":13.46,"nAl":36,"nSt":1,"wkg":1.419,"UTS":8660.0,"R20":0.059,"p":138},
+{"id":"e272","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW CANARY","D":29.52,"A":515.4,"Aal":456.3,"Ast":59.15,"nAl":54,"nSt":7,"wkg":1.653,"UTS":13800.0,"R20":0.061,"p":138},
+{"id":"e273","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW RAIL","D":29.61,"A":517.4,"Aal":483.8,"Ast":33.54,"nAl":45,"nSt":7,"wkg":1.558,"UTS":11300.0,"R20":0.059,"p":138},
+{"id":"e274","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW TANAGER","D":30.12,"A":537.3,"Aal":522.8,"Ast":14.52,"nAl":36,"nSt":1,"wkg":1.537,"UTS":9370.0,"R20":0.055,"p":138},
+{"id":"e275","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW CARDINAL","D":30.42,"A":547.3,"Aal":484.5,"Ast":62.81,"nAl":54,"nSt":7,"wkg":1.751,"UTS":14600.0,"R20":0.057,"p":138},
+{"id":"e276","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW ORTLAN","D":30.81,"A":560.2,"Aal":523.9,"Ast":36.31,"nAl":45,"nSt":7,"wkg":1.687,"UTS":12100.0,"R20":0.054,"p":138},
+{"id":"e277","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW CURLEW","D":31.68,"A":593.6,"Aal":525.5,"Ast":68.12,"nAl":54,"nSt":7,"wkg":1.896,"UTS":15800.0,"R20":0.053,"p":138},
+{"id":"e278","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW BLUEJAY","D":31.98,"A":604.4,"Aal":565.5,"Ast":38.9,"nAl":45,"nSt":7,"wkg":1.819,"UTS":12100.0,"R20":0.05,"p":138},
+{"id":"e279","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW FINCH","D":32.85,"A":636.6,"Aal":565.0,"Ast":71.57,"nAl":54,"nSt":19,"wkg":2.043,"UTS":16700.0,"R20":0.049,"p":138},
+{"id":"e280","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW BUNTING","D":33.12,"A":647.6,"Aal":605.8,"Ast":41.9,"nAl":45,"nSt":7,"wkg":1.948,"UTS":13900.0,"R20":0.047,"p":139},
+{"id":"e281","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW SKYLARK","D":33.42,"A":664.0,"Aal":645.0,"Ast":18.0,"nAl":36,"nSt":1,"wkg":1.893,"UTS":11400.0,"R20":0.044,"p":139},
+{"id":"e282","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW CRACKLE","D":33.97,"A":679.7,"Aal":602.8,"Ast":76.9,"nAl":54,"nSt":19,"wkg":2.187,"UTS":17900.0,"R20":0.046,"p":139},
+{"id":"e283","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW BITTERN","D":34.17,"A":689.1,"Aal":644.4,"Ast":44.7,"nAl":45,"nSt":7,"wkg":2.077,"UTS":14900.0,"R20":0.044,"p":139},
+{"id":"e284","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW PHEASANT","D":35.1,"A":726.8,"Aal":645.4,"Ast":81.7,"nAl":54,"nSt":19,"wkg":2.333,"UTS":18900.0,"R20":0.043,"p":139},
+{"id":"e285","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW DIPPER","D":35.16,"A":731.1,"Aal":684.2,"Ast":46.9,"nAl":45,"nSt":7,"wkg":2.207,"UTS":15800.0,"R20":0.041,"p":139},
+{"id":"e286","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW MARTIN","D":36.17,"A":772.1,"Aal":685.4,"Ast":86.7,"nAl":54,"nSt":19,"wkg":2.478,"UTS":20000.0,"R20":0.041,"p":139},
+{"id":"e287","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW BOBOLINK","D":36.24,"A":775.4,"Aal":725.3,"Ast":50.1,"nAl":45,"nSt":7,"wkg":2.337,"UTS":16700.0,"R20":0.039,"p":139},
+{"id":"e288","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW NUTHACH","D":37.2,"A":817.0,"Aal":764.2,"Ast":52.8,"nAl":45,"nSt":7,"wkg":2.467,"UTS":17600.0,"R20":0.037,"p":139},
+{"id":"e289","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW PLOVER","D":37.24,"A":818.7,"Aal":726.9,"Ast":91.8,"nAl":54,"nSt":19,"wkg":2.625,"UTS":21200.0,"R20":0.038,"p":139},
+{"id":"e290","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW LAPWING","D":38.16,"A":859.7,"Aal":804.2,"Ast":55.6,"nAl":45,"nSt":7,"wkg":2.598,"UTS":18600.0,"R20":0.035,"p":139},
+{"id":"e291","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW PARROT","D":38.25,"A":863.1,"Aal":766.1,"Ast":97.0,"nAl":54,"nSt":19,"wkg":2.788,"UTS":22400.0,"R20":0.036,"p":139},
+{"id":"e292","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW FALCON","D":39.26,"A":908.7,"Aal":806.2,"Ast":102.4,"nAl":54,"nSt":19,"wkg":2.917,"UTS":23600.0,"R20":0.035,"p":139},
+{"id":"e293","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW CHUKAR","D":42.7,"A":976.7,"Aal":903.2,"Ast":73.5,"nAl":84,"nSt":19,"wkg":2.995,"UTS":22000.0,"R20":0.031,"p":139},
+{"id":"e294","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW KIWI","D":44.1,"A":1147.3,"Aal":1099.8,"Ast":47.5,"nAl":72,"nSt":7,"wkg":3.367,"UTS":21900.0,"R20":0.026,"p":139},
+{"id":"e295","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW BLUEBIRD","D":44.76,"A":1181.6,"Aal":1092.8,"Ast":88.8,"nAl":84,"nSt":19,"wkg":3.626,"UTS":26200.0,"R20":0.026,"p":139},
+{"id":"e296","fam":"ACSR/AW","std":"ASTM B549","name":"ACSR/AW THRASHER","D":45.79,"A":1235.3,"Aal":1171.4,"Ast":63.9,"nAl":76,"nSt":19,"wkg":3.678,"UTS":24600.0,"R20":0.024,"p":139},
+{"id":"e297","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 16/2.56","D":5.43,"A":17.6,"Aal":15.0,"Ast":2.56,"nAl":6,"nSt":1,"wkg":0.059,"UTS":591.0,"R20":1.792,"p":137},
+{"id":"e298","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 25/4","D":6.78,"A":28.0,"Aal":24.0,"Ast":4.0,"nAl":6,"nSt":1,"wkg":0.0921,"UTS":900.0,"R20":1.147,"p":137},
+{"id":"e299","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 40/6.4","D":8.55,"A":44.4,"Aal":38.0,"Ast":6.4,"nAl":6,"nSt":1,"wkg":0.1474,"UTS":1421.0,"R20":0.717,"p":137},
+{"id":"e300","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 63/10.08","D":10.7,"A":70.1,"Aal":60.0,"Ast":10.08,"nAl":6,"nSt":1,"wkg":0.2322,"UTS":2117.0,"R20":0.455,"p":137},
+{"id":"e301","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 100/16","D":13.5,"A":112.0,"Aal":96.0,"Ast":16.0,"nAl":6,"nSt":1,"wkg":0.3686,"UTS":3184.0,"R20":0.287,"p":137},
+{"id":"e302","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 125/6.85","D":14.8,"A":130.0,"Aal":123.0,"Ast":6.85,"nAl":18,"nSt":1,"wkg":0.3843,"UTS":2918.0,"R20":0.23,"p":137},
+{"id":"e303","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 125/19.6","D":15.4,"A":140.0,"Aal":120.0,"Ast":19.6,"nAl":26,"nSt":7,"wkg":0.4608,"UTS":4449.0,"R20":0.231,"p":137},
+{"id":"e304","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 160/8.77","D":16.7,"A":167.0,"Aal":158.0,"Ast":8.77,"nAl":18,"nSt":1,"wkg":0.4919,"UTS":3638.0,"R20":0.18,"p":137},
+{"id":"e305","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 160/25","D":17.4,"A":179.0,"Aal":154.0,"Ast":25.0,"nAl":26,"nSt":7,"wkg":0.5898,"UTS":5618.0,"R20":0.18,"p":137},
+{"id":"e306","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 200/10.96","D":18.7,"A":208.0,"Aal":197.0,"Ast":10.96,"nAl":18,"nSt":1,"wkg":0.6149,"UTS":4362.0,"R20":0.144,"p":137},
+{"id":"e307","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 200/31.3","D":19.4,"A":223.0,"Aal":192.0,"Ast":31.3,"nAl":26,"nSt":7,"wkg":0.7372,"UTS":6927.0,"R20":0.144,"p":137},
+{"id":"e308","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 250/24","D":21.3,"A":268.0,"Aal":244.0,"Ast":24.0,"nAl":32,"nSt":7,"wkg":0.8309,"UTS":6780.0,"R20":0.115,"p":137},
+{"id":"e309","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 250/39.1","D":21.7,"A":279.0,"Aal":240.0,"Ast":39.1,"nAl":26,"nSt":7,"wkg":0.9215,"UTS":8658.0,"R20":0.115,"p":137},
+{"id":"e310","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 315/21.4","D":23.7,"A":331.0,"Aal":310.0,"Ast":21.4,"nAl":45,"nSt":7,"wkg":0.9964,"UTS":7833.0,"R20":0.092,"p":137},
+{"id":"e311","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 315/49.3","D":24.4,"A":352.0,"Aal":303.0,"Ast":49.3,"nAl":26,"nSt":7,"wkg":1.1611,"UTS":10758.0,"R20":0.092,"p":137},
+{"id":"e312","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 400/27.2","D":26.7,"A":420.0,"Aal":393.0,"Ast":27.2,"nAl":45,"nSt":7,"wkg":1.2653,"UTS":9750.0,"R20":0.072,"p":137},
+{"id":"e313","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 400/50.2","D":27.2,"A":437.0,"Aal":387.0,"Ast":50.2,"nAl":54,"nSt":7,"wkg":1.4029,"UTS":12420.0,"R20":0.072,"p":137},
+{"id":"e314","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 710/48.3","D":35.6,"A":476.0,"Aal":698.0,"Ast":48.3,"nAl":45,"nSt":7,"wkg":2.2458,"UTS":16957.0,"R20":0.041,"p":137},
+{"id":"e315","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 450/40.6","D":28.3,"A":483.0,"Aal":442.0,"Ast":40.6,"nAl":45,"nSt":7,"wkg":1.4234,"UTS":10748.0,"R20":0.064,"p":137},
+{"id":"e316","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 450/56.5","D":28.9,"A":493.0,"Aal":436.0,"Ast":56.5,"nAl":54,"nSt":7,"wkg":1.5782,"UTS":13972.0,"R20":0.064,"p":137},
+{"id":"e317","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 500/34","D":29.8,"A":526.0,"Aal":492.0,"Ast":34.0,"nAl":45,"nSt":7,"wkg":1.5816,"UTS":11942.0,"R20":0.058,"p":137},
+{"id":"e318","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 500/62.8","D":30.4,"A":547.0,"Aal":484.0,"Ast":62.8,"nAl":54,"nSt":7,"wkg":1.7536,"UTS":15399.0,"R20":0.058,"p":137},
+{"id":"e319","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 560/38.1","D":31.6,"A":588.0,"Aal":550.0,"Ast":38.1,"nAl":45,"nSt":7,"wkg":1.7714,"UTS":13375.0,"R20":0.052,"p":137},
+{"id":"e320","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 560/68.8","D":32.2,"A":612.0,"Aal":543.0,"Ast":68.8,"nAl":54,"nSt":19,"wkg":1.9563,"UTS":16936.0,"R20":0.052,"p":137},
+{"id":"e321","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 630/42.8","D":33.5,"A":662.0,"Aal":619.0,"Ast":42.8,"nAl":45,"nSt":7,"wkg":1.9928,"UTS":15047.0,"R20":0.046,"p":137},
+{"id":"e322","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 630/77.3","D":34.2,"A":688.0,"Aal":611.0,"Ast":77.3,"nAl":54,"nSt":19,"wkg":2.2009,"UTS":19052.0,"R20":0.046,"p":137},
+{"id":"e323","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 710/87.2","D":36.3,"A":775.0,"Aal":688.0,"Ast":87.2,"nAl":54,"nSt":19,"wkg":2.4803,"UTS":21472.0,"R20":0.041,"p":137},
+{"id":"e324","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 800/34.2","D":37.4,"A":825.0,"Aal":791.0,"Ast":34.2,"nAl":72,"nSt":7,"wkg":2.4128,"UTS":16767.0,"R20":0.036,"p":137},
+{"id":"e325","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 800/65.3","D":37.9,"A":849.0,"Aal":784.0,"Ast":65.3,"nAl":84,"nSt":7,"wkg":2.5989,"UTS":20637.0,"R20":0.036,"p":137},
+{"id":"e326","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 800/98.2","D":38.5,"A":873.0,"Aal":775.0,"Ast":98.2,"nAl":54,"nSt":19,"wkg":2.7947,"UTS":24194.0,"R20":0.036,"p":137},
+{"id":"e327","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 900/38.5","D":39.7,"A":929.0,"Aal":890.0,"Ast":38.5,"nAl":72,"nSt":7,"wkg":2.7144,"UTS":18863.0,"R20":0.032,"p":137},
+{"id":"e328","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 900/73.5","D":40.2,"A":956.0,"Aal":882.0,"Ast":73.5,"nAl":84,"nSt":7,"wkg":2.9238,"UTS":22482.0,"R20":0.032,"p":137},
+{"id":"e329","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 1000/42.7","D":41.8,"A":1032.0,"Aal":989.0,"Ast":42.7,"nAl":72,"nSt":7,"wkg":3.016,"UTS":20959.0,"R20":0.029,"p":137},
+{"id":"e330","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 1120/89.4","D":44.9,"A":1187.0,"Aal":1098.0,"Ast":89.4,"nAl":84,"nSt":19,"wkg":3.6284,"UTS":28288.0,"R20":0.026,"p":137},
+{"id":"e331","fam":"ACSR/AW","std":"IEC 61089","name":"ACSR/AW 1250/99.8","D":47.4,"A":1325.0,"Aal":1225.0,"Ast":99.8,"nAl":84,"nSt":19,"wkg":4.0495,"UTS":31572.0,"R20":0.023,"p":137},
+{"id":"e332","fam":"ACSR/AW","std":"UNE 21018","name":"ACSR/AW LARL-30","D":7.14,"A":31.1,"Aal":26.7,"Ast":4.4,"nAl":6,"nSt":1,"wkg":0.103,"UTS":1020.0,"R20":1.018,"p":136},
+{"id":"e333","fam":"ACSR/AW","std":"UNE 21018","name":"ACSR/AW LARL-56","D":9.45,"A":54.6,"Aal":46.8,"Ast":7.8,"nAl":6,"nSt":1,"wkg":0.18,"UTS":720.0,"R20":0.581,"p":136},
+{"id":"e334","fam":"ACSR/AW","std":"UNE 21018","name":"ACSR/AW LARL-78","D":11.34,"A":78.6,"Aal":67.4,"Ast":11.2,"nAl":6,"nSt":1,"wkg":0.259,"UTS":2300.0,"R20":0.403,"p":136},
+{"id":"e335","fam":"ACSR/AW","std":"UNE 21018","name":"ACSR/AW LARL-145","D":15.75,"A":147.1,"Aal":119.3,"Ast":27.8,"nAl":30,"nSt":7,"wkg":0.514,"UTS":5510.0,"R20":0.224,"p":136},
+{"id":"e336","fam":"ACSR/AW","std":"UNE 21018","name":"ACSR/AW LARL-180","D":17.5,"A":181.6,"Aal":147.3,"Ast":34.3,"nAl":20,"nSt":7,"wkg":0.634,"UTS":6630.0,"R20":0.182,"p":136},
+{"id":"e337","fam":"ACSR/AW","std":"UNE 21018","name":"ACSR/AW LARL-280","D":21.8,"A":281.1,"Aal":241.7,"Ast":39.4,"nAl":26,"nSt":7,"wkg":0.929,"UTS":8760.0,"R20":0.113,"p":136},
+{"id":"e338","fam":"ACSR/AW","std":"UNE 21018","name":"ACSR/AW LARL-380","D":25.38,"A":381.0,"Aal":337.3,"Ast":43.7,"nAl":54,"nSt":7,"wkg":1.222,"UTS":10960.0,"R20":0.082,"p":136},
+{"id":"e339","fam":"ACSR/AW","std":"UNE 21018","name":"ACSR/AW LARL-455","D":27.72,"A":454.4,"Aal":402.3,"Ast":52.2,"nAl":54,"nSt":7,"wkg":1.457,"UTS":12940.0,"R20":0.069,"p":136},
+{"id":"e340","fam":"ACSR/AW","std":"UNE 21018","name":"ACSR/AW LARL-516","D":29.61,"A":516.8,"Aal":483.4,"Ast":33.4,"nAl":45,"nSt":7,"wkg":1.56,"UTS":11740.0,"R20":0.059,"p":136},
+{"id":"e341","fam":"ACSR/AW","std":"UNE 21018","name":"ACSR/AW LARL-545","D":30.42,"A":547.3,"Aal":484.5,"Ast":62.8,"nAl":54,"nSt":7,"wkg":1.755,"UTS":15320.0,"R20":0.057,"p":136},
+{"id":"e342","fam":"ACSR/AW","std":"UNE 21018","name":"ACSR/AW LARL-635","D":32.85,"A":636.6,"Aal":565.0,"Ast":71.6,"nAl":54,"nSt":19,"wkg":2.037,"UTS":17750.0,"R20":0.049,"p":136},
+{"id":"e343","fam":"AACSR","std":"EN 50182 (Finlandiya)","name":"AACSR 106/25","D":14.8,"A":130.6,"Aal":105.9,"Ast":24.7,"nAl":30,"nSt":7,"wkg":0.486,"UTS":6333.0,"R20":0.317,"p":130},
+{"id":"e344","fam":"AAAC","std":"AAAC (s.115 tablo 2)","name":"AAAC 16 mm²","D":5.5,"A":18.411539,"Aal":18.411539,"nAl":7,"wkg":0.05,"UTS":543.0,"R20":1.7896,"Ik":136.0,"p":115},
+{"id":"e345","fam":"AAAC","std":"AAAC (s.115 tablo 2)","name":"AAAC 25 mm²","D":6.9,"A":28.830946,"Aal":28.830946,"nAl":7,"wkg":0.079,"UTS":849.0,"R20":1.1453,"Ik":180.0,"p":115},
+{"id":"e346","fam":"AAAC","std":"AAAC (s.115 tablo 2)","name":"AAAC 40 mm²","D":8.7,"A":45.918068,"Aal":45.918068,"nAl":7,"wkg":0.126,"UTS":1358.0,"R20":0.7158,"Ik":241.0,"p":115},
+{"id":"e347","fam":"AAAC","std":"AAAC (s.115 tablo 2)","name":"AAAC 63 mm²","D":10.9,"A":72.443791,"Aal":72.443791,"nAl":7,"wkg":0.198,"UTS":2139.0,"R20":0.4545,"Ik":319.0,"p":115},
+{"id":"e348","fam":"AAAC","std":"AAAC (s.115 tablo 2)","name":"AAAC 100 mm²","D":13.9,"A":115.327552,"Aal":115.327552,"nAl":19,"wkg":0.316,"UTS":3395.0,"R20":0.2877,"Ik":426.0,"p":115},
+{"id":"e349","fam":"AAAC","std":"AAAC (s.115 tablo 2)","name":"AAAC 125 mm²","D":15.5,"A":143.405851,"Aal":143.405851,"nAl":19,"wkg":0.395,"UTS":4244.0,"R20":0.2302,"Ik":489.0,"p":115},
+{"id":"e350","fam":"AAAC","std":"AAAC (s.115 tablo 2)","name":"AAAC 160 mm²","D":17.6,"A":183.847494,"Aal":183.847494,"nAl":19,"wkg":0.506,"UTS":5432.0,"R20":0.1798,"Ik":518.0,"p":115},
+{"id":"e351","fam":"AAAC","std":"AAAC (s.115 tablo 2)","name":"AAAC 200 mm²","D":19.6,"A":230.477526,"Aal":230.477526,"nAl":19,"wkg":0.633,"UTS":6791.0,"R20":0.1439,"Ik":597.0,"p":115},
+{"id":"e352","fam":"AAAC","std":"AAAC (s.115 tablo 2)","name":"AAAC 250 mm²","D":22.0,"A":287.589167,"Aal":287.589167,"nAl":19,"wkg":0.791,"UTS":8488.0,"R20":0.1151,"Ik":685.0,"p":115},
+{"id":"e353","fam":"AAAC","std":"AAAC (s.115 tablo 2)","name":"AAAC 315 mm²","D":24.7,"A":362.110415,"Aal":362.110415,"nAl":37,"wkg":0.999,"UTS":10695.0,"R20":0.0916,"Ik":794.0,"p":115},
+{"id":"e354","fam":"AAAC","std":"AAAC (s.115 tablo 2)","name":"AAAC 400 mm²","D":27.9,"A":460.317779,"Aal":460.317779,"nAl":37,"wkg":1.268,"UTS":13581.0,"R20":0.0721,"Ik":921.0,"p":115},
+{"id":"e355","fam":"AAAC","std":"AAAC (s.115 tablo 2)","name":"AAAC 450 mm²","D":29.6,"A":517.507332,"Aal":517.507332,"nAl":37,"wkg":1.427,"UTS":15279.0,"R20":0.0641,"Ik":992.0,"p":115},
+{"id":"e356","fam":"AAAC","std":"AAAC (s.115 tablo 2)","name":"AAAC 500 mm²","D":31.2,"A":575.455344,"Aal":575.455344,"nAl":37,"wkg":1.586,"UTS":16976.0,"R20":0.0577,"Ik":1059.0,"p":115},
+{"id":"e357","fam":"AAAC","std":"AAAC (s.115 tablo 2)","name":"AAAC 560 mm²","D":33.0,"A":645.285409,"Aal":645.285409,"nAl":61,"wkg":1.778,"UTS":19014.0,"R20":0.0516,"Ik":1137.0,"p":115},
+{"id":"e358","fam":"AAAC","std":"AAAC (s.115 tablo 2)","name":"AAAC 630 mm²","D":35.0,"A":724.968136,"Aal":724.968136,"nAl":61,"wkg":2.001,"UTS":21390.0,"R20":0.0485,"Ik":1225.0,"p":115},
+{"id":"e359","fam":"AAAC","std":"AAAC (s.115 tablo 2)","name":"AAAC 710 mm²","D":37.2,"A":817.183934,"Aal":817.183934,"nAl":61,"wkg":2.255,"UTS":24107.0,"R20":0.0407,"Ik":1449.0,"p":115},
+{"id":"e360","fam":"AAAC","std":"AAAC (s.115 tablo 2)","name":"AAAC 800 mm²","D":39.5,"A":919.110944,"Aal":919.110944,"nAl":61,"wkg":2.541,"UTS":27162.0,"R20":0.0361,"Ik":1562.0,"p":115},
+{"id":"e361","fam":"AAAC","std":"AAAC (s.115 tablo 2)","name":"AAAC 900 mm²","D":41.8,"A":1037.483563,"Aal":1037.483563,"nAl":91,"wkg":2.861,"UTS":30558.0,"R20":0.0321,"Ik":1683.0,"p":115},
+{"id":"e362","fam":"AAAC","std":"AAAC (s.115 tablo 2)","name":"AAAC 1000 mm²","D":44.1,"A":1149.264572,"Aal":1149.264572,"nAl":91,"wkg":3.179,"UTS":33953.0,"R20":0.0289,"Ik":1799.0,"p":115},
+{"id":"e363","fam":"AAAC","std":"AAAC (s.115 tablo 2)","name":"AAAC 1120 mm²","D":46.7,"A":1290.949144,"Aal":1290.949144,"nAl":91,"wkg":3.561,"UTS":38027.0,"R20":0.0258,"Ik":1929.0,"p":115},
+{"id":"e364","fam":"AAAC","std":"AAAC (s.115 tablo 2)","name":"AAAC 1250 mm²","D":49.4,"A":1440.867202,"Aal":1440.867202,"nAl":91,"wkg":3.974,"UTS":42441.0,"R20":0.0231,"Ik":2069.0,"p":115},
+{"id":"e365","fam":"AAAC","std":"ASTM B399","name":"AAAC ALTON","D":6.4,"A":24.709255,"Aal":24.709255,"nAl":7,"wkg":0.068,"UTS":784.0,"R20":1.3576,"Ik":162.0,"p":115},
+{"id":"e366","fam":"AAAC","std":"ASTM B399","name":"AAAC AMES","D":8.0,"A":39.193175,"Aal":39.193175,"nAl":7,"wkg":0.108,"UTS":1240.0,"R20":0.8533,"Ik":216.0,"p":115},
+{"id":"e367","fam":"AAAC","std":"ASTM B399","name":"AAAC AZUSA","D":10.1,"A":62.437819,"Aal":62.437819,"nAl":7,"wkg":0.172,"UTS":1900.0,"R20":0.5364,"Ik":288.0,"p":115},
+{"id":"e368","fam":"AAAC","std":"ASTM B399","name":"AAAC ANAHEIM","D":11.4,"A":78.554582,"Aal":78.554582,"nAl":7,"wkg":0.217,"UTS":2400.0,"R20":0.4255,"Ik":333.0,"p":115},
+{"id":"e369","fam":"AAAC","std":"ASTM B399","name":"AAAC AMHERST","D":12.8,"A":99.30378,"Aal":99.30378,"nAl":7,"wkg":0.273,"UTS":3020.0,"R20":0.3379,"Ik":384.0,"p":115},
+{"id":"e370","fam":"AAAC","std":"ASTM B399","name":"AAAC ALLIANCE","D":14.3,"A":125.090601,"Aal":125.090601,"nAl":7,"wkg":0.345,"UTS":3810.0,"R20":0.2658,"Ik":444.0,"p":115},
+{"id":"e371","fam":"AAAC","std":"ASTM B399","name":"AAAC BUTTE","D":16.3,"A":158.591053,"Aal":158.591053,"nAl":19,"wkg":0.437,"UTS":4670.0,"R20":0.2114,"Ik":516.0,"p":115},
+{"id":"e372","fam":"AAAC","std":"ASTM B399","name":"AAAC CANTON","D":18.3,"A":199.896713,"Aal":199.896713,"nAl":19,"wkg":0.551,"UTS":5900.0,"R20":0.1675,"Ik":596.0,"p":115},
+{"id":"e373","fam":"AAAC","std":"ASTM B399","name":"AAAC CAIRO","D":19.9,"A":236.3794,"Aal":236.3794,"nAl":19,"wkg":0.65,"UTS":6960.0,"R20":0.1421,"Ik":661.0,"p":115},
+{"id":"e374","fam":"AAAC","std":"ASTM B399","name":"AAAC DARIEN","D":21.8,"A":283.671994,"Aal":283.671994,"nAl":19,"wkg":0.781,"UTS":8360.0,"R20":0.1181,"Ik":741.0,"p":115},
+{"id":"e375","fam":"AAAC","std":"ASTM B399","name":"AAAC ELGIN","D":23.5,"A":331.043677,"Aal":331.043677,"nAl":19,"wkg":0.911,"UTS":9750.0,"R20":0.1013,"Ik":817.0,"p":115},
+{"id":"e376","fam":"AAAC","std":"ASTM B399","name":"AAAC FLINT","D":25.2,"A":374.524733,"Aal":374.524733,"nAl":37,"wkg":0.001035,"UTS":10800.0,"R20":0.0892,"Ik":885.0,"p":115},
+{"id":"e377","fam":"AAAC","std":"ASTM B399","name":"AAAC GREELEY","D":28.1,"A":469.616894,"Aal":469.616894,"nAl":37,"wkg":0.001295,"UTS":13600.0,"R20":0.0712,"Ik":1018.0,"p":115},
+{"id":"e378","fam":"AAAC","std":"BS 3242 / EN 50182","name":"AAAC 19-AL3 (BOX)","D":5.6,"A":18.8,"Aal":18.8,"nAl":7,"wkg":0.0514,"UTS":555.0,"R20":1.748,"Ik":138.0,"p":113},
+{"id":"e379","fam":"AAAC","std":"BS 3242 / EN 50182","name":"AAAC 24-AL3 (ACACIA)","D":6.2,"A":23.8,"Aal":23.8,"nAl":7,"wkg":0.0649,"UTS":702.0,"R20":1.3828,"Ik":160.0,"p":113},
+{"id":"e380","fam":"AAAC","std":"BS 3242 / EN 50182","name":"AAAC 30-AL3 (ALMOND)","D":7.0,"A":30.1,"Aal":30.1,"nAl":7,"wkg":0.0822,"UTS":888.0,"R20":1.0926,"Ik":185.0,"p":113},
+{"id":"e381","fam":"AAAC","std":"BS 3242 / EN 50182","name":"AAAC 42-AL3 (CEDAR)","D":7.6,"A":35.5,"Aal":35.5,"nAl":7,"wkg":0.0968,"UTS":1046.0,"R20":0.9273,"Ik":205.0,"p":113},
+{"id":"e382","fam":"AAAC","std":"BS 3242 / EN 50182","name":"AAAC 48-AL3 (DEODAR)","D":8.3,"A":42.2,"Aal":42.2,"nAl":7,"wkg":0.1152,"UTS":1244.0,"R20":0.7797,"Ik":228.0,"p":113},
+{"id":"e383","fam":"AAAC","std":"BS 3242 / EN 50182","name":"AAAC 48-AL3 (FIR)","D":8.9,"A":47.8,"Aal":47.8,"nAl":7,"wkg":0.1306,"UTS":1411.0,"R20":0.6875,"Ik":246.0,"p":113},
+{"id":"e384","fam":"AAAC","std":"BS 3242 / EN 50182","name":"AAAC 60-AL3 (HAZEL)","D":9.9,"A":59.9,"Aal":59.9,"nAl":7,"wkg":0.1634,"UTS":1766.0,"R20":0.5494,"Ik":283.0,"p":113},
+{"id":"e385","fam":"AAAC","std":"BS 3242 / EN 50182","name":"AAAC 72-AL3 (PINE)","D":10.8,"A":71.6,"Aal":71.6,"nAl":7,"wkg":0.1956,"UTS":2114.0,"R20":0.4591,"Ik":316.0,"p":113},
+{"id":"e386","fam":"AAAC","std":"BS 3242 / EN 50182","name":"AAAC 84-AL3 (HOLLY)","D":11.7,"A":84.1,"Aal":84.1,"nAl":7,"wkg":0.2295,"UTS":2479.0,"R20":0.3913,"Ik":350.0,"p":113},
+{"id":"e387","fam":"AAAC","std":"BS 3242 / EN 50182","name":"AAAC 90-AAL3 (WILLOW)","D":12.1,"A":89.7,"Aal":89.7,"nAl":7,"wkg":0.245,"UTS":2647.0,"R20":0.3665,"Ik":364.0,"p":113},
+{"id":"e388","fam":"AAAC","std":"BS 3242 / EN 50182","name":"AAAC 119-AL3 (AOK)","D":14.0,"A":118.9,"Aal":118.9,"nAl":7,"wkg":0.3245,"UTS":3507.0,"R20":0.2767,"Ik":434.0,"p":113},
+{"id":"e389","fam":"AAAC","std":"BS 3242 / EN 50182","name":"AAAC 151-AL3 (MULBERRY)","D":15.9,"A":150.9,"Aal":150.9,"nAl":19,"wkg":0.4143,"UTS":4452.0,"R20":0.2192,"Ik":503.0,"p":113},
+{"id":"e390","fam":"AAAC","std":"BS 3242 / EN 50182","name":"AAAC 181-AL3 (ASH)","D":17.4,"A":180.7,"Aal":180.7,"nAl":19,"wkg":0.4691,"UTS":5331.0,"R20":0.183,"Ik":563.0,"p":113},
+{"id":"e391","fam":"AAAC","std":"BS 3242 / EN 50182","name":"AAAC 211-AL3 (ELM)","D":18.8,"A":211.0,"Aal":211.0,"nAl":37,"wkg":0.5792,"UTS":6224.0,"R20":0.1568,"Ik":620.0,"p":113},
+{"id":"e392","fam":"AAAC","std":"BS 3242 / EN 50182","name":"AAAC 239-AL3 (POPLAR)","D":20.1,"A":239.4,"Aal":239.4,"nAl":37,"wkg":0.6594,"UTS":7061.0,"R20":0.1387,"Ik":671.0,"p":113},
+{"id":"e393","fam":"AAAC","std":"BS 3242 / EN 50182","name":"AAAC 303-AL3 (SYCAMORE)","D":22.6,"A":303.2,"Aal":303.2,"nAl":37,"wkg":0.8352,"UTS":8940.0,"R20":0.1095,"Ik":777.0,"p":113},
+{"id":"e394","fam":"AAAC","std":"BS 3242 / EN 50182","name":"AAAC 362-AL3 (UPAS)","D":24.7,"A":362.1,"Aal":362.1,"nAl":37,"wkg":0.9975,"UTS":10632.0,"R20":0.0917,"Ik":870.0,"p":113},
+{"id":"e395","fam":"AAAC","std":"BS 3242 / EN 50182","name":"AAAC 479-AL3 (YEW)","D":28.4,"A":479.0,"Aal":479.0,"nAl":37,"wkg":1.3196,"UTS":14131.0,"R20":0.0693,"Ik":1037.0,"p":113},
+{"id":"e396","fam":"AAAC","std":"BS 3242 / EN 50182","name":"AAAC 498-AL3 (TOTARA)","D":29.0,"A":489.1,"Aal":489.1,"nAl":37,"wkg":1.3721,"UTS":14693.0,"R20":0.0666,"Ik":1062.0,"p":113},
+{"id":"e397","fam":"AAAC","std":"BS 3242 / EN 50182","name":"AAAC 587-AL3 (RUBUS)","D":31.5,"A":586.9,"Aal":586.9,"nAl":61,"wkg":1.622,"UTS":17313.0,"R20":0.0567,"Ik":1177.0,"p":113},
+{"id":"e398","fam":"AAAC","std":"BS 3242 / EN 50182","name":"AAAC 659-AL3 (SORBUS)","D":33.4,"A":659.4,"Aal":659.4,"nAl":61,"wkg":1.822,"UTS":19453.0,"R20":0.0505,"Ik":1264.0,"p":113},
+{"id":"e399","fam":"AAAC","std":"BS 3242 / EN 50182","name":"AAAC 821-AL3 (ARAUCARIA)","D":37.3,"A":821.1,"Aal":821.1,"nAl":61,"wkg":2.2694,"UTS":24224.0,"R20":0.0406,"Ik":1454.0,"p":113},
+{"id":"e400","fam":"AAAC","std":"BS 3242 / EN 50182","name":"AAAC 996-AL3 (REDWOOD)","D":41.0,"A":996.2,"Aal":996.2,"nAl":61,"wkg":2.7532,"UTS":29388.0,"R20":0.0334,"Ik":1639.0,"p":113},
+{"id":"e401","fam":"AAAC","std":"EN 50182 AL2 (İspanya)","name":"AAAC 28-AL2 (D 28)","D":6.8,"A":27.8,"Aal":27.8,"nAl":7,"wkg":0.076,"UTS":905.0,"R20":1.193,"Ik":175.0,"p":114},
+{"id":"e402","fam":"AAAC","std":"EN 50182 AL2 (İspanya)","name":"AAAC 43-AL2 (D 40)","D":8.4,"A":43.1,"Aal":43.1,"nAl":7,"wkg":0.1177,"UTS":1401.0,"R20":0.7704,"Ik":230.0,"p":114},
+{"id":"e403","fam":"AAAC","std":"EN 50182 AL2 (İspanya)","name":"AAAC 55-AL2 (D 56)","D":9.5,"A":54.6,"Aal":54.6,"nAl":7,"wkg":0.1489,"UTS":1773.0,"R20":0.6087,"Ik":266.0,"p":114},
+{"id":"e404","fam":"AAAC","std":"EN 50182 AL2 (İspanya)","name":"AAAC 76-AL2 (D 80)","D":11.3,"A":75.5,"Aal":75.5,"nAl":19,"wkg":0.2074,"UTS":2455.0,"R20":0.442,"Ik":326.0,"p":114},
+{"id":"e405","fam":"AAAC","std":"EN 50182 AL2 (İspanya)","name":"AAAC 117-AL2 (D 110)","D":14.0,"A":117.0,"Aal":117.0,"nAl":19,"wkg":0.3212,"UTS":3802.0,"R20":0.2854,"Ik":428.0,"p":114},
+{"id":"e406","fam":"AAAC","std":"EN 50182 AL2 (İspanya)","name":"AAAC 148-AL2 (D145)","D":15.8,"A":148.1,"Aal":148.1,"nAl":19,"wkg":0.4065,"UTS":4812.0,"R20":0.2255,"Ik":496.0,"p":114},
+{"id":"e407","fam":"AAAC","std":"EN 50182 AL2 (İspanya)","name":"AAAC 279-AL2 (D 280)","D":21.7,"A":279.3,"Aal":279.3,"nAl":37,"wkg":0.7693,"UTS":9076.0,"R20":0.12,"Ik":735.0,"p":114},
+{"id":"e408","fam":"AAAC","std":"EN 50182 AL2 (İspanya)","name":"AAAC 381-AL2 (D 400)","D":25.4,"A":381.1,"Aal":381.1,"nAl":61,"wkg":1.053,"UTS":12382.0,"R20":0.0882,"Ik":892.0,"p":114},
+{"id":"e409","fam":"AAAC","std":"EN 50182 AL2 (İspanya)","name":"AAAC 454-AL2 (D 450)","D":27.7,"A":454.5,"Aal":454.5,"nAl":61,"wkg":1.2561,"UTS":14771.0,"R20":0.074,"Ik":996.0,"p":114},
+{"id":"e410","fam":"AAAC","std":"EN 50182 AL2 (İspanya)","name":"AAAC 547-AL2 (D 550)","D":30.4,"A":547.3,"Aal":547.3,"nAl":61,"wkg":1.5127,"UTS":17788.0,"R20":0.0614,"Ik":1119.0,"p":114},
+{"id":"e411","fam":"AAAC","std":"EN 50182 AL2 (İspanya)","name":"AAAC 638-AL2 (D 630)","D":32.9,"A":638.3,"Aal":638.3,"nAl":61,"wkg":1.764,"UTS":20106.0,"R20":0.0527,"Ik":1233.0,"p":114},
+{"id":"e412","fam":"AAAC","std":"EN 50182 AL3 (Almanya)","name":"AAAC 16-AL3","D":5.1,"A":15.9,"Aal":15.9,"nAl":7,"wkg":0.0434,"UTS":469.0,"R20":2.0701,"Ik":105.0,"p":114},
+{"id":"e413","fam":"AAAC","std":"EN 50182 AL3 (Almanya)","name":"AAAC 24-AL3","D":6.3,"A":24.2,"Aal":24.2,"nAl":7,"wkg":0.0662,"UTS":715.0,"R20":1.3566,"Ik":135.0,"p":114},
+{"id":"e414","fam":"AAAC","std":"EN 50182 AL3 (Almanya)","name":"AAAC 34-AL3","D":7.5,"A":34.4,"Aal":34.4,"nAl":7,"wkg":0.0938,"UTS":1014.0,"R20":0.9572,"Ik":170.0,"p":114},
+{"id":"e415","fam":"AAAC","std":"EN 50182 AL3 (Almanya)","name":"AAAC 48-AL3","D":9.0,"A":48.3,"Aal":48.3,"nAl":19,"wkg":0.1327,"UTS":1426.0,"R20":0.6841,"Ik":210.0,"p":114},
+{"id":"e416","fam":"AAAC","std":"EN 50182 AL3 (Almanya)","name":"AAAC 49-AL3","D":9.0,"A":49.5,"Aal":49.5,"nAl":7,"wkg":0.1351,"UTS":1460.0,"R20":0.6647,"Ik":210.0,"p":114},
+{"id":"e417","fam":"AAAC","std":"EN 50182 AL3 (Almanya)","name":"AAAC 66-AL3","D":10.5,"A":65.8,"Aal":65.8,"nAl":19,"wkg":0.1807,"UTS":1941.0,"R20":0.5026,"Ik":255.0,"p":114},
+{"id":"e418","fam":"AAAC","std":"EN 50182 AL3 (Almanya)","name":"AAAC 93-AL3","D":12.5,"A":93.3,"Aal":93.3,"nAl":19,"wkg":0.256,"UTS":2751.0,"R20":0.3546,"Ik":320.0,"p":114},
+{"id":"e419","fam":"AAAC","std":"EN 50182 AL3 (Almanya)","name":"AAAC 117-AL3","D":14.0,"A":117.0,"Aal":117.0,"nAl":19,"wkg":0.3212,"UTS":3451.0,"R20":0.2827,"Ik":365.0,"p":114},
+{"id":"e420","fam":"AAAC","std":"EN 50182 AL3 (Almanya)","name":"AAAC 147-AL3","D":15.8,"A":147.1,"Aal":147.1,"nAl":37,"wkg":0.4053,"UTS":4340.0,"R20":0.2256,"Ik":425.0,"p":114},
+{"id":"e421","fam":"AAAC","std":"EN 50182 AL3 (Almanya)","name":"AAAC 182-AL3","D":17.5,"A":181.6,"Aal":181.6,"nAl":37,"wkg":0.5003,"UTS":5358.0,"R20":0.1827,"Ik":490.0,"p":114},
+{"id":"e422","fam":"AAAC","std":"EN 50182 AL3 (Almanya)","name":"AAAC 243-AL3","D":20.3,"A":242.5,"Aal":242.5,"nAl":61,"wkg":0.6703,"UTS":7155.0,"R20":0.1373,"Ik":585.0,"p":114},
+{"id":"e423","fam":"AAAC","std":"EN 50182 AL3 (Almanya)","name":"AAAC 299-AL3","D":22.5,"A":299.4,"Aal":299.4,"nAl":61,"wkg":0.8275,"UTS":8833.0,"R20":0.1112,"Ik":670.0,"p":114},
+{"id":"e424","fam":"AAAC","std":"EN 50182 AL3 (Almanya)","name":"AAAC 400-AL3","D":26.0,"A":400.1,"Aal":400.1,"nAl":61,"wkg":1.1059,"UTS":11804.0,"R20":0.0832,"Ik":810.0,"p":114},
+{"id":"e425","fam":"AAAC","std":"EN 50182 AL3 (Almanya)","name":"AAAC 500-AL3","D":29.1,"A":499.8,"Aal":499.8,"nAl":61,"wkg":1.3814,"UTS":14745.0,"R20":0.0666,"Ik":930.0,"p":114},
+{"id":"e426","fam":"AAAC","std":"EN 50182 AL3 (Almanya)","name":"AAAC 626-AL3","D":32.6,"A":626.2,"Aal":626.2,"nAl":91,"wkg":1.7377,"UTS":18473.0,"R20":0.0534,"Ik":1075.0,"p":114},
+{"id":"e427","fam":"AAAC","std":"EN 50182 AL3 (Almanya)","name":"AAAC 802-AL3","D":36.9,"A":802.1,"Aal":802.1,"nAl":91,"wkg":2.2258,"UTS":23662.0,"R20":0.0417,"Ik":1255.0,"p":114},
+{"id":"e428","fam":"AAAC","std":"EN 50182 AL3 (Almanya)","name":"AAAC 1000-AL3","D":41.1,"A":999.7,"Aal":999.7,"nAl":91,"wkg":2.7743,"UTS":24991.0,"R20":0.0334,"Ik":1450.0,"p":114},
+{"id":"e429","fam":"AAAC","std":"NF C 34-125 AL4 (Fransa)","name":"AAAC 22-AL4","D":6.0,"A":22.0,"Aal":22.0,"nAl":7,"wkg":0.06,"UTS":715.0,"R20":1.4989,"Ik":152.0,"p":116},
+{"id":"e430","fam":"AAAC","std":"NF C 34-125 AL4 (Fransa)","name":"AAAC 34-AL4","D":7.5,"A":34.4,"Aal":34.4,"nAl":7,"wkg":0.0938,"UTS":1117.0,"R20":0.9593,"Ik":201.0,"p":116},
+{"id":"e431","fam":"AAAC","std":"NF C 34-125 AL4 (Fransa)","name":"AAAC 55-AL4","D":9.45,"A":54.6,"Aal":54.6,"nAl":7,"wkg":0.1489,"UTS":1773.0,"R20":0.6042,"Ik":267.0,"p":116},
+{"id":"e432","fam":"AAAC","std":"NF C 34-125 AL4 (Fransa)","name":"AAAC 76-AL4","D":11.3,"A":75.5,"Aal":75.5,"nAl":19,"wkg":0.2074,"UTS":2455.0,"R20":0.4388,"Ik":327.0,"p":116},
+{"id":"e433","fam":"AAAC","std":"NF C 34-125 AL4 (Fransa)","name":"AAAC 117-AL4","D":14.0,"A":117.0,"Aal":117.0,"nAl":19,"wkg":0.3212,"UTS":3802.0,"R20":0.2838,"Ik":429.0,"p":116},
+{"id":"e434","fam":"AAAC","std":"NF C 34-125 AL4 (Fransa)","name":"AAAC 148-AL4","D":15.8,"A":148.1,"Aal":148.1,"nAl":19,"wkg":0.4065,"UTS":4812.0,"R20":0.2239,"Ik":497.0,"p":116},
+{"id":"e435","fam":"AAAC","std":"NF C 34-125 AL4 (Fransa)","name":"AAAC 182-AL4","D":17.5,"A":181.6,"Aal":181.6,"nAl":37,"wkg":0.5003,"UTS":5903.0,"R20":0.1831,"Ik":564.0,"p":116},
+{"id":"e436","fam":"AAAC","std":"NF C 34-125 AL4 (Fransa)","name":"AAAC 228-AL4","D":19.6,"A":227.8,"Aal":227.8,"nAl":37,"wkg":0.6276,"UTS":7404.0,"R20":0.146,"Ik":650.0,"p":116},
+{"id":"e437","fam":"AAAC","std":"NF C 34-125 AL4 (Fransa)","name":"AAAC 288-AL4","D":22.1,"A":288.3,"Aal":288.3,"nAl":37,"wkg":0.7943,"UTS":9371.0,"R20":0.1154,"Ik":754.0,"p":116},
+{"id":"e438","fam":"AAAC","std":"NF C 34-125 AL4 (Fransa)","name":"AAAC 366-AL4","D":24.9,"A":366.2,"Aal":366.2,"nAl":37,"wkg":1.0089,"UTS":11536.0,"R20":0.0908,"Ik":876.0,"p":116},
+{"id":"e439","fam":"AAAC","std":"NF C 34-125 AL4 (Fransa)","name":"AAAC 570-AL4","D":31.1,"A":570.2,"Aal":570.2,"nAl":61,"wkg":1.576,"UTS":18533.0,"R20":0.0585,"Ik":1155.0,"p":116},
+{"id":"e440","fam":"AAAC","std":"NF C 34-125 AL4 (Fransa)","name":"AAAC 851-AL4","D":38.0,"A":850.7,"Aal":850.7,"nAl":91,"wkg":2.3607,"UTS":27647.0,"R20":0.0394,"Ik":1485.0,"p":116},
+{"id":"e441","fam":"AAAC","std":"NF C 34-125 AL4 (Fransa)","name":"AAAC 1144-AL4","D":44.0,"A":1143.5,"Aal":1143.5,"nAl":91,"wkg":3.1734,"UTS":36022.0,"R20":0.0293,"Ik":1786.0,"p":116},
+{"id":"e442","fam":"AAAC","std":"NF C 34-125 AL4 (Fransa)","name":"AAAC 1596-AL4","D":52.0,"A":1595.9,"Aal":1595.9,"nAl":127,"wkg":4.4275,"UTS":50272.0,"R20":0.021,"Ik":2221.0,"p":116},
+{"id":"e443","fam":"AAC","std":"ASTM B231","name":"AAC ROSE","D":5.9,"A":21.1,"Aal":21.1,"nAl":7,"wkg":0.058,"UTS":392.0,"R20":1.364,"Ik":145.0,"p":106},
+{"id":"e444","fam":"AAC","std":"ASTM B231","name":"AAC IRIS","D":7.4,"A":33.5,"Aal":33.5,"nAl":7,"wkg":0.093,"UTS":601.0,"R20":0.857,"Ik":195.0,"p":106},
+{"id":"e445","fam":"AAC","std":"ASTM B231","name":"AAC PANSY","D":8.3,"A":42.5,"Aal":42.5,"nAl":7,"wkg":0.117,"UTS":730.0,"R20":0.68,"Ik":225.0,"p":106},
+{"id":"e446","fam":"AAC","std":"ASTM B231","name":"AAC POPY","D":9.4,"A":53.5,"Aal":53.5,"nAl":7,"wkg":0.148,"UTS":886.0,"R20":0.539,"Ik":260.0,"p":106},
+{"id":"e447","fam":"AAC","std":"ASTM B231","name":"AAC ASTER","D":10.5,"A":67.3,"Aal":67.3,"nAl":7,"wkg":0.186,"UTS":1117.0,"R20":0.428,"Ik":305.0,"p":106},
+{"id":"e448","fam":"AAC","std":"ASTM B231","name":"AAC PHLOX","D":11.8,"A":84.9,"Aal":84.9,"nAl":7,"wkg":0.234,"UTS":1335.0,"R20":0.339,"Ik":350.0,"p":106},
+{"id":"e449","fam":"AAC","std":"ASTM B231","name":"AAC OXLIP","D":13.3,"A":107.4,"Aal":107.4,"nAl":7,"wkg":0.296,"UTS":1705.0,"R20":0.269,"Ik":410.0,"p":106},
+{"id":"e450","fam":"AAC","std":"ASTM B231","name":"AAC VALERIAN","D":14.6,"A":126.4,"Aal":126.4,"nAl":17,"wkg":0.349,"UTS":2074.0,"R20":0.227,"Ik":455.0,"p":106},
+{"id":"e451","fam":"AAC","std":"ASTM B231","name":"AAC SNEEZEWORTH","D":14.4,"A":127.6,"Aal":127.6,"nAl":7,"wkg":0.349,"UTS":2012.0,"R20":0.227,"Ik":455.0,"p":106},
+{"id":"e452","fam":"AAC","std":"ASTM B231","name":"AAC LAUREL","D":15.1,"A":135.2,"Aal":135.2,"nAl":19,"wkg":0.328,"UTS":2212.0,"R20":0.213,"Ik":475.0,"p":106},
+{"id":"e453","fam":"AAC","std":"ASTM B231","name":"AAC DAISY","D":14.9,"A":135.3,"Aal":135.3,"nAl":7,"wkg":0.328,"UTS":2150.0,"R20":0.213,"Ik":475.0,"p":106},
+{"id":"e454","fam":"AAC","std":"ASTM B231","name":"AAC PEONY","D":16.0,"A":151.9,"Aal":151.9,"nAl":19,"wkg":0.419,"UTS":2438.0,"R20":0.19,"Ik":515.0,"p":106},
+{"id":"e455","fam":"AAC","std":"ASTM B231","name":"AAC TULIP","D":16.9,"A":170.9,"Aal":170.9,"nAl":19,"wkg":0.47,"UTS":2737.0,"R20":0.169,"Ik":555.0,"p":106},
+{"id":"e456","fam":"AAC","std":"ASTM B231","name":"AAC DAFFODIL","D":17.3,"A":177.6,"Aal":177.6,"nAl":19,"wkg":0.489,"UTS":2845.0,"R20":0.163,"Ik":565.0,"p":106},
+{"id":"e457","fam":"AAC","std":"ASTM B231","name":"AAC CANNA","D":18.4,"A":202.1,"Aal":202.1,"nAl":19,"wkg":0.055,"UTS":3164.0,"R20":0.143,"Ik":615.0,"p":106},
+{"id":"e458","fam":"AAC","std":"ASTM B231","name":"AAC GOLDENTUFT","D":19.6,"A":228.1,"Aal":228.1,"nAl":19,"wkg":0.683,"UTS":3511.0,"R20":0.126,"Ik":665.0,"p":106},
+{"id":"e459","fam":"AAC","std":"ASTM B231","name":"AAC SYRINGA","D":20.2,"A":241.0,"Aal":241.0,"nAl":37,"wkg":0.666,"UTS":3867.0,"R20":0.119,"Ik":690.0,"p":106},
+{"id":"e460","fam":"AAC","std":"ASTM B231","name":"AAC COSMOS","D":20.1,"A":241.2,"Aal":241.2,"nAl":19,"wkg":0.666,"UTS":3720.0,"R20":0.119,"Ik":690.0,"p":106},
+{"id":"e461","fam":"AAC","std":"ASTM B231","name":"AAC HYACINTH","D":20.7,"A":252.9,"Aal":252.9,"nAl":37,"wkg":0.69,"UTS":4054.0,"R20":0.114,"Ik":715.0,"p":106},
+{"id":"e462","fam":"AAC","std":"ASTM B231","name":"AAC ZINNIA","D":20.6,"A":253.3,"Aal":253.3,"nAl":19,"wkg":0.699,"UTS":3898.0,"R20":0.114,"Ik":715.0,"p":106},
+{"id":"e463","fam":"AAC","std":"ASTM B231","name":"AAC MISTLETOE","D":21.8,"A":281.1,"Aal":281.1,"nAl":37,"wkg":0.777,"UTS":4425.0,"R20":0.102,"Ik":765.0,"p":106},
+{"id":"e464","fam":"AAC","std":"ASTM B231","name":"AAC DAHLIA","D":21.8,"A":282.4,"Aal":282.4,"nAl":19,"wkg":0.777,"UTS":4339.0,"R20":0.102,"Ik":765.0,"p":106},
+{"id":"e465","fam":"AAC","std":"ASTM B231","name":"AAC MEADOWSWEET","D":22.6,"A":303.2,"Aal":303.2,"nAl":37,"wkg":0.838,"UTS":4762.0,"R20":0.095,"Ik":800.0,"p":106},
+{"id":"e466","fam":"AAC","std":"ASTM B231","name":"AAC HEUCHERA","D":23.6,"A":320.0,"Aal":320.0,"nAl":37,"wkg":0.908,"UTS":5184.0,"R20":0.087,"Ik":855.0,"p":106},
+{"id":"e467","fam":"AAC","std":"ASTM B231","name":"AAC ORCHID","D":23.3,"A":322.2,"Aal":322.2,"nAl":37,"wkg":0.888,"UTS":5073.0,"R20":0.089,"Ik":835.0,"p":106},
+{"id":"e468","fam":"AAC","std":"ASTM B231","name":"AAC VERBANA","D":24.4,"A":354.0,"Aal":354.0,"nAl":37,"wkg":0.978,"UTS":5563.0,"R20":0.081,"Ik":880.0,"p":106},
+{"id":"e469","fam":"AAC","std":"ASTM B231","name":"AAC FLAG","D":24.5,"A":354.5,"Aal":354.5,"nAl":61,"wkg":0.978,"UTS":5742.0,"R20":0.081,"Ik":900.0,"p":106},
+{"id":"e470","fam":"AAC","std":"ASTM B231","name":"AAC VIOLET","D":24.7,"A":362.1,"Aal":362.1,"nAl":37,"wkg":1.0,"UTS":5696.0,"R20":0.08,"Ik":900.0,"p":106},
+{"id":"e471","fam":"AAC","std":"ASTM B231","name":"AAC PETUNNA","D":25.3,"A":380.8,"Aal":380.8,"nAl":37,"wkg":1.048,"UTS":5830.0,"R20":0.076,"Ik":922.0,"p":107},
+{"id":"e472","fam":"AAC","std":"ASTM B231","name":"AAC CATTAIL","D":25.4,"A":381.0,"Aal":381.0,"nAl":61,"wkg":1.048,"UTS":6008.0,"R20":0.076,"Ik":922.0,"p":107},
+{"id":"e473","fam":"AAC","std":"ASTM B231","name":"AAC LILAC","D":26.1,"A":402.0,"Aal":402.0,"nAl":61,"wkg":1.111,"UTS":6365.0,"R20":0.072,"Ik":960.0,"p":107},
+{"id":"e474","fam":"AAC","std":"ASTM B231","name":"AAC ARBUTUIS","D":26.0,"A":402.1,"Aal":402.1,"nAl":37,"wkg":1.111,"UTS":6186.0,"R20":0.072,"Ik":960.0,"p":107},
+{"id":"e475","fam":"AAC","std":"ASTM B231","name":"AAC FUCHSIA","D":26.3,"A":408.7,"Aal":408.7,"nAl":37,"wkg":1.115,"UTS":6230.0,"R20":0.071,"Ik":960.0,"p":107},
+{"id":"e476","fam":"AAC","std":"ASTM B231","name":"AAC ANEMONE","D":27.4,"A":444.3,"Aal":444.3,"nAl":37,"wkg":1.222,"UTS":6675.0,"R20":0.065,"Ik":1020.0,"p":107},
+{"id":"e477","fam":"AAC","std":"ASTM B231","name":"AAC COCKCOMB","D":27.7,"A":455.7,"Aal":455.7,"nAl":37,"wkg":1.257,"UTS":6853.0,"R20":0.063,"Ik":1040.0,"p":107},
+{"id":"e478","fam":"AAC","std":"ASTM B231","name":"AAC SNAPDRAGON","D":27.8,"A":457.4,"Aal":457.4,"nAl":61,"wkg":1.257,"UTS":7076.0,"R20":0.063,"Ik":1040.0,"p":107},
+{"id":"e479","fam":"AAC","std":"ASTM B231","name":"AAC MAHNOLIA","D":28.6,"A":483.7,"Aal":483.7,"nAl":37,"wkg":1.333,"UTS":133280.0,"R20":0.06,"Ik":1080.0,"p":107},
+{"id":"e480","fam":"AAC","std":"ASTM B231","name":"AAC GALDENGON","D":28.6,"A":484.5,"Aal":484.5,"nAl":61,"wkg":1.333,"UTS":7522.0,"R20":0.06,"Ik":1080.0,"p":107},
+{"id":"e481","fam":"AAC","std":"ASTM B231","name":"AAC HAWKWEED","D":29.2,"A":505.3,"Aal":505.3,"nAl":37,"wkg":1.397,"UTS":7654.0,"R20":0.057,"Ik":1110.0,"p":107},
+{"id":"e482","fam":"AAC","std":"ASTM B231","name":"AAC CAMELLA","D":29.3,"A":506.0,"Aal":506.0,"nAl":61,"wkg":1.397,"UTS":7877.0,"R20":0.057,"Ik":1110.0,"p":107},
+{"id":"e483","fam":"AAC","std":"ASTM B231","name":"AAC BLUEBEL","D":29.7,"A":522.4,"Aal":522.4,"nAl":37,"wkg":1.444,"UTS":7877.0,"R20":0.055,"Ik":1350.0,"p":107},
+{"id":"e484","fam":"AAC","std":"ASTM B231","name":"AAC LARKSPUR","D":29.8,"A":524.9,"Aal":524.9,"nAl":61,"wkg":1.444,"UTS":8145.0,"R20":0.055,"Ik":1350.0,"p":107},
+{"id":"e485","fam":"AAC","std":"ASTM B231","name":"AAC MARIGOLD","D":30.0,"A":563.6,"Aal":563.6,"nAl":61,"wkg":1.555,"UTS":8767.0,"R20":0.051,"Ik":1190.0,"p":107},
+{"id":"e486","fam":"AAC","std":"ASTM B231","name":"AAC HAWTHORN","D":32.0,"A":603.8,"Aal":603.8,"nAl":61,"wkg":1.665,"UTS":9390.0,"R20":0.048,"Ik":1240.0,"p":107},
+{"id":"e487","fam":"AAC","std":"ASTM B231","name":"AAC NARCISSUS","D":33.0,"A":645.3,"Aal":645.3,"nAl":61,"wkg":1.777,"UTS":9790.0,"R20":0.045,"Ik":1290.0,"p":107},
+{"id":"e488","fam":"AAC","std":"ASTM B231","name":"AAC COLUMBINE","D":34.0,"A":684.5,"Aal":684.5,"nAl":61,"wkg":1.889,"UTS":10413.0,"R20":0.042,"Ik":1340.0,"p":107},
+{"id":"e489","fam":"AAC","std":"ASTM B231","name":"AAC CARNATION","D":35.0,"A":725.0,"Aal":725.0,"nAl":61,"wkg":1.999,"UTS":10814.0,"R20":0.0398,"Ik":1390.0,"p":107},
+{"id":"e490","fam":"AAC","std":"ASTM B231","name":"AAC GADIOLUS","D":36.0,"A":766.5,"Aal":766.5,"nAl":61,"wkg":2.11,"UTS":11392.0,"R20":0.038,"Ik":1430.0,"p":107},
+{"id":"e491","fam":"AAC","std":"ASTM B231","name":"AAC COREOPSIS","D":36.9,"A":805.4,"Aal":805.4,"nAl":61,"wkg":2.222,"UTS":12015.0,"R20":0.036,"Ik":1480.0,"p":107},
+{"id":"e492","fam":"AAC","std":"ASTM B231","name":"AAC JESSANINE","D":38.7,"A":885.8,"Aal":885.8,"nAl":61,"wkg":2.445,"UTS":13217.0,"R20":0.036,"Ik":1565.0,"p":107},
+{"id":"e493","fam":"AAC","std":"ASTM B231","name":"AAC COWSLIP","D":41.4,"A":1010.4,"Aal":1010.4,"nAl":91,"wkg":2.793,"UTS":15219.0,"R20":0.028,"Ik":1695.0,"p":107},
+{"id":"e494","fam":"AAC","std":"ASTM B231","name":"AAC SAGEPRUS","D":43.9,"A":1137.8,"Aal":1137.8,"nAl":91,"wkg":3.174,"UTS":16777.0,"R20":0.028,"Ik":1810.0,"p":107},
+{"id":"e495","fam":"AAC","std":"ASTM B231","name":"AAC PIGWEED","D":44.4,"A":1164.4,"Aal":1164.4,"nAl":61,"wkg":3.24,"UTS":17356.0,"R20":0.025,"Ik":1830.0,"p":107},
+{"id":"e496","fam":"AAC","std":"ASTM B231","name":"AAC LUPINE","D":46.3,"A":1266.8,"Aal":1266.8,"nAl":91,"wkg":3.527,"UTS":18646.0,"R20":0.023,"Ik":1920.0,"p":107},
+{"id":"e497","fam":"AAC","std":"ASTM B231","name":"AAC BITTERROOT","D":48.5,"A":1390.0,"Aal":1390.0,"nAl":91,"wkg":3.88,"UTS":20515.0,"R20":0.021,"Ik":2020.0,"p":107},
+{"id":"e498","fam":"AAC","std":"ASTM B231","name":"AAC TRILLIUM","D":50.7,"A":1517.0,"Aal":1517.0,"nAl":127,"wkg":4.232,"UTS":22384.0,"R20":0.019,"Ik":2120.0,"p":107},
+{"id":"e499","fam":"AAC","std":"ASTM B231","name":"AAC BLUEBONNET","D":54.9,"A":1776.3,"Aal":1776.3,"nAl":127,"wkg":4.985,"UTS":26122.0,"R20":0.017,"Ik":2295.0,"p":107},
+{"id":"e500","fam":"AAC","std":"BS 215-1 / EN 50182","name":"AAC MIDGE","D":6.2,"A":23.3,"Aal":23.3,"nAl":7,"wkg":0.064,"UTS":420.0,"R20":1.224,"Ik":167.0,"p":109},
+{"id":"e501","fam":"AAC","std":"BS 215-1 / EN 50182","name":"AAC GNAT","D":6.6,"A":26.9,"Aal":26.9,"nAl":7,"wkg":0.073,"UTS":483.0,"R20":1.064,"Ik":182.0,"p":109},
+{"id":"e502","fam":"AAC","std":"BS 215-1 / EN 50182","name":"AAC MOSQUITO","D":7.8,"A":36.9,"Aal":36.9,"nAl":7,"wkg":0.101,"UTS":627.0,"R20":0.774,"Ik":222.0,"p":109},
+{"id":"e503","fam":"AAC","std":"BS 215-1 / EN 50182","name":"AAC LADYBIRD","D":8.4,"A":42.8,"Aal":42.8,"nAl":7,"wkg":0.117,"UTS":728.0,"R20":0.667,"Ik":244.0,"p":109},
+{"id":"e504","fam":"AAC","std":"BS 215-1 / EN 50182","name":"AAC ANT","D":9.3,"A":52.8,"Aal":52.8,"nAl":7,"wkg":0.144,"UTS":872.0,"R20":0.54,"Ik":278.0,"p":109},
+{"id":"e505","fam":"AAC","std":"BS 215-1 / EN 50182","name":"AAC FLY","D":10.2,"A":63.6,"Aal":63.6,"nAl":7,"wkg":0.174,"UTS":1049.0,"R20":0.449,"Ik":311.0,"p":109},
+{"id":"e506","fam":"AAC","std":"BS 215-1 / EN 50182","name":"AAC BLUEBOTTLE","D":11.0,"A":73.6,"Aal":73.6,"nAl":7,"wkg":0.201,"UTS":1178.0,"R20":0.388,"Ik":342.0,"p":109},
+{"id":"e507","fam":"AAC","std":"BS 215-1 / EN 50182","name":"AAC EARWIG","D":11.3,"A":78.6,"Aal":78.6,"nAl":7,"wkg":0.215,"UTS":1257.0,"R20":0.363,"Ik":356.0,"p":109},
+{"id":"e508","fam":"AAC","std":"BS 215-1 / EN 50182","name":"AAC GRASSHOPPER","D":11.7,"A":84.1,"Aal":84.1,"nAl":7,"wkg":0.23,"UTS":1345.0,"R20":0.34,"Ik":370.0,"p":109},
+{"id":"e509","fam":"AAC","std":"BS 215-1 / EN 50182","name":"AAC CLEGG","D":12.5,"A":95.6,"Aal":95.6,"nAl":7,"wkg":0.261,"UTS":1530.0,"R20":0.298,"Ik":401.0,"p":109},
+{"id":"e510","fam":"AAC","std":"BS 215-1 / EN 50182","name":"AAC WASP","D":13.2,"A":106.0,"Aal":106.0,"nAl":7,"wkg":0.29,"UTS":695.0,"R20":0.269,"Ik":428.0,"p":109},
+{"id":"e511","fam":"AAC","std":"BS 215-1 / EN 50182","name":"AAC BEETLE","D":13.4,"A":106.4,"Aal":106.4,"nAl":19,"wkg":0.292,"UTS":1808.0,"R20":0.27,"Ik":429.0,"p":109},
+{"id":"e512","fam":"AAC","std":"BS 215-1 / EN 50182","name":"AAC BEE","D":14.7,"A":132.0,"Aal":132.0,"nAl":7,"wkg":0.361,"UTS":2112.0,"R20":0.216,"Ik":491.0,"p":109},
+{"id":"e513","fam":"AAC","std":"BS 215-1 / EN 50182","name":"AAC HORNET","D":16.3,"A":157.6,"Aal":157.6,"nAl":19,"wkg":0.433,"UTS":2601.0,"R20":0.182,"Ik":548.0,"p":109},
+{"id":"e514","fam":"AAC","std":"BS 215-1 / EN 50182","name":"AAC CATERPILLAR","D":17.7,"A":185.9,"Aal":185.9,"nAl":19,"wkg":0.511,"UTS":2975.0,"R20":0.154,"Ik":608.0,"p":109},
+{"id":"e515","fam":"AAC","std":"BS 215-1 / EN 50182","name":"AAC CHAFER","D":18.9,"A":213.2,"Aal":213.2,"nAl":19,"wkg":0.586,"UTS":3412.0,"R20":0.134,"Ik":662.0,"p":109},
+{"id":"e516","fam":"AAC","std":"BS 215-1 / EN 50182","name":"AAC SPIDER","D":20.0,"A":237.6,"Aal":237.6,"nAl":19,"wkg":0.653,"UTS":3801.0,"R20":0.121,"Ik":708.0,"p":109},
+{"id":"e517","fam":"AAC","std":"BS 215-1 / EN 50182","name":"AAC COCKROACH","D":21.1,"A":265.7,"Aal":265.7,"nAl":19,"wkg":0.73,"UTS":4252.0,"R20":0.108,"Ik":759.0,"p":109},
+{"id":"e518","fam":"AAC","std":"BS 215-1 / EN 50182","name":"AAC BUTTERFLY","D":23.3,"A":322.7,"Aal":322.7,"nAl":19,"wkg":0.887,"UTS":5163.0,"R20":0.089,"Ik":857.0,"p":109},
+{"id":"e519","fam":"AAC","std":"BS 215-1 / EN 50182","name":"AAC DRONE","D":25.1,"A":372.4,"Aal":372.4,"nAl":37,"wkg":1.027,"UTS":5969.0,"R20":0.077,"Ik":938.0,"p":109},
+{"id":"e520","fam":"AAC","std":"BS 215-1 / EN 50182","name":"AAC MOTH","D":25.0,"A":373.1,"Aal":373.1,"nAl":19,"wkg":1.025,"UTS":5969.0,"R20":0.077,"Ik":939.0,"p":109},
+{"id":"e521","fam":"AAC","std":"BS 215-1 / EN 50182","name":"AAC CETIPEDE","D":26.5,"A":415.2,"Aal":415.2,"nAl":37,"wkg":1.145,"UTS":6643.0,"R20":0.069,"Ik":1004.0,"p":109},
+{"id":"e522","fam":"AAC","std":"BS 215-1 / EN 50182","name":"AAC MAYBUG","D":28.6,"A":486.1,"Aal":486.1,"nAl":37,"wkg":1.341,"UTS":7778.0,"R20":0.059,"Ik":1108.0,"p":109},
+{"id":"e523","fam":"AAC","std":"BS 215-1 / EN 50182","name":"AAC SCORPION","D":29.9,"A":529.8,"Aal":529.8,"nAl":37,"wkg":1.461,"UTS":8477.0,"R20":0.054,"Ik":1170.0,"p":109},
+{"id":"e524","fam":"AAC","std":"BS 215-1 / EN 50182","name":"AAC CICADA","D":32.6,"A":628.3,"Aal":628.3,"nAl":37,"wkg":1.733,"UTS":10054.0,"R20":0.045,"Ik":1302.0,"p":109},
+{"id":"e525","fam":"AAC","std":"DIN 48201 / EN 50182","name":"AAC 16","D":5.1,"A":15.89,"Aal":15.89,"nAl":7,"wkg":0.0434,"UTS":284.0,"R20":1.802,"Ik":110.0,"p":108},
+{"id":"e526","fam":"AAC","std":"DIN 48201 / EN 50182","name":"AAC 25","D":6.3,"A":24.25,"Aal":24.25,"nAl":7,"wkg":0.0663,"UTS":417.0,"R20":1.181,"Ik":145.0,"p":108},
+{"id":"e527","fam":"AAC","std":"DIN 48201 / EN 50182","name":"AAC 35","D":7.5,"A":34.46,"Aal":34.46,"nAl":7,"wkg":0.0939,"UTS":574.0,"R20":0.833,"Ik":180.0,"p":108},
+{"id":"e528","fam":"AAC","std":"DIN 48201 / EN 50182","name":"AAC 50","D":9.0,"A":48.36,"Aal":48.36,"nAl":19,"wkg":0.1329,"UTS":844.0,"R20":0.595,"Ik":225.0,"p":108},
+{"id":"e529","fam":"AAC","std":"DIN 48201 / EN 50182","name":"AAC 50","D":9.0,"A":49.48,"Aal":49.48,"nAl":7,"wkg":0.1352,"UTS":795.0,"R20":0.579,"Ik":225.0,"p":108},
+{"id":"e530","fam":"AAC","std":"DIN 48201 / EN 50182","name":"AAC 70","D":10.5,"A":65.82,"Aal":65.82,"nAl":19,"wkg":0.1809,"UTS":1125.0,"R20":0.437,"Ik":270.0,"p":108},
+{"id":"e531","fam":"AAC","std":"DIN 48201 / EN 50182","name":"AAC 120","D":14.0,"A":117.0,"Aal":117.0,"nAl":19,"wkg":0.3215,"UTS":1875.0,"R20":0.246,"Ik":390.0,"p":108},
+{"id":"e532","fam":"AAC","std":"DIN 48201 / EN 50182","name":"AAC 150","D":15.7,"A":147.1,"Aal":147.1,"nAl":37,"wkg":0.4057,"UTS":2525.0,"R20":0.196,"Ik":455.0,"p":108},
+{"id":"e533","fam":"AAC","std":"DIN 48201 / EN 50182","name":"AAC 185","D":17.5,"A":181.6,"Aal":181.6,"nAl":37,"wkg":0.5009,"UTS":3045.0,"R20":0.159,"Ik":520.0,"p":108},
+{"id":"e534","fam":"AAC","std":"DIN 48201 / EN 50182","name":"AAC 240","D":20.2,"A":242.5,"Aal":242.5,"nAl":61,"wkg":0.8711,"UTS":3935.0,"R20":0.119,"Ik":625.0,"p":108},
+{"id":"e535","fam":"AAC","std":"DIN 48201 / EN 50182","name":"AAC 300","D":22.5,"A":299.4,"Aal":299.4,"nAl":61,"wkg":0.8285,"UTS":4755.0,"R20":0.097,"Ik":710.0,"p":108},
+{"id":"e536","fam":"AAC","std":"DIN 48201 / EN 50182","name":"AAC 400","D":26.0,"A":400.1,"Aal":400.1,"nAl":61,"wkg":1.1071,"UTS":6070.0,"R20":0.072,"Ik":855.0,"p":108},
+{"id":"e537","fam":"AAC","std":"DIN 48201 / EN 50182","name":"AAC 500","D":29.1,"A":499.8,"Aal":499.8,"nAl":61,"wkg":1.3829,"UTS":7450.0,"R20":0.058,"Ik":990.0,"p":108},
+{"id":"e538","fam":"AAC","std":"DIN 48201 / EN 50182","name":"AAC 625","D":32.6,"A":626.3,"Aal":626.3,"nAl":91,"wkg":1.3797,"UTS":9500.0,"R20":0.046,"Ik":1140.0,"p":108},
+{"id":"e539","fam":"AAC","std":"DIN 48201 / EN 50182","name":"AAC 800","D":36.8,"A":802.1,"Aal":802.1,"nAl":91,"wkg":2.2283,"UTS":11820.0,"R20":0.036,"Ik":1340.0,"p":108},
+{"id":"e540","fam":"AAC","std":"DIN 48201 / EN 50182","name":"AAC 1000","D":41.1,"A":999.7,"Aal":999.7,"nAl":91,"wkg":2.7773,"UTS":14550.0,"R20":0.029,"Ik":1540.0,"p":108},
+{"id":"e541","fam":"AAC","std":"TS EN 50182 (CSA adları)","name":"AAC ROSE","D":5.9,"A":21.1,"Aal":21.1,"nAl":7,"wkg":0.058,"UTS":407.95664,"R20":1.356,"Ik":104.0,"p":105},
+{"id":"e542","fam":"AAC","std":"TS EN 50182 (CSA adları)","name":"AAC LILY","D":6.6,"A":26.6,"Aal":26.6,"nAl":7,"wkg":0.073,"UTS":504.06181,"R20":1.078,"Ik":124.0,"p":105},
+{"id":"e543","fam":"AAC","std":"TS EN 50182 (CSA adları)","name":"AAC IRIS","D":7.4,"A":33.5,"Aal":33.5,"nAl":7,"wkg":0.092,"UTS":624.683605,"R20":0.854,"Ik":136.0,"p":105},
+{"id":"e544","fam":"AAC","std":"TS EN 50182 (CSA adları)","name":"AAC PANS","D":8.3,"A":42.5,"Aal":42.5,"nAl":7,"wkg":0.117,"UTS":761.976705,"R20":0.674,"Ik":157.0,"p":105},
+{"id":"e545","fam":"AAC","std":"TS EN 50182 (CSA adları)","name":"AAC POPY","D":9.4,"A":53.5,"Aal":53.5,"nAl":7,"wkg":0.147,"UTS":922.805765,"R20":0.535,"Ik":180.0,"p":105},
+{"id":"e546","fam":"AAC","std":"TS EN 50182 (CSA adları)","name":"AAC ASTER","D":10.5,"A":67.1,"Aal":67.1,"nAl":7,"wkg":0.184,"UTS":1162.088025,"R20":0.425,"Ik":207.0,"p":105},
+{"id":"e547","fam":"AAC","std":"TS EN 50182 (CSA adları)","name":"AAC PHLOX","D":11.6,"A":84.9,"Aal":84.9,"nAl":7,"wkg":0.233,"UTS":1407.254275,"R20":0.337,"Ik":237.0,"p":105},
+{"id":"e548","fam":"AAC","std":"TS EN 50182 (CSA adları)","name":"AAC OXLIP","D":13.3,"A":107.4,"Aal":107.4,"nAl":7,"wkg":0.294,"UTS":1778.92631,"R20":0.266,"Ik":273.0,"p":105},
+{"id":"e549","fam":"AAC","std":"TS EN 50182 (CSA adları)","name":"AAC VALERIAN","D":14.6,"A":126.4,"Aal":126.4,"nAl":19,"wkg":0.348,"UTS":2217.283565,"R20":0.228,"Ik":305.0,"p":105},
+{"id":"e550","fam":"AAC","std":"TS EN 50182 (CSA adları)","name":"AAC DAISY","D":15.1,"A":135.3,"Aal":135.3,"nAl":19,"wkg":0.372,"UTS":2374.189965,"R20":0.213,"Ik":313.0,"p":105},
+{"id":"e551","fam":"AAC","std":"TS EN 50182 (CSA adları)","name":"AAC PEONY","D":16.0,"A":151.3,"Aal":151.3,"nAl":19,"wkg":0.418,"UTS":2619.356215,"R20":0.19,"Ik":340.0,"p":105},
+{"id":"e552","fam":"AAC","std":"UNE 21018 (İspanya)","name":"AAC L-28","D":6.8,"A":27.8,"Aal":27.8,"nAl":7,"wkg":0.076,"UTS":501.0,"R20":1.0268,"Ik":187.0,"p":110},
+{"id":"e553","fam":"AAC","std":"UNE 21018 (İspanya)","name":"AAC L-40","D":8.4,"A":43.1,"Aal":43.1,"nAl":7,"wkg":0.118,"UTS":733.0,"R20":0.663,"Ik":245.0,"p":110},
+{"id":"e554","fam":"AAC","std":"UNE 21018 (İspanya)","name":"AAC L-46","D":9.5,"A":54.6,"Aal":54.6,"nAl":7,"wkg":0.149,"UTS":900.0,"R20":0.5239,"Ik":284.0,"p":110},
+{"id":"e555","fam":"AAC","std":"UNE 21018 (İspanya)","name":"AAC L-80","D":11.4,"A":75.5,"Aal":75.5,"nAl":19,"wkg":0.208,"UTS":1360.0,"R20":0.3804,"Ik":348.0,"p":110},
+{"id":"e556","fam":"AAC","std":"UNE 21018 (İspanya)","name":"AAC L-110","D":14.0,"A":117.0,"Aal":117.0,"nAl":19,"wkg":0.322,"UTS":1989.0,"R20":0.2456,"Ik":456.0,"p":110},
+{"id":"e557","fam":"AAC","std":"UNE 21018 (İspanya)","name":"AAC L-145","D":15.8,"A":148.1,"Aal":148.1,"nAl":19,"wkg":0.407,"UTS":2443.0,"R20":0.1941,"Ik":528.0,"p":110},
+{"id":"e558","fam":"AAC","std":"UNE 21018 (İspanya)","name":"AAC L-180","D":17.8,"A":188.1,"Aal":188.1,"nAl":19,"wkg":0.517,"UTS":3009.0,"R20":0.1528,"Ik":613.0,"p":110},
+{"id":"e559","fam":"AAC","std":"UNE 21018 (İspanya)","name":"AAC L-280","D":21.7,"A":279.3,"Aal":279.3,"nAl":37,"wkg":0.77,"UTS":4608.0,"R20":0.1038,"Ik":782.0,"p":110},
+{"id":"e560","fam":"AAC","std":"UNE 21018 (İspanya)","name":"AAC L-400","D":25.4,"A":381.4,"Aal":381.4,"nAl":61,"wkg":1.053,"UTS":6477.0,"R20":0.0759,"Ik":951.0,"p":110},
+{"id":"e561","fam":"AAC","std":"UNE 21018 (İspanya)","name":"AAC L-450","D":27.7,"A":454.5,"Aal":454.5,"nAl":61,"wkg":1.256,"UTS":7499.0,"R20":0.0639,"Ik":1060.0,"p":110},
+{"id":"e562","fam":"AAC","std":"UNE 21018 (İspanya)","name":"AAC L-550","D":30.4,"A":547.3,"Aal":547.3,"nAl":61,"wkg":1.512,"UTS":9030.0,"R20":0.0529,"Ik":1192.0,"p":110},
+{"id":"e563","fam":"AAC","std":"UNE 21018 (İspanya)","name":"AAC L-630","D":32.9,"A":638.3,"Aal":638.3,"nAl":61,"wkg":1.763,"UTS":10220.0,"R20":0.0453,"Ik":1315.0,"p":110},
+]}; })(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/* Hat seçimi hesap motoru (AC havai hat ön tasarımı) – tarayıcı ve node'da çalışır.
+   Kaynak yöntemler:
+   - Hat parametreleri: GMR/GMD (demet eşdeğer yarıçapı), pozitif bileşen, hat çaprazlanmış kabul edilir.
+   - Yük akışı: uzun hat modeli (ABCD, hiperbolik), alıcı uç gerilimi = anma gerilimi.
+   - Akım taşıma: IEEE 738-2012 sürekli rejim ısı dengesi (zorlanmış/doğal taşınım, ışınım, güneş).
+   - AC direnç: R20 (katalog) · (1 + α·(T−20)) · (1 + ys), ys IEC 60287 deri etkisi (ks = 1).
+   - Korona: demet yüzey gradyanı (ortalama × (1+(n−1)r/R)) – Peek başlangıç gradyanı.
+   - Yüklenebilirlik: St. Clair eğrisi (SIL katı).
+   - Enerji kaybı: kayıp faktörü = 0,3·YF + 0,7·YF² (Buller–Woodrow).
+   Birimler: MW, MVAr, kV, km, Ω/km, µS/km, A, °C. */
+(function (root) {
+  'use strict';
+
+  // ---------- gerilim seviyeleri (tipik/düzenlenebilir değerler) ----------
+  // Un anma, Um en yüksek işletme (IEC 60038/60071), deq eşdeğer faz aralığı (m), sp demet alt-iletken aralığı (mm),
+  // bundles otomatik alternatifte denenecek demetler, span tipik açıklık (m), line tek devre hat birim maliyeti (iletken hariç, USD/km),
+  // bay hat fideri (her uçta, devre başına, USD)
+  const VOLTS = [
+    { Un: 33, Um: 36, deq: 1.6, sp: 400, bundles: [1, 2], span: 150, line: 30000, bay: 60000 },
+    { Un: 66, Um: 72.5, deq: 3.2, sp: 400, bundles: [1, 2], span: 250, line: 50000, bay: 180000 },
+    { Un: 110, Um: 123, deq: 5.0, sp: 400, bundles: [1, 2], span: 300, line: 70000, bay: 300000 },
+    { Un: 132, Um: 145, deq: 5.5, sp: 400, bundles: [1, 2], span: 320, line: 75000, bay: 320000 },
+    { Un: 154, Um: 170, deq: 5.8, sp: 400, bundles: [1, 2], span: 350, line: 85000, bay: 350000 },
+    { Un: 220, Um: 245, deq: 8.0, sp: 400, bundles: [1, 2], span: 380, line: 120000, bay: 600000 },
+    { Un: 330, Um: 362, deq: 10.5, sp: 400, bundles: [2, 3], span: 400, line: 170000, bay: 900000 },
+    { Un: 380, Um: 420, deq: 12.5, sp: 400, bundles: [2, 3, 4], span: 420, line: 200000, bay: 1200000 },
+    { Un: 400, Um: 420, deq: 12.5, sp: 400, bundles: [2, 3, 4], span: 420, line: 200000, bay: 1200000 },
+    { Un: 500, Um: 550, deq: 15.0, sp: 450, bundles: [3, 4], span: 450, line: 260000, bay: 1600000 },
+  ];
+
+  const DEF = {
+    P: 80, pf: 0.90, growth: 0, LF: 0.70, n1: true, f: 50,
+    L: 30, Tavg: 15, Tmax: 40, alt: 500, wind: 0.6, windAng: 90, sun: 1000, absorb: 0.5, emis: 0.5, Tc: 75, TcE: 85,
+    dVmax: 5, dVmaxN1: 10, lossMax: 3, lossHard: true, coronaLim: 0.90, mRough: 0.82, mFoul: 0.8, foul: 10,
+    trR: 0.5, trS: 0, pfTarget: 0.95,
+    price: 80, years: 30, disc: 8, condPrice: 4000, towerPerT: 5000, dcFactor: 1.6, bundleFactor: 0.10,
+    creep: 20, discCreep: 295,
+    volts: VOLTS.map((v) => Object.assign({ use: true }, v)),
+    fams: ['ACSR|ASTM B232', 'ACSR|DIN 48204 / EN 50182'],
+    noSingleSteel: true,          // özel ACSR'leri taramada kullanma: 120 mm² üstünde tek çelik telli (x/1) ve çelik/Al > 0,3 (uzun açıklık tipi)
+  };
+
+  // ---------- karmaşık sayılar ----------
+  const cx = (re, im = 0) => ({ re, im });
+  const cadd = (a, b) => cx(a.re + b.re, a.im + b.im);
+  const cmul = (a, b) => cx(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re);
+  const cdiv = (a, b) => { const d = b.re * b.re + b.im * b.im; return cx((a.re * b.re + a.im * b.im) / d, (a.im * b.re - a.re * b.im) / d); };
+  const cabs = (a) => Math.hypot(a.re, a.im);
+  const conj = (a) => cx(a.re, -a.im);
+  const csqrt = (a) => { const r = Math.sqrt(cabs(a)), t = Math.atan2(a.im, a.re) / 2; return cx(r * Math.cos(t), r * Math.sin(t)); };
+  const ccosh = (a) => cx(Math.cosh(a.re) * Math.cos(a.im), Math.sinh(a.re) * Math.sin(a.im));
+  const csinh = (a) => cx(Math.sinh(a.re) * Math.cos(a.im), Math.cosh(a.re) * Math.sin(a.im));
+  const cscale = (a, k) => cx(a.re * k, a.im * k);
+
+  // ---------- iletken özellikleri ----------
+  // GMR / r: homojen (AAC/AAAC) tel sayısına göre; ACSR alüminyum tel sayısına (katman) göre
+  function gmrK(w) {
+    const n = w.nAl || 0;
+    if (w.fam === 'AAC' || w.fam === 'AAAC') {
+      const t = [[7, 0.726], [19, 0.758], [37, 0.768], [61, 0.772], [91, 0.774], [127, 0.776]];
+      let b = t[0]; for (const x of t) if (Math.abs(x[0] - n) < Math.abs(b[0] - n)) b = x;
+      return b[1];
+    }
+    if (n <= 6) return 0.55;      // tek katman, çelik öz manyetik etkisi (yaklaşık)
+    if (n <= 12) return 0.70;
+    if (n <= 20) return 0.77;
+    return 0.81;                  // 2-4 alüminyum katman (26/7, 54/7, 45/7, 84/19 ...)
+  }
+  const alpha20 = (w) => (w.fam === 'AAAC' || w.fam === 'AACSR' ? 0.0036 : 0.00403);
+
+  // AC direnç Ω/km (alt-iletken), sıcaklık T
+  function rac(w, T, f) {
+    const rdc = w.R20 * (1 + alpha20(w) * (T - 20));
+    const xs2 = (8 * Math.PI * f * 1e-7) / (rdc / 1000);
+    const ys = (xs2 * xs2) / (192 + 0.8 * xs2 * xs2);
+    return { rdc, ys, r: rdc * (1 + ys) };
+  }
+
+  // ---------- IEEE 738 ısı dengesi (W/m) ----------
+  function air(Tf, He) {
+    return {
+      rho: (1.293 - 1.525e-4 * He + 6.379e-9 * He * He) / (1 + 0.00367 * Tf),
+      mu: (1.458e-6 * Math.pow(Tf + 273, 1.5)) / (Tf + 383.4),
+      k: 2.424e-2 + 7.477e-5 * Tf - 4.407e-9 * Tf * Tf,
+    };
+  }
+  function heat(Tc, Ta, Dm, p) {
+    const dT = Math.max(Tc - Ta, 0), Tf = (Tc + Ta) / 2, a = air(Tf, p.alt);
+    const ph = (p.windAng * Math.PI) / 180;
+    const Kang = 1.194 - Math.cos(ph) + 0.194 * Math.cos(2 * ph) + 0.368 * Math.sin(2 * ph);
+    const Re = (Dm * a.rho * p.wind) / a.mu;
+    const q1 = Kang * (1.01 + 1.35 * Math.pow(Re, 0.52)) * a.k * dT;
+    const q2 = Kang * 0.754 * Math.pow(Re, 0.6) * a.k * dT;
+    const qn = 3.645 * Math.sqrt(a.rho) * Math.pow(Dm, 0.75) * Math.pow(dT, 1.25);
+    const qc = Math.max(q1, q2, qn);
+    const qr = 17.8 * Dm * p.emis * (Math.pow((Tc + 273) / 100, 4) - Math.pow((Ta + 273) / 100, 4));
+    const qs = p.absorb * p.sun * Dm;
+    return { qc, qr, qs, Re, Kang, rho: a.rho, kf: a.k, mode: qc === qn ? 'doğal' : 'zorlanmış' };
+  }
+  // akım taşıma kapasitesi (alt-iletken başına, A)
+  function ampacity(w, Ta, Tc, p) {
+    const h = heat(Tc, Ta, w.D / 1000, p), R = rac(w, Tc, p.f).r / 1000;
+    const net = h.qc + h.qr - h.qs;
+    return Object.assign({ I: net > 0 ? Math.sqrt(net / R) : 0, Rm: R, Ta, Tc }, h);
+  }
+  // verilen akımda iletken sıcaklığı (alt-iletken akımı, A)
+  function condTemp(w, I, Ta, p) {
+    const Dm = w.D / 1000;
+    const g = (T) => { const h = heat(T, Ta, Dm, p); return I * I * rac(w, T, p.f).r / 1000 + h.qs - h.qc - h.qr; };
+    let lo = Ta - 5, hi = Ta + 400;
+    if (g(hi) > 0) return hi;
+    for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (g(m) > 0) lo = m; else hi = m; }
+    return (lo + hi) / 2;
+  }
+
+  // ---------- hat parametreleri (devre başına, km başına) ----------
+  function lineParams(w, n, spMm, deq, f, T) {
+    const r = w.D / 2000;                                 // m
+    const gmr = gmrK(w) * r;
+    const s = spMm / 1000;
+    const Rb = n > 1 ? s / (2 * Math.sin(Math.PI / n)) : 0;  // demet çember yarıçapı
+    const gmrB = n > 1 ? Math.pow(n * gmr * Math.pow(Rb, n - 1), 1 / n) : gmr;
+    const req = n > 1 ? Math.pow(n * r * Math.pow(Rb, n - 1), 1 / n) : r;
+    const w0 = 2 * Math.PI * f;
+    const Lh = 2e-7 * Math.log(deq / gmrB);              // H/m
+    const Cf = (2 * Math.PI * 8.854e-12) / Math.log(deq / req); // F/m
+    const ra = rac(w, T, f);
+    return {
+      r, gmr, gmrK: gmrK(w), Rb, gmrB, req, s, deq,
+      Rsub: ra.r, ys: ra.ys, rdc: ra.rdc,
+      R: ra.r / n, X: w0 * Lh * 1000, B: w0 * Cf * 1000 * 1e6, // Ω/km, Ω/km, µS/km
+      Lmh: Lh * 1e6, Cnf: Cf * 1e12,                           // mH/km, nF/km
+    };
+  }
+
+  // ---------- uzun hat yük akışı (devre başına) ----------
+  function flow(lp, L, P, Q, Un) {
+    const z = cx(lp.R, lp.X), y = cx(0, lp.B * 1e-6);
+    const gL = cscale(csqrt(cmul(z, y)), L), Zc = csqrt(cdiv(z, y));
+    const A = ccosh(gL), Bm = cmul(Zc, csinh(gL)), Cm = cdiv(csinh(gL), Zc);
+    const Vr = cx((Un * 1e3) / Math.sqrt(3));
+    const Ir = conj(cdiv(cx((P * 1e6) / 3, (Q * 1e6) / 3), Vr));
+    const Vs = cadd(cmul(A, Vr), cmul(Bm, Ir));
+    const Is = cadd(cmul(Cm, Vr), cmul(A, Ir));
+    const Ss = cscale(cmul(Vs, conj(Is)), 3e-6);
+    const Vsll = (cabs(Vs) * Math.sqrt(3)) / 1e3;
+    return {
+      Zc, A, B: Bm, C: Cm, gL,
+      Vs: Vsll, delta: (Math.atan2(Vs.im, Vs.re) * 180) / Math.PI,
+      Is: cabs(Is), Ir: cabs(Ir), Imax: Math.max(cabs(Is), cabs(Ir)),
+      Ps: Ss.re, Qs: Ss.im, loss: Ss.re - P, dV: ((Vsll - Un) / Un) * 100,
+      pfS: Ss.re / Math.hypot(Ss.re, Ss.im),
+    };
+  }
+
+  // iletken sıcaklığı ile direnç arasındaki döngü
+  function run(w, d, p, Ta, P, Q) {
+    let T = Ta + 25, lp, fl;
+    for (let k = 0; k < 8; k++) {
+      lp = lineParams(w, d.n, d.sp, d.deq, p.f, T);
+      fl = flow(lp, p.L, P, Q, d.V.Un);
+      const Tn = condTemp(w, fl.Imax / d.n, Ta, p);
+      if (Math.abs(Tn - T) < 0.05) { T = Tn; break; }
+      T = Tn;
+    }
+    lp = lineParams(w, d.n, d.sp, d.deq, p.f, T);
+    fl = flow(lp, p.L, P, Q, d.V.Un);
+    return Object.assign(fl, { lp, Tc: T, Ta, P, Q });
+  }
+
+  // ---------- korona ----------
+  function airDensity(alt, T) { return Math.pow(1 - 2.25577e-5 * alt, 5.25588) * (293 / (273 + T)); }
+  function corona(w, d, p) {
+    const lp = lineParams(w, d.n, d.sp, d.deq, p.f, 20);
+    const rc = lp.r * 100, Rbc = lp.Rb * 100;                       // cm
+    const lnf = Math.log(lp.deq / lp.req);
+    const grad = (Vph) => { const Eav = Vph / (d.n * rc * lnf); return { Eav, Emax: Eav * (1 + ((d.n - 1) * rc) / (Rbc || 1)) }; };
+    const delta = airDensity(p.alt, p.Tavg);
+    const E0 = 21.2 * p.mRough * delta * (1 + 0.301 / Math.sqrt(delta * rc));     // kV/cm rms
+    const gUm = grad(d.V.Um / Math.sqrt(3)), gUn = grad(d.V.Un / Math.sqrt(3));
+    // Peek kaybı (kW/km/faz) – iyi hava (m) ve kötü hava (m × mFoul; yağmurda başlangıç gradyanı ~%20 düşer)
+    const peek = (m) => {
+      const E0x = 21.2 * m * delta * (1 + 0.301 / Math.sqrt(delta * rc));
+      const Vph = d.V.Un / Math.sqrt(3), V0 = (Vph * E0x) / gUn.Emax;
+      return Vph > V0 ? (241e-5 / delta) * (p.f + 25) * Math.sqrt(lp.req / lp.deq) * (Vph - V0) ** 2 : 0;
+    };
+    const fair = peek(p.mRough), foul = peek(p.mRough * p.mFoul);
+    const kWkm = 3 * ((1 - p.foul / 100) * fair + (p.foul / 100) * foul);   // devre başına üç faz
+    return { delta, E0, Eav: gUm.Eav, Emax: gUm.Emax, ratio: gUm.Emax / E0, kWkm, fair, foul, rc, Rbc, lnf };
+  }
+
+  // ---------- St. Clair yüklenebilirlik (SIL katı) ----------
+  const STC = [[0, 3.0], [80, 3.0], [160, 2.0], [320, 1.3], [480, 1.0], [640, 0.8], [960, 0.6], [1500, 0.45]];
+  function stClair(L) {
+    for (let i = 1; i < STC.length; i++) if (L <= STC[i][0]) { const [a, ya] = STC[i - 1], [b, yb] = STC[i]; return ya + ((yb - ya) * (L - a)) / (b - a); }
+    return STC[STC.length - 1][1];
+  }
+
+  // Still formülü: ekonomik gerilim ön tahmini (kV) – L km, P kW
+  function still(Pmw, L, nc) { return 5.5 * Math.sqrt(L / 1.6 + (Pmw * 1000) / nc / 100); }
+
+  const pvf = (r, n) => (r > 0 ? (1 - Math.pow(1 + r, -n)) / r : n);
+
+  // ---------- bir tasarımın tam değerlendirmesi ----------
+  // d = { V, nc, n, w, sp, deq }
+  function evaluate(p, d) {
+    const w = d.w;
+    const Pd = p.P * (1 + p.growth / 100);
+    const Pl = Pd / (1 - p.trR / 100);              // hat alıcı ucundaki güç (indirici trafo kaybı dahil)
+    const tanf = Math.tan(Math.acos(p.pf)), Ql = Pl * tanf;
+    const nc = d.nc;
+    const res = { d, Pd, Pl, Ql, tanf, checks: [], warn: [] };
+
+    res.amp = ampacity(w, p.Tmax, p.Tc, p);
+    res.ampE = ampacity(w, p.Tmax, p.TcE, p);
+    res.Icap = res.amp.I * d.n;
+    res.IcapE = res.ampE.I * d.n;
+
+    res.hot = run(w, d, p, p.Tmax, Pl / nc, Ql / nc);   // en sıcak ortamda (gerilim düşümü, termal)
+    res.avg = run(w, d, p, p.Tavg, Pl / nc, Ql / nc);   // ortalama sıcaklıkta (kayıplar)
+    res.n1 = nc > 1 ? run(w, d, p, p.Tmax, Pl, Ql) : null;
+    res.cor = corona(w, d, p);
+    res.SIL = (d.V.Un * d.V.Un) / res.hot.Zc.re;        // MW, devre başına
+    res.stc = stClair(p.L);
+    res.Pc = Pl / nc;
+
+    // yüksüz hat: Ferranti ve şarj gücü
+    const A = res.hot.A;
+    res.ferranti = (1 / cabs(A) - 1) * 100;
+    res.Qch = nc * (d.V.Un * d.V.Un) * res.hot.lp.B * 1e-6 * p.L;   // MVAr (anma geriliminde)
+
+    // kayıplar (tepe yükte, ortalama sıcaklık)
+    res.PlossJ = nc * res.avg.loss;
+    res.PlossC = (nc * res.cor.kWkm * p.L) / 1000;
+    res.Ploss = res.PlossJ + res.PlossC;
+    res.Ps = nc * res.avg.Ps + res.PlossC;
+    res.Psrc = res.Ps / (1 - p.trS / 100);
+    res.lossLinePct = (res.Ploss / Pl) * 100;
+    res.trRloss = Pl - Pd;
+    res.trSloss = res.Psrc - res.Ps;
+    res.lossTotPct = ((res.Psrc - Pd) / res.Psrc) * 100;
+    res.LsF = 0.3 * p.LF + 0.7 * p.LF * p.LF;
+    res.Ejoule = res.PlossJ * 8760 * res.LsF;       // MWh/yıl
+    res.Ecor = res.PlossC * 8760;                   // korona yükten bağımsız
+    res.E = res.Ejoule + res.Ecor;
+    res.Eload = Pd * 8760 * p.LF;
+    res.lossAvgPct = (res.E / (res.Eload + res.E)) * 100;          // yıllık enerji kaybı / hatta giren enerji
+    res.lossAvgTotPct = ((res.E + (res.trRloss + res.trSloss) * 8760 * p.LF) / (res.Eload + res.E + (res.trRloss + res.trSloss) * 8760 * p.LF)) * 100;
+    res.lossCostY = res.E * p.price;
+    res.PV = pvf(p.disc / 100, p.years);
+    res.lossPV = res.lossCostY * res.PV;
+
+    // malzeme / yapı şablonu
+    res.condT = 3 * d.n * nc * p.L * w.wkg * 1.03;      // ton (km × kg/m = t), %3 sehim/köprü payı
+    res.towers = Math.ceil((p.L * 1000) / d.V.span) + 1;
+    res.discs = Math.ceil((p.creep * d.V.Um) / p.discCreep);
+    res.spacers = d.n > 1 ? Math.ceil((3 * nc * p.L * 1000) / 60) : 0;
+    res.gw = d.V.Un >= 220 ? 2 : 1;
+    res.Qcomp = p.pfTarget > p.pf ? Pd * (tanf - Math.tan(Math.acos(p.pfTarget))) : 0;
+
+    // maliyet (göstergesel)
+    const lineKm = d.V.line * (nc > 1 ? p.dcFactor : 1) * (1 + p.bundleFactor * (d.n - 1));
+    res.capTowerExtra = res.condT * (p.towerPerT || 0);   // ağır iletken → daha ağır direk ve temel
+    res.capLine = lineKm * p.L + res.capTowerExtra;
+    res.capCond = res.condT * p.condPrice;
+    res.capBay = 2 * nc * d.V.bay;
+    res.capex = res.capLine + res.capCond + res.capBay;
+    res.total = res.capex + res.lossPV;
+
+    // ---- kontroller (ok | warn | fail) ----
+    const C = (key, ok, val, lim, txt, level) => res.checks.push({ key, st: ok ? 'ok' : level || 'fail', val, lim, txt });
+    const ld = (res.hot.Imax / res.Icap) * 100;
+    res.loading = ld;
+    C('termal', ld <= 100, ld, 100, 'Normal işletmede iletken akımı / akım kapasitesi (%)');
+    if (p.n1) {
+      if (nc === 1) C('n1', false, null, null, 'N-1: tek devrede bir arızada enerji kesilir');
+      else {
+        const ldE = (res.n1.Imax / res.IcapE) * 100; res.loadingN1 = ldE;
+        C('n1termal', ldE <= 100, ldE, 100, 'N-1: tek devre tüm yükü taşırken akım / acil durum kapasitesi (%)');
+        C('n1dv', res.n1.dV <= p.dVmaxN1, res.n1.dV, p.dVmaxN1, 'N-1: gerilim düşümü (%)');
+      }
+    }
+    C('dv', res.hot.dV <= p.dVmax, res.hot.dV, p.dVmax, 'Gerilim düşümü, normal işletme (%)');
+    const cr = res.cor.ratio;
+    C('korona', cr <= p.coronaLim, cr, p.coronaLim, 'Korona: Emax / E0');
+    C('kayip', res.lossLinePct <= p.lossMax, res.lossLinePct, p.lossMax, 'Hat kaybı, tepe yükte (%)', p.lossHard ? 'fail' : 'warn');
+    const stcLim = res.stc * res.SIL;
+    C('stclair', res.Pc <= stcLim, res.Pc, stcLim, 'St. Clair yüklenebilirliği: devre gücü ≤ k·SIL (MW)', 'warn');
+    if (res.ferranti > 5) res.warn.push('Yüksüz hatta alıcı uç gerilimi %' + res.ferranti.toFixed(1) + ' yükselir (Ferranti) – şönt reaktör değerlendirin.');
+    res.fail = res.checks.some((c) => c.st === 'fail');
+    res.score = Math.max(0, ...res.checks.filter((c) => c.st === 'fail').map((c) => (c.lim ? c.val / c.lim : 9)));
+    res.warnN = res.checks.filter((c) => c.st === 'warn').length;
+    // belirleyici kriter: sınırına en çok yaklaşan kontrol (kullanım oranı)
+    const NM = { termal: 'akım kapasitesi', n1termal: 'N-1 akım kapasitesi', dv: 'gerilim düşümü', n1dv: 'N-1 gerilim düşümü', korona: 'korona', kayip: 'kayıp sınırı' };
+    let g = null;
+    for (const c of res.checks) if (NM[c.key] && c.lim) { const u = c.val / c.lim; if (!g || u > g.u) g = { key: c.key, name: NM[c.key], u }; }
+    res.gov = g;
+    return res;
+  }
+
+  // ---------- alternatif taraması ----------
+  // her (gerilim, devre, demet) için: uygun en küçük iletken ve toplam maliyeti en düşük (ekonomik) iletken
+  function alternatives(p, wires) {
+    const out = [];
+    const Pl = (p.P * (1 + p.growth / 100)) / (1 - p.trR / 100), S = Pl / p.pf;
+    if (p.noSingleSteel) wires = wires.filter((w) => !(w.fam.startsWith('ACSR') && ((w.nSt === 1 && w.A > 120) || (w.Ast && w.Aal && w.Ast / w.Aal > 0.3))));
+    const byAmp = (Tc) => wires.map((w) => ({ w, a: ampacity(w, p.Tmax, Tc, p).I }));
+    const ampN = byAmp(p.Tc), ampE = byAmp(p.TcE);
+    for (const V of p.volts) {
+      if (!V.use) continue;
+      for (const nc of [1, 2]) {
+        for (const n of V.bundles) {
+          const d0 = { V, nc, n, sp: n > 1 ? V.sp || 400 : 0, deq: V.deq };
+          const contingency = p.n1 && nc > 1;
+          const Ineed = (S * 1e3) / (Math.sqrt(3) * V.Un) / (contingency ? 1 : nc) / n;    // kaba ön eleme
+          const list = contingency ? ampE : ampN;
+          let best = null, small = null, near = null, tried = 0;
+          const consider = (w) => {
+            tried++;
+            const r = evaluate(p, Object.assign({}, d0, { w }));
+            if (r.fail) { if (!near || r.score < near.score - 1e-9 || (Math.abs(r.score - near.score) < 1e-9 && r.total < near.total)) near = r; return; }
+            if (!small || w.Aal < small.d.w.Aal) small = r;
+            if (!best || r.total < best.total) best = r;
+          };
+          for (const x of list) if (x.a >= Ineed * 0.9) consider(x.w);
+          if (!best) {   // hiçbiri uygun değil: en yakın (en az aşan) seçeneği bulmak için en güçlü iletkenleri de dene
+            [...list].sort((a, b) => b.a - a.a).slice(0, 12).forEach((x) => consider(x.w));
+          }
+          let prev = null;   // uygun en küçükten bir küçük iletken: neden yetmediğini göstermek için
+          if (small) {
+            let pw = null;
+            for (const w of wires) if (w.Aal < small.d.w.Aal - 1e-6 && (!pw || w.Aal > pw.Aal)) pw = w;
+            if (pw) prev = evaluate(p, Object.assign({}, d0, { w: pw }));
+          }
+          out.push({ V, nc, n, best, small, prev, near: best ? null : near, tried });
+        }
+      }
+    }
+    return out;
+  }
+
+  // her gerilim için tek satır – ELEKTRİKSEL ölçüt: kriterleri sağlayan en sade düzen
+  // (önce en az devre, sonra en az demet, sonra en küçük alüminyum kesiti). Hiç uygun yoksa en az aşan.
+  function byVoltage(alts) {
+    const m = new Map();
+    const key = (x) => (x.small ? [0, x.nc, x.n, x.small.d.w.Aal] : [1, x.near ? x.near.score : 1e9, x.nc, x.n]);
+    const less = (a, b) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i]; return false; };
+    for (const a of alts) { const cur = m.get(a.V.Un); if (!cur || less(key(a), key(cur))) m.set(a.V.Un, a); }
+    return [...m.values()].sort((a, b) => a.V.Un - b.V.Un);
+  }
+
+  // gerilim düşümü sınırına göre taşınabilecek en büyük güç (devre başına, MW)
+  function maxPowerDV(lp, L, Un, pf, dVmax) {
+    const tf = Math.tan(Math.acos(pf));
+    let lo = 0, hi = 50 * Un;
+    if (flow(lp, L, hi, hi * tf, Un).dV < dVmax) return hi;
+    for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if (flow(lp, L, m, m * tf, Un).dV <= dVmax) lo = m; else hi = m; }
+    return lo;
+  }
+
+  const API = { VOLTS, DEF, gmrK, alpha20, rac, heat, ampacity, condTemp, lineParams, flow, run, corona, airDensity, stClair, still, evaluate, alternatives, byVoltage, maxPowerDV, cabs };
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+  root.LINE = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Hat Seçimi – arayüz */
+(function () {
+  'use strict';
+  const E = window.LINE, CAT = window.LINE_CATALOG.list;
+  const W = new Map(CAT.map((w) => [w.id, w]));
+  const LS = 'hatSecimi1';
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  const idOf = (name, std) => (CAT.find((w) => w.name === name && (!std || w.std === std)) || CAT[0]).id;
+
+  // ---------- biçim ----------
+  const NF = {};
+  const f = (x, d = 1) => (x == null || !isFinite(x) ? '–' : (NF[d] || (NF[d] = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d }))).format(x));
+  const pc = (x, d = 1) => (x == null || !isFinite(x) ? '–' : '%' + f(x, d));
+  const M = (x, d = 2) => f(x / 1e6, d);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const BN = { 1: 'tekli', 2: 'ikili (twin)', 3: 'üçlü (triple)', 4: 'dörtlü (quad)', 5: 'beşli', 6: 'altılı' };
+  const CN = { 1: 'tek devre', 2: 'çift devre' };
+  const ST = { ok: 'uygun', warn: 'uyarı', fail: 'uygun değil' };
+  const stTag = (s) => `<span class="st ${s}">${ST[s]}</span>`;
+  const wname = (w) => `${esc(w.name)} <span class="note">(${esc(w.std)})</span>`;
+
+  // ---------- durum ----------
+  function load() {
+    try { const s = JSON.parse(localStorage.getItem(LS) || 'null'); if (s && s.p) return s; } catch (e) { /* yok */ }
+    return null;
+  }
+  const st0 = load();
+  let p = st0 ? Object.assign(clone(E.DEF), st0.p) : clone(E.DEF);
+  let ui = Object.assign({ tab: 'girdi', ex: { wid: idOf('ACSR Hawk', 'ASTM B232'), n: 1, Un: 154 }, sel: null, open: {} }, st0 && st0.ui ? st0.ui : {});
+  const save = () => { try { localStorage.setItem(LS, JSON.stringify({ p, ui: { tab: ui.tab, ex: ui.ex, sel: ui.sel } })); } catch (e) { /* yok */ } };
+
+  let altKey = '', altCache = null;
+  function alts() {
+    const k = JSON.stringify(p);
+    if (k !== altKey) { altKey = k; altCache = E.alternatives(p, CAT.filter((w) => p.fams.includes(w.fam + '|' + w.std))); }
+    return altCache;
+  }
+  const voltOf = (Un) => p.volts.find((v) => v.Un === Un) || p.volts[0];
+  const demand = () => { const Pd = p.P * (1 + p.growth / 100); return { Pd, S: Pd / p.pf, Pl: Pd / (1 - p.trR / 100) }; };
+
+  const toast = (t) => { const el = document.getElementById('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => (el.style.display = 'none'), 2600); };
+
+  // ---------- iletken seçici (aramalı, gruplu) ----------
+  const groups = (() => { const g = new Map(); for (const w of CAT) { const k = w.fam + ' – ' + w.std; if (!g.has(k)) g.set(k, []); g.get(k).push(w); } return g; })();
+  function wireOptions(sel, q) {
+    q = (q || '').trim().toLowerCase();
+    let h = '';
+    for (const [k, ws] of groups) {
+      const l = ws.filter((w) => !q || w.id === sel || (w.name + ' ' + w.std + ' ' + w.A).toLowerCase().includes(q));
+      if (!l.length) continue;
+      h += `<optgroup label="${esc(k)}">` + l.map((w) => `<option value="${w.id}"${w.id === sel ? ' selected' : ''}>${esc(w.name)} · ${f(w.A, 1)} mm² · Ø${f(w.D, 1)}</option>`).join('') + '</optgroup>';
+    }
+    return h;
+  }
+  const wireSel = (id, sel) => `<div class="wsel"><input type="search" class="wq" data-for="${id}" placeholder="ara: hawk, 240…"><select id="${id}" data-w="${id}">${wireOptions(sel)}</select></div>`;
+
+  // ---------- sekmeler ----------
+  const TABS = [['girdi', '1 · Girdiler'], ['anlat', '2 · Güç taşıma kapasitesi (anlatım)'], ['secenek', '3 · Gerilim seviyelerine göre seçenekler'], ['tasarim', '4 · Seçilen tasarım']];
+  function render() {
+    document.getElementById('tabs').innerHTML = TABS.map(([k, t]) => `<button data-tab="${k}" class="${ui.tab === k ? 'on' : ''}">${t}</button>`).join('');
+    const v = document.getElementById('view');
+    v.innerHTML = { girdi: tabGirdi, anlat: tabAnlat, secenek: tabSecenek, tasarim: tabTasarim }[ui.tab]();
+    chips();
+  }
+  function chips() {
+    const d = demand(), t = techPick();
+    document.getElementById('chips').innerHTML =
+      `<span class="chip">${f(p.P, 0)} MW · ${f(p.L, 0)} km · cosφ ${f(p.pf, 2)}${p.n1 ? ' · N-1' : ''}</span>` +
+      `<span class="chip">${f(d.S, 1)} MVA</span>` +
+      `<span class="chip">Still ≈ ${f(E.still(d.Pd, p.L, 1), 0)} kV</span>` +
+      (t ? `<span class="chip ok">teknik olarak yeterli en düşük gerilim: ${t.low.V.Un} kV</span>` : '<span class="chip bad">teknik olarak yeterli seçenek yok</span>');
+  }
+
+  // ---------- 1 · Girdiler ----------
+  function fld(k, label, unit, o = {}) {
+    if (o.chk) return `<div class="f chk"><input type="checkbox" data-k="${k}"${p[k] ? ' checked' : ''} id="k_${k}"><label for="k_${k}">${label}</label></div>`;
+    if (o.opts) return `<div class="f${o.w2 ? ' w2' : ''}"><label>${label}<span class="u">${unit || ''}</span></label><select data-k="${k}">${o.opts.map((x) => `<option${+x === +p[k] ? ' selected' : ''}>${x}</option>`).join('')}</select></div>`;
+    return `<div class="f${o.w2 ? ' w2' : ''}${o.big ? ' big' : ''}"><label>${label}<span class="u">${unit || ''}</span></label><input type="number" step="${o.step || 'any'}" data-k="${k}" value="${p[k]}"></div>`;
+  }
+  const hint = (t) => `<div class="hint">${t}</div>`;
+  function tabGirdi() {
+    const d = demand();
+    const famList = [...groups.keys()].map((k) => { const [fam, std] = k.split(' – '); const key = fam + '|' + std; return `<label class="f chk" style="grid-column:auto"><input type="checkbox" data-fam="${esc(key)}"${p.fams.includes(key) ? ' checked' : ''}> ${esc(k)} <span class="note">(${groups.get(k).length})</span></label>`; }).join('');
+    return `
+    <div class="aim">Önce taşınacak gücü ve hattın uzunluğunu girin. Program her gerilim seviyesi (33 … 500 kV) için tek/çift devre ve tekli/ikili/üçlü/dörtlü demet seçeneklerini Hasçelik kataloğundaki iletkenlerle tarar; akım kapasitesi, gerilim düşümü, korona ve kayıpları hesaplar. Açıklamalar <b>2. sekmede</b>, sonuçlar <b>3. sekmede</b>.</div>
+    <div class="igrid">
+      <div class="card"><h3><span class="no">1</span>Talep (yük)</h3><div class="fields">
+        ${fld('P', 'İletilecek güç (yükün çektiği aktif güç)', 'MW', { big: true, w2: true })}
+        ${fld('pf', 'Güç faktörü cosφ', '', { step: 0.01 })}
+        ${fld('growth', 'Gelecek talep artış payı', '%')}
+        ${fld('LF', 'Yıllık yük faktörü (ortalama / tepe)', '0–1', { step: 0.05 })}
+        ${fld('f', 'Frekans', 'Hz', { opts: [50, 60] })}
+        ${fld('n1', 'N-1 güvenilirlik: bir devre arızalanınca diğer devre tüm yükü taşısın (tek devre seçenekleri bu durumda elenir)', '', { chk: true })}
+        ${hint(`Görünür güç S = P / cosφ = ${f(d.S, 1)} MVA. Çelik fabrikası gibi sürekli çalışan yüklerde yük faktörü 0,6–0,8; ark ocaklı tesislerde cosφ kompanzasyon öncesi 0,8–0,9 olabilir.`)}
+      </div></div>
+      <div class="card"><h3><span class="no">2</span>Hat ve çevre</h3><div class="fields">
+        ${fld('L', 'Hat uzunluğu', 'km', { big: true, w2: true })}
+        ${fld('Tavg', 'Ortalama ortam sıcaklığı (kayıp hesabı)', '°C')}
+        ${fld('Tmax', 'En yüksek ortam sıcaklığı (akım kapasitesi)', '°C')}
+        ${fld('alt', 'Rakım', 'm')}
+        ${fld('wind', 'Rüzgâr hızı (soğutma)', 'm/s', { step: 0.1 })}
+        ${fld('windAng', 'Rüzgâr–iletken açısı', '°')}
+        ${fld('sun', 'Güneş ışınımı', 'W/m²')}
+        ${fld('absorb', 'Güneş yutma katsayısı', '', { step: 0.05 })}
+        ${fld('emis', 'Yayma (emisivite) katsayısı', '', { step: 0.05 })}
+        ${fld('Tc', 'İzin verilen iletken sıcaklığı – normal', '°C')}
+        ${fld('TcE', 'İzin verilen iletken sıcaklığı – acil (N-1)', '°C')}
+        ${hint('Akım kapasitesi en sıcak ortamda, düşük rüzgârda (0,6 m/s) ve tam güneşte hesaplanır (IEEE 738). Kayıplar ise ortalama sıcaklıkta hesaplanır.')}
+      </div></div>
+      <div class="card"><h3><span class="no">3</span>Tasarım kriterleri</h3><div class="fields">
+        ${fld('dVmax', 'İzin verilen gerilim düşümü – normal', '%')}
+        ${fld('dVmaxN1', 'İzin verilen gerilim düşümü – N-1', '%')}
+        ${fld('lossMax', 'Tepe yükte izin verilen hat kaybı', '%', { step: 0.1 })}
+        ${fld('lossHard', 'Kayıp sınırı zorunlu kriter olsun (işaretsizse yalnızca uyarı)', '', { chk: true })}
+        ${fld('coronaLim', 'Korona: Emax / E0 sınırı', '', { step: 0.01 })}
+        ${fld('mRough', 'İletken yüzey katsayısı m (Peek)', '', { step: 0.01 })}
+        ${fld('foul', 'Kötü hava (yağmur, sis) oranı', '% zaman')}
+        ${fld('mFoul', 'Kötü havada başlangıç gradyanı katsayısı', '× m', { step: 0.05 })}
+        ${hint('Korona sınırı aşılırsa seçenek elenir. Korona kaybı Peek formülüyle kaba tahmindir (iyi havada m, kötü havada m × katsayı).')}
+      </div></div>
+      <div class="card"><h3><span class="no">4</span>Trafo kayıpları ve reaktif güç</h3><div class="fields">
+        ${fld('trR', 'Alıcı uç (fabrika) indirici trafo kaybı', '%', { step: 0.1 })}
+        ${fld('trS', 'Verici uç trafo kaybı (şebekeden aynı gerilimde alınıyorsa 0)', '%', { step: 0.1 })}
+        ${fld('pfTarget', 'Hedef cosφ (kompanzasyon önerisi için)', '', { step: 0.01 })}
+        ${hint('Büyük güç trafolarında tam yük kaybı tipik olarak %0,3–0,8’dir. Hat, yükün çektiği güce ek olarak bu kaybı da taşır.')}
+      </div></div>
+      <div class="card"><h3><span class="no">5</span>Ekonomi (bilgi – optimizasyon adımında kullanılacak)</h3><div class="fields">
+        ${fld('price', 'Enerji fiyatı (kayıp maliyeti)', 'USD/MWh')}
+        ${fld('years', 'Değerlendirme süresi', 'yıl')}
+        ${fld('disc', 'İskonto oranı', '%')}
+        ${fld('condPrice', 'İletken fiyatı', 'USD/ton')}
+        ${fld('towerPerT', 'Ağır iletkenin direk/temel maliyetine etkisi (iletken tonu başına)', 'USD/t')}
+        ${fld('dcFactor', 'Çift devre hat maliyet katsayısı', '× tek devre', { step: 0.05 })}
+        ${fld('bundleFactor', 'Demette her ek alt-iletken için direk maliyet artışı', '× (oran)', { step: 0.01 })}
+        ${hint('Birim maliyetler aşağıdaki gerilim tablosunda. Bunlar karşılaştırma için kaba değerlerdir, kendi fiyatlarınızla değiştirin. Toplam = yatırım + kayıpların bugünkü değeri.')}
+      </div></div>
+      <div class="card"><h3><span class="no">6</span>İzolasyon</h3><div class="fields">
+        ${fld('creep', 'Özgül kaçak yolu (IEC 60815)', 'mm/kV', { opts: [16, 20, 25, 31] })}
+        ${fld('discCreep', 'Bir disk izolatörün kaçak yolu', 'mm')}
+        ${hint('16 hafif, 20 orta, 25 ağır, 31 çok ağır kirlilik. Disk sayısı = kaçak yolu × Um / disk kaçak yolu.')}
+      </div></div>
+    </div>
+    <div class="card"><h3><span class="no">7</span>Gerilim seviyeleri (düzenlenebilir)</h3>
+      <div class="note">Deq: fazlar arası eşdeğer (geometrik ortalama) açıklık – direk tipine göre değişir. Demetler: taramada denenecek alt-iletken sayıları (virgülle). Hat maliyeti: tek devre, iletken hariç (direk, temel, izolatör, montaj, ROW).</div>
+      <div class="scroll"><table class="ed"><thead><tr><th class="c">Tara</th><th class="r">Un kV</th><th class="r">Um kV</th><th class="r">Deq m</th><th class="r">Demet aralığı mm</th><th>Demetler</th><th class="r">Tipik açıklık m</th><th class="r">Hat USD/km</th><th class="r">Fider USD (uç başına)</th></tr></thead><tbody>
+      ${p.volts.map((v, i) => `<tr><td class="c"><input type="checkbox" data-v="${i}|use"${v.use ? ' checked' : ''} style="width:auto"></td><td class="r"><b>${v.Un}</b></td>
+        <td><input type="number" data-v="${i}|Um" value="${v.Um}"></td><td><input type="number" step="0.1" data-v="${i}|deq" value="${v.deq}"></td><td><input type="number" data-v="${i}|sp" value="${v.sp}"></td>
+        <td><input data-v="${i}|bundles" value="${v.bundles.join(',')}"></td><td><input type="number" data-v="${i}|span" value="${v.span}"></td><td><input type="number" data-v="${i}|line" value="${v.line}"></td><td><input type="number" data-v="${i}|bay" value="${v.bay}"></td></tr>`).join('')}
+      </tbody></table></div>
+      <div class="btnrow"><button class="btn" data-act="voltReset">Gerilim tablosunu varsayılana döndür</button></div>
+    </div>
+    <div class="card"><h3><span class="no">8</span>Taramada kullanılacak iletken aileleri (Hasçelik kataloğu)</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2px 12px">${famList}</div>
+      <div class="fields" style="margin-top:6px">${fld('noSingleSteel', 'Özel ACSR’leri taramaya alma: 120 mm² üstünde tek çelik telli (x/1, mekanik olarak zayıf) ve çelik/alüminyum oranı 0,3’ten büyük olanlar (uzun açıklık/nehir geçişi tipi)', '', { chk: true })}</div>
+      <div class="note">Katalogda ${CAT.length} faz iletkeni var (DC direnç 20 °C katalogdan). Çok aile seçmek taramayı yavaşlatır; varsayılan ASTM B232 ve DIN 48204 ACSR.</div>
+    </div>`;
+  }
+
+  // ---------- şekiller ----------
+  function svgThreePhase() {
+    const x0 = 46, x1 = 520, X = (t) => x0 + ((x1 - x0) * t) / 720, col = ['var(--l1)', 'var(--l2)', 'var(--l3)'], ph = [0, -120, 120];
+    const path = (fn) => { let s = ''; for (let t = 0; t <= 720; t += 6) s += (t ? 'L' : 'M') + X(t).toFixed(1) + ' ' + fn(t).toFixed(1); return s; };
+    const rad = (t) => (t * Math.PI) / 180;
+    let g = '';
+    ph.forEach((a, k) => { g += `<path d="${path((t) => 70 - 40 * Math.sin(rad(t + a)))}" fill="none" stroke="${col[k]}" stroke-width="2"/>`; });
+    ph.forEach((a, k) => { g += `<path d="${path((t) => 250 - 22 * (1 - Math.cos(2 * rad(t + a))))}" fill="none" stroke="${col[k]}" stroke-width="1.2" stroke-dasharray="4 3"/>`; });
+    g += `<path d="M${x0} ${250 - 66} L${x1} ${250 - 66}" stroke="var(--orange)" stroke-width="3"/>`;
+    return `<svg viewBox="0 0 560 280" width="560"><rect x="0" y="0" width="560" height="280" fill="#fff"/>
+      <text x="8" y="16" font-size="12" font-weight="600" fill="#1F4E78">Faz akımları (120° kaydırılmış)</text>
+      <line x1="${x0}" y1="70" x2="${x1}" y2="70" stroke="#ccd"/>${''}
+      <text x="8" y="150" font-size="12" font-weight="600" fill="#1F4E78">Anlık güç (cosφ = 1)</text>
+      <line x1="${x0}" y1="250" x2="${x1}" y2="250" stroke="#ccd"/>
+      ${g}
+      <text x="${x1 - 4}" y="${250 - 72}" font-size="11.5" text-anchor="end" fill="#B85C00" font-weight="700">p₁ + p₂ + p₃ = sabit (3·U·I)</text>
+      <text x="${x0}" y="270" font-size="11" fill="#5B6B7B">her faz tek başına 0 ile 2·U·I arasında titreşir (kesikli çizgiler); toplamı hiç değişmez</text>
+      <g font-size="11.5"><text x="460" y="16" fill="var(--l1)">● L1</text><text x="495" y="16" fill="var(--l2)">● L2</text><text x="530" y="16" fill="var(--l3)">● L3</text></g>
+      <text x="${x0}" y="132" font-size="11" fill="#5B6B7B">her an i₁ + i₂ + i₃ = 0 → dönüş (nötr) iletkeni gerekmez</text></svg>`;
+  }
+  function svgHeat(h, I, Tc) {
+    const ar = (x1, y1, x2, y2, c) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="3" marker-end="url(#ah${c.replace(/[^a-z0-9]/gi, '')})"/>`;
+    const mk = (c) => `<marker id="ah${c.replace(/[^a-z0-9]/gi, '')}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`;
+    const C = ['#D64541', '#F58518', '#4C78A8', '#7B4FA0'];
+    return `<svg viewBox="0 0 400 260" width="400"><defs>${C.map(mk).join('')}</defs><rect width="400" height="260" fill="#fff"/>
+      <circle cx="200" cy="135" r="46" fill="#C9CED6" stroke="#6B7785" stroke-width="2"/>
+      <text x="200" y="139" font-size="13" text-anchor="middle" font-weight="700" fill="#A12622">I²·R</text>
+      <text x="200" y="156" font-size="11" text-anchor="middle" fill="#1C2733">${f(I * I * h.R * 1, 1)} W/m</text>
+      ${ar(140, 20, 172, 92, C[1])}${ar(200, 14, 200, 82, C[1])}${ar(260, 20, 228, 92, C[1])}
+      <text x="270" y="24" font-size="12" fill="#B85C00" font-weight="600">güneş qs = ${f(h.qs, 1)} W/m</text>
+      ${ar(250, 135, 330, 135, C[2])}${ar(245, 112, 318, 86, C[2])}
+      <text x="282" y="160" font-size="12" fill="${C[2]}" font-weight="600">taşınım qc</text><text x="282" y="175" font-size="12" fill="${C[2]}">${f(h.qc, 1)} W/m (${h.mode})</text>
+      ${ar(160, 168, 100, 220, C[3])}${ar(200, 184, 200, 240, C[3])}
+      <text x="12" y="200" font-size="12" fill="${C[3]}" font-weight="600">ışınım qr</text><text x="12" y="215" font-size="12" fill="${C[3]}">${f(h.qr, 1)} W/m</text>
+      <text x="12" y="40" font-size="11.5" fill="#1C2733">rüzgâr ${f(p.wind, 1)} m/s →</text>
+      <text x="12" y="58" font-size="11.5" fill="#1C2733">ortam ${f(p.Tmax, 0)} °C</text>
+      <text x="200" y="118" font-size="11.5" text-anchor="middle" fill="#1C2733">${f(Tc, 0)} °C</text></svg>`;
+  }
+  function svgBundle(n, sp, D) {
+    const Rb = n > 1 ? sp / (2 * Math.sin(Math.PI / n)) : 0;
+    const k = n > 1 ? 70 / Rb : 1, rr = Math.max(7, (D / 2) * (n > 1 ? k : 3));
+    let g = '';
+    for (let i = 0; i < n; i++) {
+      const a = -Math.PI / 2 + (2 * Math.PI * i) / n + (n === 2 ? Math.PI / 2 : n === 4 ? Math.PI / 4 : 0);
+      const x = 110 + Rb * k * Math.cos(a), y = 105 + Rb * k * Math.sin(a);
+      g += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(1)}" fill="#C9CED6" stroke="#6B7785" stroke-width="1.5"/>`;
+    }
+    if (n > 1) g = `<circle cx="110" cy="105" r="${(Rb * k).toFixed(1)}" fill="none" stroke="#B6C2D0" stroke-dasharray="4 3"/>` + g;
+    return `<svg viewBox="0 0 220 220" width="200"><rect width="220" height="220" fill="#fff" stroke="#E3E8EE"/>${g}
+      <text x="110" y="200" font-size="12" text-anchor="middle" fill="#1C2733">${n} × Ø${f(D, 1)} mm${n > 1 ? ' · aralık ' + sp + ' mm' : ''}</text>
+      <text x="110" y="16" font-size="12" text-anchor="middle" font-weight="600" fill="#1F4E78">bir faz: ${BN[n]}</text></svg>`;
+  }
+
+  // bir iletken/demet/gerilim için sınırlar
+  function limits(w, n, V) {
+    const sp = n > 1 ? V.sp || 400 : 0;
+    const lp = E.lineParams(w, n, sp, V.deq, p.f, p.Tc);
+    const I = E.ampacity(w, p.Tmax, p.Tc, p).I * n;
+    const Pth = (Math.sqrt(3) * V.Un * I * p.pf) / 1000;
+    const Zc = E.flow(lp, p.L, 0, 0, V.Un).Zc.re;
+    const SIL = (V.Un * V.Un) / Zc;
+    const Pdv = E.maxPowerDV(lp, p.L, V.Un, p.pf, p.dVmax);
+    const Pst = E.stClair(p.L) * SIL;
+    const arr = [['ısıl (akım)', Pth], ['gerilim düşümü', Pdv], ['St. Clair (kararlılık)', Pst]];
+    let m = arr[0]; for (const a of arr) if (a[1] < m[1]) m = a;
+    const cor = E.corona(w, { V, n, sp, deq: V.deq }, p);
+    return { lp, sp, I, Pth, Zc, SIL, Pdv, Pst, Pmax: m[1], gov: m[0], cor };
+  }
+
+  // ---------- 2 · Anlatım ----------
+  function tabAnlat() {
+    const w = W.get(ui.ex.wid) || CAT[0], n = ui.ex.n, V = voltOf(ui.ex.Un), d = demand();
+    const amp = E.ampacity(w, p.Tmax, p.Tc, p), I1 = amp.I;
+    const R = E.rac(w, p.Tc, p.f);
+    const P1 = (Math.sqrt(3) * V.Un * I1 * p.pf) / 1000;
+    const ctl = `<div class="ctl noprint">
+      <div class="f"><label>Örnek iletken</label>${wireSel('exW', w.id)}</div>
+      <div class="f"><label>Demet (faz başına alt-iletken)</label><select data-ex="n">${[1, 2, 3, 4].map((k) => `<option value="${k}"${k === n ? ' selected' : ''}>${k} – ${BN[k]}</option>`).join('')}</select></div>
+      <div class="f"><label>Gerilim</label><select data-ex="Un">${p.volts.map((v) => `<option value="${v.Un}"${v.Un === V.Un ? ' selected' : ''}>${v.Un} kV</option>`).join('')}</select></div>
+      <div class="note">Örnek: <b>${esc(w.name)}</b> – Al ${f(w.Aal, 1)} mm², Ø ${f(w.D, 1)} mm, R20 = ${f(w.R20, 4)} Ω/km (katalog s.${w.p})${w.Ik ? `, katalog akım kapasitesi ${w.Ik} A` : ''}</div></div>`;
+
+    // 1. güç–gerilim–akım
+    const rows1 = p.volts.map((v) => { const I = (d.S * 1000) / (Math.sqrt(3) * v.Un); return `<tr${v.Un === V.Un ? ' class="best"' : ''}><td><b>${v.Un} kV</b></td><td class="r">${f(I, 0)}</td><td class="r">${f(I / I1, 2)}</td><td class="r">${f((33 / v.Un) ** 2 * 100, 1)}</td></tr>`; }).join('');
+    const s1 = `<div class="card"><h3><span class="no">1</span>Güç, gerilim ve akım: P = √3 · U · I · cosφ</h3>
+      <div class="grid2"><div class="txt">
+        <p>Üç fazlı bir hatta taşınan aktif güç <b>P = √3 · U · I · cosφ</b> ile bulunur. U fazlar arası gerilim, I bir fazdaki akım, cosφ güç faktörüdür.</p>
+        <p>Talebiniz <b>${f(d.Pd, 1)} MW</b>, cosφ ${f(p.pf, 2)} → görünür güç <b>${f(d.S, 1)} MVA</b>. Aynı güç için akım gerilimle <b>ters orantılıdır</b>:</p>
+        <div class="frm">I = S / (√3 · U) = ${f(d.S, 1)} MVA / (√3 × ${V.Un} kV) = ${f((d.S * 1000) / (Math.sqrt(3) * V.Un), 0)} A</div>
+        <p>İletkeni sınırlayan şey akımdır (ısınma), gerilim değil. Gerilim izolatör ve faz aralığıyla karşılanır. Bu yüzden <b>gerilimi artırmak, aynı iletkenle taşınan gücü doğrudan artırır</b>.</p>
+        <p>Kayıp = 3 · I² · R olduğundan akım yarıya inince kayıp dörtte bire iner. Aynı iletkende <b>kayıp, gerilimin karesiyle ters orantılı</b> düşer.</p>
+      </div><div class="scroll"><table><thead><tr><th>Gerilim</th><th class="r">Talep için faz akımı (A)</th><th class="r">${esc(w.name)} sayısı (bu akım için)</th><th class="r">Aynı iletkende kayıp (33 kV = %100)</th></tr></thead><tbody>${rows1}</tbody></table>
+      <div class="note">“${esc(w.name)} sayısı”: faz başına kaç adet bu iletken gerekir (akım / tek iletken kapasitesi ${f(I1, 0)} A). 1’den küçükse tek iletken yeter.</div></div></div></div>`;
+
+    // 2. neden 3 faz
+    const s2 = `<div class="card"><h3><span class="no">2</span>Neden 3 faz?</h3><div class="fig">${svgThreePhase()}<div class="txt">
+      <ul>
+        <li><b>Dönüş iletkeni gerekmez.</b> Üç akım 120° kaydırılmıştır; dengeli yükte her an toplamları sıfırdır. Tek fazda akım ikinci bir iletkenle geri dönmek zorundadır.</li>
+        <li><b>İletken başına iki kat güç.</b> Aynı faz–toprak gerilimi ve aynı akımla tek faz (gidiş + dönüş) 2 iletkende U<sub>f</sub>·I taşır, yani iletken başına 0,5·U<sub>f</sub>·I. Üç faz 3 iletkende 3·U<sub>f</sub>·I taşır, yani iletken başına U<sub>f</sub>·I. Bakır/alüminyum başına güç iki katıdır.</li>
+        <li><b>Güç akışı sabittir.</b> Tek fazda güç saniyede 100 kez sıfıra iner (titreşir). Üç fazda toplam anlık güç sabittir (şekil). Generatör ve motorlarda mil momenti titreşmez.</li>
+        <li><b>Döner alan.</b> Üç faz, asenkron motorların ihtiyaç duyduğu döner manyetik alanı kendiliğinden üretir. Fabrikadaki motorlar doğrudan çalışır.</li>
+        <li><b>Neden 6 ya da 12 değil?</b> Faz sayısını artırmak iletken başına güçte ek kazanç sağlamaz; izolatör, direk, trafo ve koruma karmaşıklaşır. Üç, “sabit güç + dönüşsüz” özelliklerini veren en küçük sayıdır.</li>
+      </ul>
+      <div class="key">Sonuç: hattın gücü <b>P = 3 · U<sub>f</sub> · I · cosφ = √3 · U · I · cosφ</b>. Burada I tek bir fazın akımıdır. Her faz bu akımı ayrı ayrı taşır; bir fazdaki demetin tüm alt-iletkenleri bu akımı paylaşır.</div>
+    </div></div></div>`;
+
+    // 3. termal sınır
+    const sens = [20, 30, 40].map((Ta) => `<tr><td>${Ta} °C</td>${[0.6, 1, 2].map((v) => `<td class="r">${f(E.ampacity(w, Ta, p.Tc, Object.assign({}, p, { wind: v })).I, 0)}</td>`).join('')}${[0.6].map(() => `<td class="r">${f(E.ampacity(w, Ta, p.TcE, p).I, 0)}</td>`).join('')}</tr>`).join('');
+    const s3 = `<div class="card"><h3><span class="no">3</span>Bir iletken ne kadar akım taşır? (ısıl sınır)</h3><div class="fig">${svgHeat(Object.assign({}, amp, { R: amp.Rm }), I1, p.Tc)}<div class="txt">
+      <p>İletkenden akım geçince direnci nedeniyle ısınır (<b>I²R</b>); güneş de ısıtır (<b>qs</b>). Rüzgâr ve hava taşınımla (<b>qc</b>), yüzey de ışınımla (<b>qr</b>) ısıyı atar. Akım kapasitesi, iletkenin <b>izin verilen sıcaklıkta</b> (${p.Tc} °C) dengede kaldığı akımdır:</p>
+      <div class="frm">I²·R(Tc) + qs = qc + qr     →     I = √((qc + qr − qs) / R(Tc))
+R(${p.Tc} °C) = R20 · (1 + α·(Tc − 20)) · (1 + ys) = ${f(w.R20, 4)} · (1 + ${f(E.alpha20(w), 5)}·${p.Tc - 20}) · ${f(1 + R.ys, 4)} = ${f(R.r, 4)} Ω/km
+I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)}) = <b>${f(I1, 0)} A</b></div>
+      <p>Sınır, iletkenin erimesi değildir. Yüksek sıcaklıkta <b>sehim artar</b> (yerden yükseklik azalır) ve alüminyum uzun sürede <b>tavlanıp mukavemet kaybeder</b>. Bu yüzden ACSR için tipik sınır 75–85 °C’dir.</p>
+      <p>Kapasite havaya çok bağlıdır. Rüzgâr hızı ve ortam sıcaklığı değişince (A, ${p.Tc} °C iletken):</p>
+      <table style="max-width:520px"><thead><tr><th>Ortam</th><th class="r">0,6 m/s</th><th class="r">1 m/s</th><th class="r">2 m/s</th><th class="r">acil ${p.TcE} °C, 0,6 m/s</th></tr></thead><tbody>${sens}</tbody></table>
+      ${w.Ik ? `<div class="note">Katalogda bu iletken için ${w.Ik} A yazıyor (katalog hangi koşulda verdiğini belirtmiyor; genelde 35 °C ortam, 0,6 m/s rüzgâr, 80 °C iletken). Buradaki değer sizin girdiğiniz koşullara göre hesaplanmıştır.</div>` : ''}
+    </div></div></div>`;
+
+    // 4. demet
+    const L = [1, 2, 3, 4].map((k) => limits(w, k, V));
+    const rows4 = L.map((x, i) => `<tr${i + 1 === n ? ' class="best"' : ''}><td><b>${i + 1}×</b> ${BN[i + 1]}</td><td class="r">${f(x.I, 0)}</td><td class="r">${f(x.Pth, 0)}</td><td class="r">×${f(x.Pth / L[0].Pth, 2)}</td>
+      <td class="r">${f(x.lp.X, 3)}</td><td class="r">${f(x.lp.R, 4)}</td><td class="r">${f(x.Zc, 0)}</td><td class="r">${f(x.SIL, 0)}</td><td class="r">${f(x.Pdv, 0)}</td><td class="r">${f(x.Pst, 0)}</td>
+      <td class="r"><b>${f(x.Pmax, 0)}</b></td><td class="r">×${f(x.Pmax / L[0].Pmax, 2)}</td><td class="s">${x.gov}</td><td class="r">${f(x.cor.ratio, 2)}</td></tr>`).join('');
+    // eşit alanlı tek iletken
+    const same = CAT.filter((x) => x.fam === w.fam && x.std === w.std);
+    const eqTxt = [2, 3, 4].map((k) => {
+      let b = null; for (const x of same) if (!b || Math.abs(x.Aal - k * w.Aal) < Math.abs(b.Aal - k * w.Aal)) b = x;
+      if (!b || Math.abs(b.Aal - k * w.Aal) > 0.25 * k * w.Aal) return '';
+      const Ib = E.ampacity(b, p.Tmax, p.Tc, p).I;
+      return `<tr><td>${k} × ${esc(w.name)} (Al ${f(k * w.Aal, 0)} mm²)</td><td class="r">${f(k * I1, 0)}</td><td>1 × ${esc(b.name)} (Al ${f(b.Aal, 0)} mm²)</td><td class="r">${f(Ib, 0)}</td><td class="r">%${f(((k * I1) / Ib - 1) * 100, 0)}</td></tr>`;
+    }).join('');
+    const s4 = `<div class="card"><h3><span class="no">4</span>Demet (bundle) gücü kaç katına çıkarır?</h3><div class="fig">${svgBundle(n, V.sp || 400, w.D)}<div class="txt">
+      <p>Demette bir fazın akımı n adet alt-iletkene bölünür. Her alt-iletken kendi yüzeyiyle ayrı ayrı soğur. Bu yüzden <b>ısıl akım kapasitesi tam n katına</b> çıkar, aynı gerilimde ısıl güç de n kat olur.</p>
+      <p>Ancak hattın gerçekten taşıyabileceği güç <b>üç sınırın en küçüğüdür</b>:</p>
+      <ul><li><b>Isıl sınır</b>: akım kapasitesi. Demetle n kat artar.</li>
+      <li><b>Gerilim düşümü</b>: R ve X’e bağlıdır. Demette R n kat azalır, ama reaktans X yalnızca %20–35 azalır. Uzun hatlarda veya düşük cosφ’de kazanç n kattan azdır.</li>
+      <li><b>Kararlılık (St. Clair)</b>: SIL = U² / Zc. Demet Zc’yi düşürür, SIL’i yaklaşık 1,3–1,7 kat artırır. Bu sınır ancak ~150 km’den uzun hatlarda belirleyicidir.</li></ul>
+      <p>${V.Un} kV, ${f(p.L, 0)} km, cosφ ${f(p.pf, 2)}, ΔU ≤ %${p.dVmax} için ${esc(w.name)} ile <b>tek devre</b>:</p></div></div>
+      <div class="scroll"><table><thead><tr><th>Demet</th><th class="r">Isıl akım A</th><th class="r">Isıl güç MW</th><th class="r">kat</th><th class="r">X Ω/km</th><th class="r">R Ω/km (${p.Tc} °C)</th><th class="r">Zc Ω</th><th class="r">SIL MW</th><th class="r">ΔU sınırı MW</th><th class="r">St. Clair MW</th><th class="r">Taşınabilir MW</th><th class="r">kat</th><th>Belirleyici sınır</th><th class="r">Korona Emax/E0</th></tr></thead><tbody>${rows4}</tbody></table></div>
+      <div class="key">Kısa cevap: <b>ısıl olarak evet, demet gücü alt-iletken sayısı kadar katlar</b> (akım kapasitesi ×2, ×3, ×4). Hattın gerçekten taşıyabileceği güç ise o hattı hangi sınırın belirlediğine bağlıdır.
+        Bu örnekte (${V.Un} kV, ${f(p.L, 0)} km) tekli iletkende belirleyici sınır <b>${L[0].gov}</b>. Taşınabilir güç demetle ${L.slice(1).map((x, i) => `${i + 2}× → <b>×${f(x.Pmax / L[0].Pmax, 2)}</b>`).join(', ')} artıyor.
+        ${L.every((x) => x.gov.startsWith('ısıl')) ? 'Isıl sınır belirleyici olduğu için artış n kat.' : 'Gerilim düşümü/kararlılık belirleyici olduğu için artış n kattan az. Gerilim seviyesini yükseltmek bu sınırları U² ile büyütür; demet ise yalnız R’yi ve X’in bir kısmını düşürür.'}
+        Yüksek gerilimde (≥ 330 kV) demetin asıl nedeni çoğu zaman <b>korona</b>dır: tek iletkenin yüzeyindeki elektrik alanı çok yüksek olur (son sütun &gt; 1 ise korona var demektir).</div>
+      ${eqTxt ? `<p class="txt">Aynı toplam alüminyum kesitini tek kalın iletken yerine demetle taşımak da daha fazla akım verir: yüzey alanı (soğuma) artar, deri etkisi azalır.</p><table style="max-width:820px"><thead><tr><th>Demet</th><th class="r">Akım A</th><th>Eşdeğer tek iletken</th><th class="r">Akım A</th><th class="r">Demetin fazlası</th></tr></thead><tbody>${eqTxt}</tbody></table>` : ''}
+    </div>`;
+
+    // 5. çift devre
+    const dd = { V, n, sp: n > 1 ? V.sp || 400 : 0, deq: V.deq };
+    const tf = Math.tan(Math.acos(p.pf));
+    const r1 = E.run(w, dd, p, p.Tavg, d.Pl, d.Pl * tf), r2 = E.run(w, dd, p, p.Tavg, d.Pl / 2, (d.Pl / 2) * tf);
+    const over1 = r1.Imax / n > I1, over2 = r2.Imax / n > I1;
+    const s5 = `<div class="card"><h3><span class="no">5</span>Çift devre (double circuit)</h3><div class="txt">
+      <p>Aynı direk üzerinde ikinci bir üç fazlı devre, kapasiteyi <b>tam 2 katına</b> çıkarır. Yük iki devreye bölününce her devrenin akımı yarıya, kaybı dörtte bire iner; <b>toplam kayıp yarıya</b> iner.</p>
+      <table style="max-width:760px"><thead><tr><th>${V.Un} kV, ${n}× ${esc(w.name)}, ${f(d.Pl, 1)} MW</th><th class="r">Devre akımı A</th><th class="r">İletken sıcaklığı °C</th><th class="r">Toplam kayıp MW</th><th class="r">Kayıp %</th><th class="r">ΔU %</th></tr></thead><tbody>
+      <tr><td>Tek devre</td><td class="r">${f(r1.Imax, 0)}${over1 ? ' <span class="st fail">kapasite aşıldı</span>' : ''}</td><td class="r">${f(r1.Tc, 0)}</td><td class="r">${f(r1.loss, 3)}</td><td class="r">${pc((r1.loss / d.Pl) * 100, 2)}</td><td class="r">${f(r1.dV, 2)}</td></tr>
+      <tr><td>Çift devre (yük ikiye bölünmüş)</td><td class="r">${f(r2.Imax, 0)}${over2 ? ' <span class="st fail">kapasite aşıldı</span>' : ''}</td><td class="r">${f(r2.Tc, 0)}</td><td class="r">${f(2 * r2.loss, 3)}</td><td class="r">${pc(((2 * r2.loss) / d.Pl) * 100, 2)}</td><td class="r">${f(r2.dV, 2)}</td></tr></tbody></table>
+      <p>Asıl fayda güvenilirliktir: bir devre arızada ya da bakımdayken diğeri enerjiyi taşır (<b>N-1</b>). Çelik fabrikası gibi kesintinin çok pahalı olduğu yüklerde genellikle çift devre istenir. N-1’de tek devre tüm yükü acil durum sıcaklığında (${p.TcE} °C) taşıyabilmelidir.</p>
+      <p class="note">Kayıplar ortalama ortam sıcaklığında (${p.Tavg} °C) hesaplanmıştır; iletken sıcaklığı akıma göre ısı dengesinden bulunur, direnç o sıcaklıkta alınır.</p></div></div>`;
+
+    // 6. gerilim seviyelerine göre bu iletken
+    const rows6 = p.volts.map((v) => {
+      const x = limits(w, n, v);
+      const okTh = x.Pmax >= d.Pl, ok2 = 2 * x.Pmax >= d.Pl;
+      return `<tr${v.Un === V.Un ? ' class="best"' : ''}><td><b>${v.Un} kV</b></td><td class="r">${f(x.I, 0)}</td><td class="r">${f(x.Pth, 0)}</td><td class="r">${f(x.SIL, 0)}</td><td class="r">${f(x.Pdv, 0)}</td><td class="r">${f(x.Pst, 0)}</td><td class="r"><b>${f(x.Pmax, 0)}</b></td><td class="s">${x.gov}</td>
+        <td class="r">${x.cor.ratio > 1 ? '<span class="st fail">' + f(x.cor.ratio, 2) + '</span>' : x.cor.ratio > p.coronaLim ? '<span class="st warn">' + f(x.cor.ratio, 2) + '</span>' : f(x.cor.ratio, 2)}</td>
+        <td class="c">${x.cor.ratio > 1 ? '<span class="st fail">korona</span>' : okTh ? '<span class="st ok">tek devre yeter</span>' : ok2 ? '<span class="st warn">çift devre gerekir</span>' : '<span class="st fail">yetmez</span>'}</td></tr>`;
+    }).join('');
+    const s6 = `<div class="card"><h3><span class="no">6</span>${n}× ${esc(w.name)} ile her gerilimde bir devrenin taşıyabileceği güç (${f(p.L, 0)} km)</h3>
+      <div class="scroll"><table><thead><tr><th>Gerilim</th><th class="r">Isıl akım A</th><th class="r">Isıl güç MW</th><th class="r">SIL MW</th><th class="r">ΔU %${p.dVmax} sınırı MW</th><th class="r">St. Clair MW</th><th class="r">Taşınabilir MW</th><th>Belirleyici</th><th class="r">Korona Emax/E0</th><th class="c">Talep ${f(d.Pl, 0)} MW</th></tr></thead><tbody>${rows6}</tbody></table></div>
+      <div class="note">Aynı iletken gerilim arttıkça doğrusal artan güç taşır (ısıl sınır √3·U·I). Düşük gerilimde ise gerilim düşümü daha erken sınırlar. Yüksek gerilimde ince tek iletken koronaya girer, bu yüzden demet gerekir. Korona için Um/√3 faz gerilimi ve ${f(p.alt, 0)} m rakımdaki hava yoğunluğu kullanılmıştır.</div></div>`;
+
+    return ctl + s1 + s2 + s3 + s4 + s5 + s6;
+  }
+
+  // ---------- 3 · Seçenekler ----------
+  function failTxt(r) {
+    return r.checks.filter((c) => c.st === 'fail').map((c) => {
+      if (c.key === 'n1') return 'N-1 için tek devre yetmez';
+      if (c.key === 'termal') return `akım kapasitesi aşılıyor (%${f(c.val, 1)})`;
+      if (c.key === 'n1termal') return `N-1’de akım kapasitesi aşılıyor (%${f(c.val, 1)})`;
+      if (c.key === 'dv') return `gerilim düşümü %${f(c.val, 1)} > %${f(c.lim, 0)}`;
+      if (c.key === 'n1dv') return `N-1’de gerilim düşümü %${f(c.val, 1)} > %${f(c.lim, 0)}`;
+      if (c.key === 'korona') return `korona (Emax/E0 = ${f(c.val, 2)})`;
+      return c.txt;
+    }).join(', ');
+  }
+  const govTxt = (r) => (r && r.gov ? `${r.gov.name} (sınırın %${f(r.gov.u * 100, 0)}’i)` : '–');
+  const ldN1 = (r) => (r.n1 ? (r.n1.Imax / r.IcapE) * 100 : null);
+  function altRow(a, main) {
+    const r = a.small || a.near;
+    if (!r) return `<tr class="${main ? '' : 'sub '}no"><td>${main ? `<b>${a.V.Un} kV</b>` : ''}</td><td>${CN[a.nc]}</td><td>${a.n}× ${BN[a.n]}</td><td colspan="13">bu kombinasyonda hesaplanabilen iletken yok</td></tr>`;
+    const ok = !!a.small, w = r.d.w;
+    const warn = ok && r.warnN ? ` <span class="st warn" title="${esc(r.checks.filter((c) => c.st === 'warn').map((c) => c.txt).join('; '))}">${r.warnN} uyarı</span>` : '';
+    const prev = ok && a.prev ? `<div class="note">bir küçük ${esc(a.prev.d.w.name)} (Al ${f(a.prev.d.w.Aal, 0)}): ${failTxt(a.prev)}</div>` : '';
+    return `<tr class="click ${main ? '' : 'sub '}${ok ? '' : 'no'}" data-pick="${a.V.Un}|${a.nc}|${a.n}|${w.id}">
+      <td>${main ? `<b>${a.V.Un} kV</b>` : ''}</td><td>${CN[a.nc]}</td><td>${a.n}× ${BN[a.n]}</td><td>${wname(w)}${prev}</td>
+      <td class="r">${f(w.Aal, 0)}</td><td>${ok ? '<b>' + govTxt(r) + '</b>' : ''}</td>
+      <td class="r">${f(r.hot.Imax, 0)}</td><td class="r">${f(r.loading, 0)}</td><td class="r">${r.n1 ? f(ldN1(r), 0) : '–'}</td>
+      <td class="r">${f(r.hot.dV, 2)}</td><td class="r">${r.n1 ? f(r.n1.dV, 2) : '–'}</td><td class="r">${f(r.cor.ratio, 2)}</td>
+      <td class="r">${pc(r.lossLinePct, 2)}<div class="note">${f(r.Ploss, 2)} MW</div></td><td class="r"><b>${pc(r.lossAvgPct, 2)}</b><div class="note">${f(r.E, 0)} MWh/yıl</div></td>
+      <td>${ok ? stTag('ok') + warn : `<span class="st fail">uygun değil</span><div class="note">${failTxt(r)}</div>`}</td>
+      <td class="c">${main ? `<button class="btn" data-exp="${a.V.Un}" title="bu gerilimdeki tüm devre/demet kombinasyonları">${ui.open[a.V.Un] ? '▾' : '▸'}</button>` : ''}</td></tr>`;
+  }
+  function sentence(a) {
+    const r = a.small || a.near; if (!r) return '';
+    const w = r.d.w;
+    if (a.small) return `<li><b>${a.V.Un} kV olursa:</b> ${CN[a.nc]}, faz başına ${a.n}× (${BN[a.n]}) <b>${esc(w.name)}</b> (Al ${f(w.Aal, 0)} mm², Ø ${f(w.D, 1)} mm). Belirleyici: ${govTxt(r)}. Ortalama kayıp <b>${pc(r.lossAvgPct, 2)}</b> (tepe yükte ${pc(r.lossLinePct, 2)} = ${f(r.Ploss, 2)} MW), gerilim düşümü %${f(r.hot.dV, 1)}${r.n1 ? ` (N-1’de %${f(r.n1.dV, 1)})` : ''}.</li>`;
+    return `<li><b>${a.V.Un} kV olursa:</b> <span class="st fail">teknik olarak yetersiz</span> – katalogdaki en uygun deneme ${CN[a.nc]}, ${a.n}× ${esc(w.name)} bile: ${failTxt(r)}.</li>`;
+  }
+  // teknik olarak yeterli seçenekler (gerilim sırasıyla) ve Still tahminine en yakın olanı
+  function techPick() {
+    const BV = E.byVoltage(alts()).filter((a) => a.small);
+    if (!BV.length) return null;
+    const st = E.still(demand().Pd, p.L, 1);
+    let b = BV[0]; for (const a of BV) if (Math.abs(a.V.Un - st) < Math.abs(b.V.Un - st)) b = a;
+    return { low: BV[0], still: b };
+  }
+  function tabSecenek() {
+    const d = demand(), A = alts(), BV = E.byVoltage(A), tp = techPick();
+    const still = E.still(d.Pd, p.L, 1);
+    const head = `<tr><th>Gerilim</th><th>Devre</th><th>Demet</th><th>Teknik olarak yeterli en küçük iletken</th><th class="r">Al mm²</th><th>Belirleyici kriter</th><th class="r">Akım/devre A</th><th class="r">Isıl yüklenme %</th><th class="r">N-1 yüklenme %</th><th class="r">ΔU %</th><th class="r">N-1 ΔU %</th><th class="r">Korona Emax/E0</th><th class="r">Tepe kayıp</th><th class="r">Ortalama kayıp</th><th>Durum</th><th></th></tr>`;
+    let body = '';
+    for (const a of BV) {
+      body += altRow(a, true);
+      if (ui.open[a.V.Un]) for (const x of A.filter((x) => x.V.Un === a.V.Un && !(x.nc === a.nc && x.n === a.n))) body += altRow(x, false);
+    }
+    const crit = `akım kapasitesi (${p.Tmax} °C ortam, ${p.Tc} °C iletken${p.n1 ? `; N-1’de ${p.TcE} °C` : ''}), gerilim düşümü ≤ %${f(p.dVmax, 0)}${p.n1 ? ` (N-1’de ≤ %${f(p.dVmaxN1, 0)})` : ''}, korona Emax/E0 ≤ ${f(p.coronaLim, 2)}${p.lossHard ? `, tepe yükte hat kaybı ≤ %${f(p.lossMax, 1)}` : ''}`;
+    return `
+    <div class="aim">Talep <b>${f(d.Pd, 1)} MW</b> (cosφ ${f(p.pf, 2)} → ${f(d.S, 1)} MVA), hat alıcı ucunda trafo kaybıyla <b>${f(d.Pl, 2)} MW</b>, uzunluk <b>${f(p.L, 0)} km</b>, N-1 ${p.n1 ? '<b>isteniyor</b> (tek devreler elenir)' : 'istenmiyor'}.<br>
+      Seçim <b>teknik yeterliliğe</b> göre yapılır: her gerilimde şu kriterlerin hepsini sağlayan <b>en sade düzen</b> (önce en az devre, sonra en az demet, sonra en küçük kesit) – ${crit}.</div>
+    <div class="card"><h3>Her gerilim seviyesi için teknik olarak yeterli çözüm</h3>
+      <ul class="txt">${BV.map(sentence).join('')}</ul>
+      ${tp ? `<div class="res ok">Teknik olarak yeterli en düşük gerilim: <b>${tp.low.V.Un} kV</b>. Still formülüne göre ekonomik gerilim ön tahmini ≈ ${f(still, 0)} kV (V = 5,5·√(L/1,6 + P<sub>kW</sub>/100)) → en yakın seviye ${tp.still.V.Un} kV. Ekonomik optimizasyon sonraki adımda.</div>` : '<div class="res bad">Hiçbir gerilimde teknik olarak yeterli seçenek yok – kriterleri veya gerilim/demet seçeneklerini gözden geçirin.</div>'}
+    </div>
+    <div class="card"><h3>Karşılaştırma tablosu</h3>
+      <div class="note">Her gerilim için tek satır. <b>Belirleyici kriter</b>: sınırına en çok yaklaşan kontrol; iletkeni bu kriter büyütür. Altındaki not, bir küçük iletkenin neden yetmediğini gösterir. ▸ ile o gerilimdeki diğer devre/demet kombinasyonları açılır. Bir satıra tıklayınca 4. sekmede ayrıntısı açılır.
+      <b>Tepe kayıp</b>: tepe yükte hat kaybı / hatta giren güç. <b>Ortalama kayıp</b>: yıllık kaybedilen enerji / hatta giren yıllık enerji (yük faktörü ${f(p.LF, 2)}, kayıp faktörü 0,3·YF + 0,7·YF² = ${f(0.3 * p.LF + 0.7 * p.LF * p.LF, 3)}; korona kaybı yükten bağımsızdır).</div>
+      <div class="scroll"><table>${head}${body}</table></div>
+      <div class="note">Akım ve gerilim düşümü en yüksek ortam sıcaklığında (${p.Tmax} °C) hesaplanmıştır, kayıplar ortalama sıcaklıkta (${p.Tavg} °C). “En küçük yeterli iletken” teknik alt sınırdır; gerçek seçimde kayıp maliyeti, mekanik dayanım (sehim, direk yükleri) ve standart iletken tercihi bir üst iletkeni gerektirebilir. Mekanik kontrol için sehim–gerilme aracı kullanılmalıdır.</div>
+    </div>`;
+  }
+
+  // ---------- 4 · Seçilen tasarım ----------
+  function selDesign() {
+    if (!ui.sel) { const t = techPick(), a = t && t.still; ui.sel = a ? { Un: a.V.Un, nc: a.nc, n: a.n, wid: a.small.d.w.id } : { Un: 154, nc: 2, n: 1, wid: idOf('ACSR Hawk', 'ASTM B232') }; }
+    const s = ui.sel, V = voltOf(s.Un);
+    return { V, nc: s.nc, n: s.n, w: W.get(s.wid) || CAT[0], sp: s.n > 1 ? (s.sp != null ? s.sp : V.sp || 400) : 0, deq: s.deq != null ? s.deq : V.deq };
+  }
+  function tabTasarim() {
+    const d = selDesign(), r = E.evaluate(p, d), w = d.w, lp = r.hot.lp;
+    const ctl = `<div class="ctl noprint">
+      <div class="f"><label>Gerilim</label><select data-sel="Un">${p.volts.map((v) => `<option value="${v.Un}"${v.Un === d.V.Un ? ' selected' : ''}>${v.Un} kV</option>`).join('')}</select></div>
+      <div class="f"><label>Devre</label><select data-sel="nc">${[1, 2].map((k) => `<option value="${k}"${k === d.nc ? ' selected' : ''}>${CN[k]}</option>`).join('')}</select></div>
+      <div class="f"><label>Demet</label><select data-sel="n">${[1, 2, 3, 4, 5, 6].map((k) => `<option value="${k}"${k === d.n ? ' selected' : ''}>${k}× ${BN[k]}</option>`).join('')}</select></div>
+      <div class="f"><label>İletken (Hasçelik)</label>${wireSel('selW', w.id)}</div>
+      <div class="f"><label>Demet aralığı mm</label><input type="number" data-sel="sp" value="${d.sp}"${d.n > 1 ? '' : ' disabled'}></div>
+      <div class="f"><label>Deq m</label><input type="number" step="0.1" data-sel="deq" value="${d.deq}"></div>
+      <button class="btn" data-act="selReset" title="Demet aralığı ve Deq'i gerilim tablosundaki değerlere döndürür">tablo değerleri</button></div>`;
+    const kp = (t, v, cls) => `<div class="kpi ${cls || ''}"><span>${t}</span><b>${v}</b></div>`;
+    const ck = (k) => r.checks.find((c) => c.key === k);
+    const kpis = `<div class="kpis">
+      ${kp('Durum', r.fail ? 'uygun değil' : r.warnN ? 'uygun (uyarılı)' : 'uygun', r.fail ? 'bad' : r.warnN ? 'warn' : 'ok')}
+      ${kp('Akım / devre – yüklenme', `${f(r.hot.Imax, 0)} A · %${f(r.loading, 0)}`, ck('termal').st)}
+      ${kp('Gerilim düşümü', pc(r.hot.dV, 2), ck('dv').st)}
+      ${kp('Tepe yükte hat kaybı', `${f(r.Ploss, 2)} MW · ${pc(r.lossLinePct, 2)}`, ck('kayip').st)}
+      ${kp('Ortalama (yıllık enerji) kaybı', `${pc(r.lossAvgPct, 2)} · ${f(r.E, 0)} MWh`)}
+      ${kp('Belirleyici kriter', r.gov ? `${r.gov.name} · %${f(r.gov.u * 100, 0)}` : '–', r.fail ? 'bad' : '')}</div>`;
+    const checks = `<table><thead><tr><th>Kontrol</th><th class="r">Değer</th><th class="r">Sınır</th><th>Sonuç</th></tr></thead><tbody>${r.checks.map((c) => `<tr><td>${c.txt}</td><td class="r">${c.val == null ? '–' : f(c.val, 2)}</td><td class="r">${c.lim == null ? '–' : f(c.lim, 2)}</td><td>${stTag(c.st)}</td></tr>`).join('')}</tbody></table>
+      ${r.warn.map((x) => `<div class="res warn">${x}</div>`).join('')}`;
+    const tmpl = `<table><tbody>
+      <tr><td>Hat</td><td><b>${d.V.Un} kV, ${CN[d.nc]}, ${f(p.L, 1)} km, AC ${p.f} Hz</b></td></tr>
+      <tr><td>Faz iletkeni</td><td><b>${d.n}× ${esc(w.name)}</b> (${esc(w.fam)}, ${esc(w.std)}, katalog s.${w.p})</td></tr>
+      <tr><td>İletken verileri</td><td>Al ${f(w.Aal, 1)} mm²${w.Ast ? ' + çelik ' + f(w.Ast, 1) + ' mm²' : ''} = ${f(w.A, 1)} mm² · Ø ${f(w.D, 2)} mm · ${f(w.wkg, 3)} kg/m · UTS ${f(w.UTS, 0)} daN · R20 ${f(w.R20, 4)} Ω/km${w.nAl ? ' · ' + w.nAl + (w.nSt ? '/' + w.nSt : '') + ' tel' : ''}</td></tr>
+      <tr><td>Demet</td><td>${d.n > 1 ? `${d.n} alt-iletken, aralık ${d.sp} mm, ara tutucu (spacer) ≈ ${f(r.spacers, 0)} adet (≈ 60 m’de bir)` : 'tek iletken'}</td></tr>
+      <tr><td>Faz düzeni</td><td>Deq = ${f(d.deq, 1)} m (fazlar arası eşdeğer açıklık), hat çaprazlanmış kabul edildi</td></tr>
+      <tr><td>Direk</td><td>tipik açıklık ${d.V.span} m → ≈ ${r.towers} direk (${d.nc === 2 ? 'çift devre direk' : 'tek devre direk'})</td></tr>
+      <tr><td>İzolatör</td><td>Um = ${d.V.Um} kV, ${p.creep} mm/kV → ${f(p.creep * d.V.Um, 0)} mm kaçak yolu ≈ <b>${r.discs} disk</b> (${p.discCreep} mm/disk) veya eşdeğer kompozit</td></tr>
+      <tr><td>Toprak teli</td><td>${r.gw === 2 ? '2 adet (biri OPGW)' : '1 adet OPGW'} – haberleşme ve koruma için OPGW önerilir</td></tr>
+      <tr><td>İletken miktarı</td><td>${f(r.condT, 1)} ton (3 faz × ${d.n} × ${d.nc} devre × ${f(p.L, 1)} km, %3 sehim/köprü payı)</td></tr>
+      <tr><td>Kompanzasyon</td><td>${r.Qcomp > 0 ? `cosφ ${f(p.pf, 2)} → ${f(p.pfTarget, 2)} için fabrika tarafında ≈ <b>${f(r.Qcomp, 1)} MVAr</b> kondansatör/SVC (hat akımını ve kaybı düşürür)` : '–'}</td></tr>
+      <tr><td>Hat şarj gücü</td><td>${f(r.Qch, 2)} MVAr (anma geriliminde, ${CN[d.nc]})${r.ferranti > 0.5 ? ` · yüksüz uçta gerilim artışı %${f(r.ferranti, 2)}` : ''}</td></tr>
+      </tbody></table>`;
+    const par = `<table><tbody>
+      <tr><td>Alt-iletken yarıçapı r / GMR</td><td class="r">${f(lp.r * 1000, 2)} mm / ${f(lp.gmr * 1000, 2)} mm (k = ${f(lp.gmrK, 3)})</td></tr>
+      ${d.n > 1 ? `<tr><td>Demet çember yarıçapı / eşdeğer GMR / eşdeğer yarıçap</td><td class="r">${f(lp.Rb * 1000, 0)} / ${f(lp.gmrB * 1000, 1)} / ${f(lp.req * 1000, 1)} mm</td></tr>` : ''}
+      <tr><td>R (devre, ${f(r.hot.Tc, 0)} °C iletken)</td><td class="r">${f(lp.R, 4)} Ω/km · ${f(lp.R * p.L, 3)} Ω</td></tr>
+      <tr><td>X = ω · 2·10⁻⁷ · ln(Deq/GMR)</td><td class="r">${f(lp.X, 4)} Ω/km · ${f(lp.X * p.L, 3)} Ω</td></tr>
+      <tr><td>B = ω · 2πε₀ / ln(Deq/r<sub>eq</sub>)</td><td class="r">${f(lp.B, 3)} µS/km</td></tr>
+      <tr><td>Dalga empedansı Zc</td><td class="r">${f(r.hot.Zc.re, 1)} ${r.hot.Zc.im < 0 ? '−' : '+'} j${f(Math.abs(r.hot.Zc.im), 1)} Ω</td></tr>
+      <tr><td>Doğal güç SIL = U²/Zc (devre başına)</td><td class="r">${f(r.SIL, 1)} MW</td></tr>
+      <tr><td>St. Clair katsayısı (${f(p.L, 0)} km)</td><td class="r">${f(r.stc, 2)} × SIL = ${f(r.stc * r.SIL, 0)} MW</td></tr>
+      </tbody></table>`;
+    const fr = (t, x) => (x ? `<tr><td>${t}</td><td class="r">${f(x.P, 2)}</td><td class="r">${f(x.Ta, 0)}</td><td class="r">${f(x.Tc, 1)}</td><td class="r">${f(x.Imax, 0)}</td><td class="r">${f(x.Vs, 2)}</td><td class="r">${f(x.dV, 2)}</td><td class="r">${f(x.delta, 2)}</td><td class="r">${f(x.Ps, 2)}</td><td class="r">${f(x.Qs, 2)}</td><td class="r">${f(x.loss, 3)}</td></tr>` : '');
+    const flowT = `<div class="scroll"><table><thead><tr><th>Durum (devre başına)</th><th class="r">P alıcı MW</th><th class="r">Ortam °C</th><th class="r">İletken °C</th><th class="r">Akım A</th><th class="r">Verici U kV</th><th class="r">ΔU %</th><th class="r">Açı °</th><th class="r">P verici MW</th><th class="r">Q verici MVAr</th><th class="r">Kayıp MW</th></tr></thead><tbody>
+      ${fr('Normal, en sıcak gün', r.hot)}${fr('Normal, ortalama sıcaklık', r.avg)}${fr('N-1: tek devre tüm yükte, en sıcak gün', r.n1)}</tbody></table></div>
+      <div class="note">Uzun hat modeli (ABCD): alıcı uç gerilimi ${d.V.Un} kV kabul edildi; verici uçta gereken gerilim hesaplanır. Gerilim düşümü = (U<sub>verici</sub> − U<sub>alıcı</sub>) / U<sub>alıcı</sub>.</div>`;
+    const lossT = `<table><tbody>
+      <tr><td>Yükün çektiği güç (talep payı dahil)</td><td class="r">${f(r.Pd, 2)} MW</td></tr>
+      <tr><td>+ alıcı uç trafo kaybı (%${f(p.trR, 1)})</td><td class="r">${f(r.trRloss, 3)} MW</td></tr>
+      <tr><td>= hattın alıcı ucundaki güç</td><td class="r">${f(r.Pl, 2)} MW</td></tr>
+      <tr><td>+ hat Joule kaybı (3·I²·R, ${f(r.avg.Tc, 0)} °C iletken)</td><td class="r">${f(r.PlossJ, 3)} MW</td></tr>
+      <tr><td>+ korona kaybı (yıllık ortalama, Peek, %${p.foul} kötü hava)</td><td class="r">${f(r.PlossC, 3)} MW</td></tr>
+      <tr><td>= hattın verici ucundaki güç</td><td class="r">${f(r.Ps, 2)} MW</td></tr>
+      <tr><td>+ verici uç trafo kaybı (%${f(p.trS, 1)})</td><td class="r">${f(r.trSloss, 3)} MW</td></tr>
+      <tr class="tot"><td><b>= kaynaktan çekilen güç</b></td><td class="r"><b>${f(r.Psrc, 2)} MW</b></td></tr>
+      <tr><td>Hat kaybı, tepe yükte</td><td class="r">${pc(r.lossLinePct, 2)}</td></tr>
+      <tr><td>Toplam kayıp (hat + trafolar), tepe yükte</td><td class="r">${pc(r.lossTotPct, 2)}</td></tr>
+      <tr><td>Kayıp faktörü (0,3·YF + 0,7·YF²)</td><td class="r">${f(r.LsF, 3)}</td></tr>
+      <tr><td>Yıllık hat kayıp enerjisi</td><td class="r">${f(r.E, 0)} MWh</td></tr>
+      <tr><td><b>Ortalama hat kaybı (yıllık enerji)</b></td><td class="r"><b>${pc(r.lossAvgPct, 2)}</b></td></tr>
+      <tr><td>Ortalama toplam kayıp (hat + trafolar)</td><td class="r">${pc(r.lossAvgTotPct, 2)}</td></tr>
+      <tr><td>Yıllık kayıp maliyeti (${f(p.price, 0)} USD/MWh)</td><td class="r">${f(r.lossCostY / 1000, 0)} bin USD</td></tr>
+      <tr><td>${p.years} yıl, %${p.disc} iskonto – bugünkü değer</td><td class="r">${M(r.lossPV)} M USD</td></tr></tbody></table>`;
+    const th = `<table><tbody>
+      <tr><td>Alt-iletken akım kapasitesi (${p.Tmax} °C ortam, ${p.Tc} °C iletken)</td><td class="r">${f(r.amp.I, 0)} A</td></tr>
+      <tr><td>Devre kapasitesi (× ${d.n})</td><td class="r">${f(r.Icap, 0)} A · ${f((Math.sqrt(3) * d.V.Un * r.Icap) / 1000, 0)} MVA</td></tr>
+      <tr><td>Acil durum (${p.TcE} °C) devre kapasitesi</td><td class="r">${f(r.IcapE, 0)} A · ${f((Math.sqrt(3) * d.V.Un * r.IcapE) / 1000, 0)} MVA</td></tr>
+      <tr><td>Isı dengesi qc / qr / qs</td><td class="r">${f(r.amp.qc, 1)} / ${f(r.amp.qr, 1)} / ${f(r.amp.qs, 1)} W/m</td></tr>
+      ${w.Ik ? `<tr><td>Katalog akım kapasitesi (koşul belirtilmemiş)</td><td class="r">${w.Ik} A</td></tr>` : ''}
+      <tr><td>Korona: Emax (Um/√3) / E0</td><td class="r">${f(r.cor.Emax, 2)} / ${f(r.cor.E0, 2)} kV/cm = ${f(r.cor.ratio, 2)}</td></tr>
+      <tr><td>Hava yoğunluğu katsayısı δ (${f(p.alt, 0)} m, ${p.Tavg} °C)</td><td class="r">${f(r.cor.delta, 3)}</td></tr></tbody></table>`;
+    const cost = `<table><tbody>
+      <tr><td>Hat (direk, temel, izolatör, montaj) ${f(d.V.line, 0)} USD/km${d.nc > 1 ? ' × ' + f(p.dcFactor, 2) : ''}${d.n > 1 ? ' × ' + f(1 + p.bundleFactor * (d.n - 1), 2) : ''}</td><td class="r">${M(r.capLine - r.capTowerExtra)} M USD</td></tr>
+      <tr><td>Ağır iletken nedeniyle direk/temel artışı ${f(r.condT, 1)} t × ${f(p.towerPerT, 0)} USD/t</td><td class="r">${M(r.capTowerExtra)} M USD</td></tr>
+      <tr><td>İletken ${f(r.condT, 1)} t × ${f(p.condPrice, 0)} USD/t</td><td class="r">${M(r.capCond)} M USD</td></tr>
+      <tr><td>Hat fiderleri 2 uç × ${d.nc} × ${f(d.V.bay, 0)} USD</td><td class="r">${M(r.capBay)} M USD</td></tr>
+      <tr class="tot"><td>Yatırım</td><td class="r">${M(r.capex)} M USD</td></tr>
+      <tr><td>Kayıpların bugünkü değeri</td><td class="r">${M(r.lossPV)} M USD</td></tr>
+      <tr class="tot"><td>Toplam</td><td class="r">${M(r.total)} M USD</td></tr></tbody></table>
+      <div class="note">Göstergesel. Trafo merkezi trafoları, arazi/kamulaştırma ve reaktif kompanzasyon dahil değildir.</div>`;
+    return ctl + kpis + `<div class="grid2">
+      <div class="card"><h3>Hat şablonu</h3>${tmpl}</div>
+      <div class="card"><h3>Kontroller</h3>${checks}</div>
+      <div class="card"><h3>Kayıp dengesi ve enerji</h3>${lossT}</div>
+      <div class="card"><h3>Akım kapasitesi ve korona</h3>${th}</div>
+      <div class="card"><h3>Elektriksel parametreler</h3>${par}</div>
+      <div class="card"><h3>Maliyet (bilgi – optimizasyon sonraki adım)</h3>${cost}</div></div>
+      <div class="card"><h3>Yük akışı</h3>${flowT}</div>`;
+  }
+
+  // ---------- olaylar ----------
+  const view = document.getElementById('view');
+  document.getElementById('tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (!b) return; ui.tab = b.dataset.tab; save(); render(); window.scrollTo(0, 0); });
+  view.addEventListener('input', (e) => {
+    const t = e.target;
+    if (t.classList.contains('wq')) { const s = document.getElementById(t.dataset.for); s.innerHTML = wireOptions(s.value, t.value); }
+  });
+  view.addEventListener('change', (e) => {
+    const t = e.target, ds = t.dataset;
+    if (ds.k) { p[ds.k] = t.type === 'checkbox' ? t.checked : +t.value; }
+    else if (ds.v) {
+      const [i, k] = ds.v.split('|'), v = p.volts[+i];
+      if (k === 'use') v.use = t.checked;
+      else if (k === 'bundles') { const b = t.value.split(/[,; ]+/).map(Number).filter((x) => x >= 1 && x <= 6); if (b.length) v.bundles = [...new Set(b)].sort(); }
+      else v[k] = +t.value;
+    } else if (ds.fam) { p.fams = t.checked ? [...new Set([...p.fams, ds.fam])] : p.fams.filter((x) => x !== ds.fam); }
+    else if (ds.ex) ui.ex[ds.ex] = +t.value;
+    else if (ds.w === 'exW') ui.ex.wid = t.value;
+    else if (ds.w === 'selW') ui.sel.wid = t.value;
+    else if (ds.sel) { ui.sel[ds.sel] = +t.value; if (ds.sel === 'Un') { delete ui.sel.sp; delete ui.sel.deq; } }
+    else return;
+    save(); render();
+  });
+  view.addEventListener('click', (e) => {
+    const x = e.target.closest('[data-exp],[data-act],[data-pick]');
+    if (!x) return;
+    if (x.dataset.exp) { ui.open[x.dataset.exp] = !ui.open[x.dataset.exp]; render(); return; }
+    if (x.dataset.act === 'voltReset') { p.volts = clone(E.DEF.volts); save(); render(); return; }
+    if (x.dataset.act === 'selReset') { delete ui.sel.sp; delete ui.sel.deq; save(); render(); return; }
+    if (x.dataset.pick) { const [Un, nc, n, wid] = x.dataset.pick.split('|'); ui.sel = { Un: +Un, nc: +nc, n: +n, wid }; ui.tab = 'tasarim'; save(); render(); window.scrollTo(0, 0); }
+  });
+  document.getElementById('btnReset').onclick = () => { if (!confirm('Tüm girdiler varsayılan değerlere dönsün mü?')) return; p = clone(E.DEF); ui.sel = null; save(); render(); toast('Varsayılan değerler yüklendi.'); };
+  document.getElementById('btnPrint').onclick = () => window.print();
+  document.getElementById('btnSave').onclick = async () => {
+    const txt = JSON.stringify({ tur: 'hat-secimi', surum: 1, p, sel: ui.sel }, null, 1);
+    const name = `hat_secimi_${p.P}MW_${p.L}km.json`;
+    try {
+      if (window.showSaveFilePicker) { const h = await window.showSaveFilePicker({ suggestedName: name, types: [{ description: 'Hat seçimi dosyası', accept: { 'application/json': ['.json'] } }] }); const wr = await h.createWritable(); await wr.write(txt); await wr.close(); toast('Kaydedildi.'); return; }
+    } catch (err) { if (err && err.name === 'AbortError') return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+  document.getElementById('btnOpen').onclick = () => document.getElementById('fileIn').click();
+  document.getElementById('fileIn').onchange = (e) => {
+    const fl = e.target.files[0]; if (!fl) return;
+    fl.text().then((t) => { try { const o = JSON.parse(t); if (!o.p) throw new Error(); p = Object.assign(clone(E.DEF), o.p); ui.sel = o.sel || null; save(); render(); toast('Dosya açıldı.'); } catch (err) { toast('Dosya okunamadı.'); } });
+    e.target.value = '';
+  };
+
+  render();
+})();
+
+</script>
+</body>
+</html>
