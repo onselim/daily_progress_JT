@@ -62,6 +62,19 @@ table.ed td{padding:2px 3px}
 .frm{font-family:Consolas,"Cascadia Mono",monospace;background:#F7F9FB;border:1px solid #E3E8EE;border-radius:6px;padding:8px 10px;white-space:pre-wrap;font-size:12.5px;line-height:1.55;margin:6px 0}
 .scroll{overflow-x:auto}
 .wsel{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.wsel input{width:130px}.wsel select{min-width:260px;max-width:100%}
+.selcard{border:2px solid var(--orange)}
+.step{display:flex;gap:12px;padding:10px 0;border-top:1px solid #EEF1F4}.step:first-of-type{border-top:0}
+.step .sn{flex:none;width:30px;height:30px;border-radius:50%;background:#C9D3DE;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.step.done .sn{background:var(--green)}
+.step .sb{flex:1;min-width:0}.step .st1{font-weight:700;color:var(--navy);margin-bottom:6px}
+.opts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+button.opt{font:inherit;font-size:14px;font-weight:600;padding:7px 12px;border-radius:8px;border:1.5px solid #B8C4D0;background:#fff;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:78px;line-height:1.2}
+button.opt small{font-size:11px;font-weight:400;color:var(--mut);margin-top:2px}
+button.opt:hover{border-color:var(--blue);background:#F2F7FC}
+button.opt.on{background:var(--navy);border-color:var(--navy);color:#fff}button.opt.on small{color:#D6E2EE}
+.sug{margin-top:6px;background:#F2F6FB;border-radius:6px;padding:6px 10px;font-size:13px;line-height:1.5}
+.advrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:8px 0 0;border-top:1px solid #EEF1F4}
+.selcard .wsel select{min-width:320px;font-size:14px;padding:6px}
 .ctl{display:flex;gap:14px;flex-wrap:wrap;align-items:end;background:#F7FAFD;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:12px}
 .ctl .f{min-width:110px}
 svg text{font-family:"Segoe UI",Arial,sans-serif}
@@ -1043,7 +1056,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
   'use strict';
   const E = window.LINE, CAT = window.LINE_CATALOG.list;
   const W = new Map(CAT.map((w) => [w.id, w]));
-  const LS = 'hatSecimi1';
+  const LS = 'hatSecimi2', LS_OLD = 'hatSecimi1';
   const clone = (o) => JSON.parse(JSON.stringify(o));
   const idOf = (name, std) => (CAT.find((w) => w.name === name && (!std || w.std === std)) || CAT[0]).id;
 
@@ -1062,11 +1075,13 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
   // ---------- durum ----------
   function load() {
     try { const s = JSON.parse(localStorage.getItem(LS) || 'null'); if (s && s.p) return s; } catch (e) { /* yok */ }
+    try { const o = JSON.parse(localStorage.getItem(LS_OLD) || 'null'); if (o && o.p) return { p: o.p }; } catch (e) { /* yok */ }   // eski sürüm: girdiler alınır, otomatik seçim alınmaz
     return null;
   }
   const st0 = load();
   let p = st0 ? Object.assign(clone(E.DEF), st0.p) : clone(E.DEF);
-  let ui = Object.assign({ tab: 'girdi', ex: { wid: idOf('ACSR Hawk', 'ASTM B232'), n: 1, Un: 154 }, sel: null, open: {} }, st0 && st0.ui ? st0.ui : {});
+  let ui = Object.assign({ tab: 'girdi', ex: { wid: idOf('ACSR Hawk', 'ASTM B232'), n: 1, Un: 154 }, sel: {}, open: {} }, st0 && st0.ui ? st0.ui : {});
+  if (!ui.sel) ui.sel = {};
   const save = () => { try { localStorage.setItem(LS, JSON.stringify({ p, ui: { tab: ui.tab, ex: ui.ex, sel: ui.sel } })); } catch (e) { /* yok */ } };
 
   let altKey = '', altCache = null;
@@ -1084,7 +1099,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
   const groups = (() => { const g = new Map(); for (const w of CAT) { const k = w.fam + ' – ' + w.std; if (!g.has(k)) g.set(k, []); g.get(k).push(w); } return g; })();
   function wireOptions(sel, q) {
     q = (q || '').trim().toLowerCase();
-    let h = '';
+    let h = sel ? '' : '<option value="" selected>— iletken seçin —</option>';
     for (const [k, ws] of groups) {
       const l = ws.filter((w) => !q || w.id === sel || (w.name + ' ' + w.std + ' ' + w.A).toLowerCase().includes(q));
       if (!l.length) continue;
@@ -1108,6 +1123,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
       `<span class="chip">${f(p.P, 0)} MW · ${f(p.L, 0)} km · cosφ ${f(p.pf, 2)}${p.n1 ? ' · N-1' : ''}</span>` +
       `<span class="chip">${f(d.S, 1)} MVA</span>` +
       `<span class="chip">Still ≈ ${f(E.still(d.Pd, p.L, 1), 0)} kV</span>` +
+      (selDesign() ? `<span class="chip" style="background:#F5851866">seçiminiz: ${ui.sel.Un} kV · ${CN[ui.sel.nc]} · ${ui.sel.n}× ${esc(W.get(ui.sel.wid).name)}</span>` : '<span class="chip">tasarım seçilmedi (4. sekme)</span>') +
       (t ? `<span class="chip ok">teknik olarak yeterli en düşük gerilim: ${t.low.V.Un} kV</span>` : '<span class="chip bad">teknik olarak yeterli seçenek yok</span>');
   }
 
@@ -1440,31 +1456,59 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
 
   // ---------- 4 · Seçilen tasarım ----------
   function selDesign() {
-    if (!ui.sel) { const t = techPick(), a = t && t.still; ui.sel = a ? { Un: a.V.Un, nc: a.nc, n: a.n, wid: a.small.d.w.id } : { Un: 154, nc: 2, n: 1, wid: idOf('ACSR Hawk', 'ASTM B232') }; }
-    const s = ui.sel, V = voltOf(s.Un);
+    const s = ui.sel || {};
+    if (!s.Un || !s.nc || !s.n || !s.wid || !W.get(s.wid)) return null;     // kullanıcı dört seçimi de yapmadıysa tasarım yok
+    const V = voltOf(s.Un);
     return { V, nc: s.nc, n: s.n, w: W.get(s.wid) || CAT[0], sp: s.n > 1 ? (s.sp != null ? s.sp : V.sp || 400) : 0, deq: s.deq != null ? s.deq : V.deq };
   }
+  // seçim kartı: dört adım (gerilim, devre, demet, iletken) – program kendiliğinden seçmez
+  function selCard() {
+    const s = ui.sel, V = s.Un ? voltOf(s.Un) : null, dm = demand(), Sva = dm.Pl / p.pf;
+    const b = (k, v, txt, sub) => `<button class="opt${s[k] === v ? ' on' : ''}" data-setsel="${k}|${v}">${txt}${sub ? `<small>${sub}</small>` : ''}</button>`;
+    const done = (k) => (s[k] ? ' done' : '');
+    const Ilin = (U, nc) => (Sva * 1000) / (Math.sqrt(3) * U * nc);
+    // 1 gerilim
+    const s1 = `<div class="step${done('Un')}"><div class="sn">1</div><div class="sb"><div class="st1">Gerilim seviyesi</div>
+      <div class="opts">${p.volts.map((v) => b('Un', v.Un, v.Un + ' kV', f(Ilin(v.Un, 1), 0) + ' A')).join('')}</div>
+      <div class="note">Düğmelerin altındaki sayı: talep ${f(Sva, 1)} MVA için tek devrede faz akımı.</div></div></div>`;
+    // 2 devre
+    const s2 = `<div class="step${done('nc')}"><div class="sn">2</div><div class="sb"><div class="st1">Devre sayısı</div>
+      <div class="opts">${b('nc', 1, 'Tek devre', V ? f(Ilin(V.Un, 1), 0) + ' A / devre' : '')}${b('nc', 2, 'Çift devre', V ? f(Ilin(V.Un, 2), 0) + ' A / devre' : '')}</div>
+      ${p.n1 ? `<div class="note">N-1 açık (1. sekme): tek devre seçerseniz “N-1 sağlanmaz” uyarısı alırsınız; çift devrede bir devre tüm yükü (${V ? f(Ilin(V.Un, 1), 0) + ' A' : '…'}) taşıyabilmelidir.</div>` : ''}</div></div>`;
+    // 3 demet
+    const Ic = V && s.nc ? Ilin(V.Un, s.nc) : null, IcN1 = V && s.nc > 1 && p.n1 ? Ilin(V.Un, 1) : null;
+    const s3 = `<div class="step${done('n')}"><div class="sn">3</div><div class="sb"><div class="st1">Demet (faz başına alt-iletken sayısı)</div>
+      <div class="opts">${[1, 2, 3, 4, 5, 6].map((k) => b('n', k, `${k}× ${BN[k].split(' ')[0]}`, Ic ? f(Ic / k, 0) + ' A / iletken' : '')).join('')}</div>
+      ${Ic ? `<div class="note">Altındaki sayı: normal işletmede bir alt-iletkenin taşıyacağı akım${IcN1 ? `; N-1’de bunun iki katı (${f(IcN1, 0)} A / demet)` : ''}.</div>` : ''}</div></div>`;
+    // 4 iletken
+    let hintW = '';
+    if (V && s.nc && s.n) {
+      const sw = sweepFor(V, s.nc, s.n);
+      hintW = sw.small
+        ? `<div class="sug">Öneri (uygulanmaz, isterseniz seçin): bu düzende teknik olarak yeterli en küçük iletken <b>${esc(sw.small.d.w.name)}</b> (Al ${f(sw.small.d.w.Aal, 0)} mm², belirleyici: ${govTxt(sw.small)}). ${s.wid === sw.small.d.w.id ? '' : `<button class="btn" data-act="useSmall">bunu seç</button>`}</div>`
+        : `<div class="res bad">Bu gerilim, devre ve demet ile katalogda teknik olarak yeterli iletken yok – devre ya da demet sayısını artırın veya gerilimi yükseltin.</div>`;
+    }
+    const w = s.wid ? W.get(s.wid) : null;
+    const wInfo = w ? `<div class="note">${esc(w.name)}: Al ${f(w.Aal, 1)} mm², Ø ${f(w.D, 1)} mm, R20 ${f(w.R20, 4)} Ω/km · ${p.Tmax} °C ortamda akım kapasitesi ${f(E.ampacity(w, p.Tmax, p.Tc, p).I, 0)} A (${p.Tc} °C) / ${f(E.ampacity(w, p.Tmax, p.TcE, p).I, 0)} A (${p.TcE} °C)</div>` : '';
+    const s4 = `<div class="step${done('wid')}"><div class="sn">4</div><div class="sb"><div class="st1">İletken (Hasçelik kataloğu)</div>
+      ${wireSel('selW', s.wid || '')}${wInfo}${hintW}</div></div>`;
+    const d = selDesign();
+    const adv = d ? `<div class="advrow"><span class="note">Geometri (gerilim tablosundan):</span>
+      <label class="note">demet aralığı <input type="number" data-sel="sp" value="${d.sp}"${d.n > 1 ? '' : ' disabled'} style="width:70px"> mm</label>
+      <label class="note">Deq <input type="number" step="0.1" data-sel="deq" value="${d.deq}" style="width:70px"> m</label>
+      <button class="btn" data-act="selReset">tablo değerleri</button></div>` : '';
+    const missing = ['Un', 'nc', 'n', 'wid'].filter((k) => !s[k]).map((k) => ({ Un: 'gerilim', nc: 'devre sayısı', n: 'demet', wid: 'iletken' }[k]));
+    return `<div class="card selcard"><h3>Tasarımınızı seçin</h3>
+      <div class="note" style="margin-bottom:6px">Enerji ihtiyacına göre dört seçimi de siz yapın; program yalnız kontrol eder ve öneri gösterir. ${d ? '' : `<b>Eksik: ${missing.join(', ')}.</b>`}</div>
+      ${s1}${s2}${s3}${s4}${adv}
+      ${d ? `<div class="btnrow"><button class="btn p" data-act="goOpt">Seçimim tamam → 5 · Optimizasyon</button><button class="btn" data-act="selClear">seçimi temizle</button></div>` : ''}</div>`;
+  }
   function tabTasarim() {
-    const d = selDesign(), r = E.evaluate(p, d), w = d.w, lp = r.hot.lp;
-    const ctl = `<div class="ctl noprint">
-      <div class="f"><label>Gerilim</label><select data-sel="Un">${p.volts.map((v) => `<option value="${v.Un}"${v.Un === d.V.Un ? ' selected' : ''}>${v.Un} kV</option>`).join('')}</select></div>
-      <div class="f"><label>Devre</label><select data-sel="nc">${[1, 2].map((k) => `<option value="${k}"${k === d.nc ? ' selected' : ''}>${CN[k]}</option>`).join('')}</select></div>
-      <div class="f"><label>Demet</label><select data-sel="n">${[1, 2, 3, 4, 5, 6].map((k) => `<option value="${k}"${k === d.n ? ' selected' : ''}>${k}× ${BN[k]}</option>`).join('')}</select></div>
-      <div class="f"><label>İletken (Hasçelik)</label>${wireSel('selW', w.id)}</div>
-      <div class="f"><label>Demet aralığı mm</label><input type="number" data-sel="sp" value="${d.sp}"${d.n > 1 ? '' : ' disabled'}></div>
-      <div class="f"><label>Deq m</label><input type="number" step="0.1" data-sel="deq" value="${d.deq}"></div>
-      <button class="btn" data-act="selReset" title="Demet aralığı ve Deq'i gerilim tablosundaki değerlere döndürür">tablo değerleri</button></div>`;
-    // seçim yardımı: gereken akım ve bu düzende teknik olarak yeterli en küçük iletken
-    const dm = demand(), Sva = dm.Pl / p.pf, Ic = (Sva * 1000) / (Math.sqrt(3) * d.V.Un * d.nc), IcN1 = p.n1 && d.nc > 1 ? (Sva * 1000) / (Math.sqrt(3) * d.V.Un) : null;
-    const sw = sweepSel();
-    const guide = `<div class="card"><h3>Önce siz seçin</h3><div class="txt">
-      <p>Enerji ihtiyacına göre gerilimi, devre sayısını, demeti ve iletkeni yukarıdan seçin; program seçiminizi bütün kriterlere göre kontrol eder. Ardından <b>5. sekmede</b> optimizasyon bu seçimden başlar.</p>
-      <div class="frm">Hattın taşıyacağı güç: ${f(dm.Pl, 2)} MW / cosφ ${f(p.pf, 2)} = ${f(Sva, 1)} MVA
-Devre akımı = S / (√3 · U · devre) = ${f(Sva, 1)} / (√3 × ${d.V.Un} × ${d.nc}) = <b>${f(Ic, 0)} A</b>  →  alt-iletken başına ${f(Ic / d.n, 0)} A (${d.n}× demet)${IcN1 ? `
-N-1 (tek devre tüm yükte): ${f(IcN1, 0)} A  →  alt-iletken başına ${f(IcN1 / d.n, 0)} A (acil ${p.TcE} °C)` : ''}
-Seçtiğiniz ${esc(w.name)}: ${p.Tmax} °C ortamda ${f(r.amp.I, 0)} A (${p.Tc} °C) / ${f(r.ampE.I, 0)} A (${p.TcE} °C)</div>
-      ${sw.small ? `<p>Bu gerilim, devre ve demet için <b>teknik olarak yeterli en küçük iletken</b>: <b>${esc(sw.small.d.w.name)}</b> (Al ${f(sw.small.d.w.Aal, 0)} mm², belirleyici: ${govTxt(sw.small)}). ${sw.small.d.w.id === w.id ? '' : `<button class="btn" data-act="useSmall">bunu seç</button>`}</p>` : `<div class="res bad">Bu gerilim, devre ve demet ile katalogda teknik olarak yeterli iletken yok: devre veya demet sayısını artırın ya da gerilimi yükseltin.</div>`}
-      <div class="btnrow"><button class="btn p" data-act="goOpt">Seçimim tamam → 5 · Optimizasyon</button></div></div></div>`;
+    const card = selCard(), d = selDesign();
+    if (!d) return card;
+    const r = E.evaluate(p, d), w = d.w, lp = r.hot.lp;
+    const ctl = card;
+    const guide = '';
     const kp = (t, v, cls) => `<div class="kpi ${cls || ''}"><span>${t}</span><b>${v}</b></div>`;
     const ck = (k) => r.checks.find((c) => c.key === k);
     const kpis = `<div class="kpis">
@@ -1550,15 +1594,17 @@ Seçtiğiniz ${esc(w.name)}: ${p.Tmax} °C ortamda ${f(r.amp.I, 0)} A (${p.Tc} �
   // ---------- 5 · Optimizasyon ----------
   let swKey = '', swCache = null;
   const scanWires = () => E.filterWires(p, CAT.filter((w) => p.fams.includes(w.fam + '|' + w.std)));
-  function sweepSel() {
-    const d = selDesign(), k = JSON.stringify([p, d.V.Un, d.nc, d.n, d.sp, d.deq, d.w.id]);
+  function sweepFor(V, nc, n, sp, deq, wExtra) {
+    sp = n > 1 ? (sp != null ? sp : V.sp || 400) : 0; deq = deq != null ? deq : V.deq;
+    const k = JSON.stringify([p, V.Un, nc, n, sp, deq, wExtra ? wExtra.id : '']);
     if (k !== swKey) {
       swKey = k;
-      let ws = scanWires(); if (!ws.includes(d.w)) ws = ws.concat([d.w]);
-      swCache = E.sweep(p, { V: d.V, nc: d.nc, n: d.n, sp: d.sp, deq: d.deq }, ws);
+      let ws = scanWires(); if (wExtra && !ws.includes(wExtra)) ws = ws.concat([wExtra]);
+      swCache = E.sweep(p, { V, nc, n, sp, deq }, ws);
     }
     return swCache;
   }
+  const sweepSel = () => { const d = selDesign(); return sweepFor(d.V, d.nc, d.n, d.sp, d.deq, d.w); };
   let chartPts = [];
   function chartSweep(S, selId) {
     const L = S.list; if (!L.length) return '';
@@ -1610,6 +1656,7 @@ Seçtiğiniz ${esc(w.name)}: ${p.Tmax} °C ortamda ${f(r.amp.I, 0)} A (${p.Tc} �
         ${hits}</svg><div id="swTip" style="position:absolute;display:none;pointer-events:none;background:#1C2733;color:#fff;border-radius:6px;padding:6px 9px;font-size:12px;line-height:1.45;white-space:nowrap;z-index:5"></div></div>`;
   }
   function tabOpt() {
+    if (!selDesign()) return `<div class="card"><h3>Önce tasarımınızı seçin</h3><div class="txt"><p>Optimizasyon sizin seçiminizden başlar. 4. sekmede gerilim, devre sayısı, demet ve iletkeni seçin.</p></div><div class="btnrow"><button class="btn p" data-tab-go="tasarim">4 · Tasarımım sekmesine git</button></div></div>`;
     const d = selDesign(), mine = E.evaluate(p, d), S = sweepSel(), A = alts();
     let bV = null, bAll = null;
     for (const a of A) if (a.best) { if (a.V.Un === d.V.Un && (!bV || a.best.total < bV.total)) bV = a.best; if (!bAll || a.best.total < bAll.total) bAll = a.best; }
@@ -1640,7 +1687,7 @@ Seçtiğiniz ${esc(w.name)}: ${p.Tmax} °C ortamda ${f(r.amp.I, 0)} A (${p.Tc} �
     const tbl = `<details><summary class="note" style="cursor:pointer">Eğrinin tablo hâli (${S.list.length} iletken)</summary><div class="scroll" style="max-height:340px"><table><thead><tr><th>İletken</th><th class="r">Al mm²</th><th class="r">Yatırım M USD</th><th class="r">Kayıp BD M USD</th><th class="r">Toplam M USD</th><th class="r">Ortalama kayıp</th><th>Durum</th></tr></thead><tbody>
       ${S.list.map((r) => `<tr${r === S.best ? ' class="best"' : r.fail ? ' class="no"' : ''}><td>${esc(r.d.w.name)}${r.d.w.id === d.w.id ? ' <b>(sizin)</b>' : ''}</td><td class="r">${f(r.d.w.Aal, 0)}</td><td class="r">${M(r.capex)}</td><td class="r">${M(r.lossPV)}</td><td class="r">${M(r.total)}</td><td class="r">${pc(r.lossAvgPct, 2)}</td><td>${r.fail ? 'yetersiz: ' + failTxt(r) : 'uygun'}</td></tr>`).join('')}</tbody></table></div></details>`;
     return `
-    <div class="aim">Başlangıç noktası <b>sizin tasarımınız</b>: ${cfg(mine)} (${mine.fail ? '<b>teknik olarak yetersiz</b> – ' + failTxt(mine) : 'teknik olarak yeterli'}). Optimizasyon yalnız teknik olarak yeterli seçenekler arasında, <b>yatırım + ${p.years} yıllık kayıpların bugünkü değeri</b> en düşük olanı arar. Tasarımı 4. sekmede değiştirebilirsiniz.</div>
+    <div class="aim">Başlangıç noktası <b>sizin tasarımınız</b>: ${cfg(mine)} (${mine.fail ? '<b>teknik olarak yetersiz</b> – ' + failTxt(mine) : 'teknik olarak yeterli'}). Optimizasyon yalnız teknik olarak yeterli seçenekler arasında, <b>yatırım + ${p.years} yıllık kayıpların bugünkü değeri</b> en düşük olanı arar. <button class="btn" data-tab-go="tasarim">seçimimi değiştir</button></div>
     <div class="card"><h3>Sizin tasarımınız ve optimum</h3>
       <div class="scroll"><table><thead><tr><th>Kapsam</th><th>Düzen</th><th class="r">Al mm²</th><th class="r">Yatırım M USD</th><th class="r">Kayıp BD M USD</th><th class="r">Toplam M USD</th><th class="r">Ortalama kayıp</th><th class="r">Sizin tasarıma göre fark</th><th>Teknik durum</th><th></th></tr></thead><tbody>
         ${row('Sizin tasarımınız', mine, false)}
@@ -1676,7 +1723,7 @@ Seçtiğiniz ${esc(w.name)}: ${p.Tmax} °C ortamda ${f(r.amp.I, 0)} A (${p.Tc} �
     } else if (ds.fam) { p.fams = t.checked ? [...new Set([...p.fams, ds.fam])] : p.fams.filter((x) => x !== ds.fam); }
     else if (ds.ex) ui.ex[ds.ex] = +t.value;
     else if (ds.w === 'exW') ui.ex.wid = t.value;
-    else if (ds.w === 'selW') ui.sel.wid = t.value;
+    else if (ds.w === 'selW') { if (t.value) ui.sel.wid = t.value; else delete ui.sel.wid; }
     else if (ds.sel) { ui.sel[ds.sel] = +t.value; if (ds.sel === 'Un') { delete ui.sel.sp; delete ui.sel.deq; } }
     else return;
     save(); render();
@@ -1695,17 +1742,20 @@ Seçtiğiniz ${esc(w.name)}: ${p.Tmax} °C ortamda ${f(r.amp.I, 0)} A (${p.Tc} �
     tip.style.left = (left + tip.offsetWidth > wrap ? pt.x * k - tip.offsetWidth - 14 : left) + 'px'; tip.style.top = '24px';
   });
   view.addEventListener('click', (e) => {
-    const x = e.target.closest('[data-exp],[data-act],[data-pick],[data-adopt]');
+    const x = e.target.closest('[data-exp],[data-act],[data-pick],[data-adopt],[data-setsel],[data-tab-go]');
     if (!x) return;
+    if (x.dataset.setsel) { const [k, v] = x.dataset.setsel.split('|'); ui.sel[k] = +v; if (k === 'Un') { delete ui.sel.sp; delete ui.sel.deq; } save(); render(); return; }
+    if (x.dataset.tabGo) { ui.tab = x.dataset.tabGo; save(); render(); window.scrollTo(0, 0); return; }
+    if (x.dataset.act === 'selClear') { ui.sel = {}; save(); render(); return; }
     if (x.dataset.adopt) { const [Un, nc, n, wid] = x.dataset.adopt.split('|'); ui.sel = { Un: +Un, nc: +nc, n: +n, wid }; save(); render(); toast('Tasarımınız güncellendi.'); return; }
-    if (x.dataset.act === 'useSmall') { const s = sweepSel(); if (s.small) ui.sel.wid = s.small.d.w.id; save(); render(); return; }
+    if (x.dataset.act === 'useSmall') { const V = voltOf(ui.sel.Un), sw = sweepFor(V, ui.sel.nc, ui.sel.n); if (sw.small) ui.sel.wid = sw.small.d.w.id; save(); render(); return; }
     if (x.dataset.act === 'goOpt') { ui.tab = 'opt'; save(); render(); window.scrollTo(0, 0); return; }
     if (x.dataset.exp) { ui.open[x.dataset.exp] = !ui.open[x.dataset.exp]; render(); return; }
     if (x.dataset.act === 'voltReset') { p.volts = clone(E.DEF.volts); save(); render(); return; }
     if (x.dataset.act === 'selReset') { delete ui.sel.sp; delete ui.sel.deq; save(); render(); return; }
     if (x.dataset.pick) { const [Un, nc, n, wid] = x.dataset.pick.split('|'); ui.sel = { Un: +Un, nc: +nc, n: +n, wid }; ui.tab = 'tasarim'; save(); render(); window.scrollTo(0, 0); }
   });
-  document.getElementById('btnReset').onclick = () => { if (!confirm('Tüm girdiler varsayılan değerlere dönsün mü?')) return; p = clone(E.DEF); ui.sel = null; save(); render(); toast('Varsayılan değerler yüklendi.'); };
+  document.getElementById('btnReset').onclick = () => { if (!confirm('Tüm girdiler varsayılan değerlere dönsün mü?')) return; p = clone(E.DEF); ui.sel = {}; save(); render(); toast('Varsayılan değerler yüklendi.'); };
   document.getElementById('btnPrint').onclick = () => window.print();
   document.getElementById('btnSave').onclick = async () => {
     const txt = JSON.stringify({ tur: 'hat-secimi', surum: 1, p, sel: ui.sel }, null, 1);
@@ -1718,7 +1768,7 @@ Seçtiğiniz ${esc(w.name)}: ${p.Tmax} °C ortamda ${f(r.amp.I, 0)} A (${p.Tc} �
   document.getElementById('btnOpen').onclick = () => document.getElementById('fileIn').click();
   document.getElementById('fileIn').onchange = (e) => {
     const fl = e.target.files[0]; if (!fl) return;
-    fl.text().then((t) => { try { const o = JSON.parse(t); if (!o.p) throw new Error(); p = Object.assign(clone(E.DEF), o.p); ui.sel = o.sel || null; save(); render(); toast('Dosya açıldı.'); } catch (err) { toast('Dosya okunamadı.'); } });
+    fl.text().then((t) => { try { const o = JSON.parse(t); if (!o.p) throw new Error(); p = Object.assign(clone(E.DEF), o.p); ui.sel = o.sel || {}; save(); render(); toast('Dosya açıldı.'); } catch (err) { toast('Dosya okunamadı.'); } });
     e.target.value = '';
   };
 
