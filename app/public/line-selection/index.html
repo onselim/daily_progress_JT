@@ -855,7 +855,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
     pB: 'Kapasitif suseptans B = ω · 2πε₀ / ln(Deq / r_eq). Hattın şarj akımını (ve yüksüz uçtaki gerilim artışını) belirler.',
     pZc: 'Dalga empedansı Zc = √(z / y). Havai hatlarda tek iletkende ~380–400 Ω, demetle ~250–300 Ω.',
     pSIL: 'Doğal güç (SIL) = U² / Zc: hattın reaktif güç üretip tüketmediği yük. Bu yükte gerilim hat boyunca sabit kalır.',
-    pStc: 'St. Clair katsayısı: bu uzunluktaki hattın SIL’in kaç katını taşıyabileceği (80 km’ye kadar 3, 320 km’de 1,3).',
+    pStc: 'St. Clair katsayısı: bu uzunluktaki hattın SIL’in kaç katını taşıyabileceği (80 km’de 3, 320 km’de 1,3). 80 km’den kısa hatlarda kararlılık sınırı uygulanmaz.',
     ferranti: 'Ferranti etkisi: yüksüz ya da az yüklü hatta şarj akımı nedeniyle alıcı uç gerilimi verici uçtan yüksek olur. Uzun EHV hatlarda şönt reaktör gerekir.',
     Qch: 'Hattın anma geriliminde ürettiği reaktif güç (şarj gücü) Q = U² · B · L.',
   };
@@ -1066,6 +1066,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
   // ---------- St. Clair yüklenebilirlik (SIL katı) ----------
   const STC = [[0, 3.0], [80, 3.0], [160, 2.0], [320, 1.3], [480, 1.0], [640, 0.8], [960, 0.6], [1500, 0.45]];
   function stClair(L) {
+    if (L < 80) return Infinity;   // eğri 80 km'den (50 mil) başlar; daha kısa hatta kararlılık sınırı yoktur, ısıl / gerilim düşümü belirler
     for (let i = 1; i < STC.length; i++) if (L <= STC[i][0]) { const [a, ya] = STC[i - 1], [b, yb] = STC[i]; return ya + ((yb - ya) * (L - a)) / (b - a); }
     return STC[STC.length - 1][1];
   }
@@ -1738,7 +1739,7 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
       ${capRow(`Bir devre, ısıl: √3 × ${U} kV × ${f(r.Icap, 0)} A = ${f(cap.thCs, 1)} MVA × cosφ ${f(p.pf, 2)}`, `${f(cap.thC, 1)} MW`, 'kCap')}
       ${capRow(`Isıl sınır, toplam (× ${d.nc} devre)`, `${f(cap.thC * d.nc, 1)} MW`, 'termal')}
       ${capRow(`Gerilim düşümü sınırı (ΔU ≤ %${f(p.dVmax, 0)}, ${f(p.L, 0)} km): ${f(cap.dvC, 1)} MW/devre × ${d.nc}`, `${f(cap.dvC * d.nc, 1)} MW`, 'dv')}
-      ${capRow(`Kararlılık sınırı (St. Clair ${f(r.stc, 2)} × SIL ${f(r.SIL, 1)} MW) × ${d.nc}`, `${f(cap.stC * d.nc, 1)} MW`, 'stclair')}
+      ${isFinite(r.stc) ? capRow(`Kararlılık sınırı (St. Clair ${f(r.stc, 2)} × SIL ${f(r.SIL, 1)} MW) × ${d.nc}`, `${f(cap.stC * d.nc, 1)} MW`, 'stclair') : capRow('Kararlılık sınırı (St. Clair)', '80 km altında uygulanmaz', 'stclair')}
       ${capRow(`<b>Taşınabilir toplam güç</b> (en küçüğü – belirleyici: ${cap.gov})`, `<b>${f(cap.tot, 1)} MW</b>`, 'kCap', true)}
       ${d.nc > 1 ? capRow(`N-1 garanti güç: tek devre, ${p.TcE} °C, ΔU ≤ %${f(p.dVmaxN1, 0)} (belirleyici: ${cap.govE})`, `<b>${f(cap.firm, 1)} MW</b>`, 'n1', true) : capRow('N-1 garanti güç (tek devre: arızada enerji kesilir)', '0 MW', 'n1', true)}
       </tbody></table></div><div>
@@ -1771,7 +1772,7 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
       <tr${tipAttr('pB')}><td>B = ω · 2πε₀ / ln(Deq/r<sub>eq</sub>)</td><td class="r">${f(lp.B, 3)} µS/km</td></tr>
       <tr${tipAttr('pZc')}><td>Dalga empedansı Zc</td><td class="r">${f(r.hot.Zc.re, 1)} ${r.hot.Zc.im < 0 ? '−' : '+'} j${f(Math.abs(r.hot.Zc.im), 1)} Ω</td></tr>
       <tr${tipAttr('pSIL')}><td>Doğal güç SIL = U²/Zc (devre başına)</td><td class="r">${f(r.SIL, 1)} MW</td></tr>
-      <tr${tipAttr('pStc')}><td>St. Clair katsayısı (${f(p.L, 0)} km)</td><td class="r">${f(r.stc, 2)} × SIL = ${f(r.stc * r.SIL, 0)} MW</td></tr>
+      <tr${tipAttr('pStc')}><td>St. Clair katsayısı (${f(p.L, 0)} km)</td><td class="r">${isFinite(r.stc) ? `${f(r.stc, 2)} × SIL = ${f(r.stc * r.SIL, 0)} MW` : '80 km altında uygulanmaz'}</td></tr>
       </tbody></table>`;
     const fr = (t, x) => (x ? `<tr><td>${t}</td><td class="r">${f(x.P, 2)}</td><td class="r">${f(x.Ta, 0)}</td><td class="r">${f(x.Tc, 1)}</td><td class="r">${f(x.Imax, 0)}</td><td class="r">${f(x.Vs, 2)}</td><td class="r">${f(x.dV, 2)}</td><td class="r">${f(x.delta, 2)}</td><td class="r">${f(x.Ps, 2)}</td><td class="r">${f(x.Qs, 2)}</td><td class="r">${f(x.loss, 3)}</td></tr>` : '');
     const flowT = `<div class="scroll"><table><thead><tr><th>Durum (devre başına)</th><th class="r">P alıcı MW</th><th class="r">Ortam °C</th><th class="r">İletken °C</th><th class="r">Akım A</th><th class="r">Verici U kV</th><th class="r">ΔU %</th><th class="r">Açı °</th><th class="r">P verici MW</th><th class="r">Q verici MVAr</th><th class="r">Kayıp MW</th></tr></thead><tbody>
