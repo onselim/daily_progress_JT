@@ -768,6 +768,12 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
     ferranti: () => svg(`${L(40, 90, 260, 90, '#6B7785', 4)}${C(40, 90, 7, '#fff', N, 2)}${T(40, 74, 'Us', { b: 1 })}${T(262, 74, 'yüksüz uç', { b: 1 })}
       ${path([[40, 128], [100, 126], [160, 122], [220, 116], [260, 110]], B, 2)}${L(40, 128, 260, 128, G, 1, '4 3')}${T(150, 146, 'yüksüz hatta gerilim uca doğru yükselir', { c: B })}
       ${T(150, 22, 'şarj akımı × hat reaktansı → Ur > Us', { b: 1 })}`, 154),
+    // transpozisyon: fazlar 1/3 ve 2/3 noktalarında yer değiştirir
+    tr: () => {
+      const Y = [48, 80, 112], col = [R, B, GR], x = [34, 112, 124, 196, 208, 286];
+      const ph = col.map((c, k) => path([[x[0], Y[k]], [x[1], Y[k]], [x[2], Y[(k + 1) % 3]], [x[3], Y[(k + 1) % 3]], [x[4], Y[(k + 2) % 3]], [x[5], Y[(k + 2) % 3]]], c, 2.4) + T(20, Y[k] + 4, 'L' + (k + 1), { c, b: 1 })).join('');
+      return svg(`${L(118, 36, 118, 124, O, 1.2, '4 3')}${L(202, 36, 202, 124, O, 1.2, '4 3')}${ph}${T(118, 138, '1/3', { c: O, b: 1 })}${T(202, 138, '2/3', { c: O, b: 1 })}${T(150, 20, 'her faz her konumda hattın 1/3’ü kadar', { b: 1 })}`, 148);
+    },
     // kapasite zinciri
     cap: () => svg(`${C(40, 80, 12)}${T(40, 110, 'alt-iletken', { s: 10 })}${T(40, 124, 'I₁', { b: 1 })}${arr(58, 80, 82, 80, O)}
       ${C(104, 72, 7)}${C(118, 72, 7)}${C(104, 88, 7)}${C(118, 88, 7)}${T(111, 110, 'faz', { s: 10 })}${T(111, 124, 'n·I₁', { b: 1 })}${arr(134, 80, 158, 80, O)}
@@ -783,6 +789,11 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
     LF: 'Yük faktörü = yıllık ortalama güç / tepe güç. Enerji kaybı = tepe kaybı × 8760 saat × kayıp faktörü; kayıp faktörü ≈ 0,3·YF + 0,7·YF². Sürekli çalışan sanayi tesisinde 0,7–0,85.',
     f: 'Şebeke frekansı. Hattın reaktansı X ve şarj suseptansı B frekansla doğru orantılıdır.',
     n1: 'N-1 güvenilirlik ölçütü: bir devre arıza ya da bakımdayken kalan devre tüm yükü acil durum sıcaklığında taşıyabilmeli ve gerilim düşümü N-1 sınırını aşmamalı. Tek devreli hatta bu sağlanamaz.',
+    // transpozisyon
+    trL: 'Bu uzunluktan itibaren hat transpozisyonlu tasarlanır. Yaygın uygulama kabulü yaklaşık 100 km’dir; şebeke işletmecisinin kuralı farklıysa onu girin.',
+    trU: 'Yalnız bu hattın oluşturmasına izin verilen ters bileşen gerilim dengesizliği (U2/U1). Şebekenin toplam sınırı birçok kaynağın birleşimidir, bu yüzden tek hat için yaklaşık %1 alınır.',
+    trCyc: 'Bir tam transpozisyon çevrimi (üç eşit bölüm) en fazla bu uzunlukta kabul edilir; daha uzun hatta çevrim sayısı artar.',
+    tr: 'Transpozisyon (çaprazlama): faz iletkenlerinin hattın yaklaşık 1/3 ve 2/3 noktalarında konum değiştirmesi. Böylece üç fazın ortalama reaktansı ve kapasitesi eşitlenir. Bu bir öneridir; uygun / uygun değil sonucunu değiştirmez.',
     // hat ve çevre
     L: 'Hat güzergâh uzunluğu. Gerilim düşümü ve kayıp uzunlukla doğru orantılı artar; ~80 km’den uzun hatlarda gerilim düşümü, ~300 km’den uzunlarda kararlılık sınırı belirleyici olmaya başlar.',
     Tavg: 'Yıllık ortalama ortam sıcaklığı. Kayıplar bu sıcaklıkta hesaplanır: iletken sıcaklığı ısı dengesinden bulunur, direnç o sıcaklıkta alınır (alüminyumda her 10 °C ≈ %4 direnç).',
@@ -864,7 +875,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
     vDeq: 'deq', selDeq: 'deq', pX: 'deq', wind: 'wind', windAng: 'wind', Tmax: 'heat', sun: 'heat', absorb: 'heat', emis: 'heat', Tc: 'heat', TcE: 'heat', termal: 'heat', kLoad: 'heat', Tavg: 'heat',
     dVmax: 'dv', dVmaxN1: 'dv', dv: 'dv', kDv: 'dv', coronaLim: 'corona', mRough: 'corona', mFoul: 'corona', foul: 'corona', korona: 'corona', alt: 'corona',
     creep: 'ins', discCreep: 'ins', vUm: 'ins', vSpan: 'span', stclair: 'stclair', pStc: 'stclair', pSIL: 'stclair', L: 'stclair', ferranti: 'ferranti', Qch: 'ferranti', pB: 'ferranti',
-    kCap: 'cap', selUn: 'cap', selW: 'heat',
+    kCap: 'cap', tr: 'tr', trL: 'tr', trU: 'tr', trCyc: 'tr', selUn: 'cap', selW: 'heat',
   };
   root.LINE_TIPS = TIPS;
   root.TipFig = { fig: (k) => (FIGK[k] && FIG[FIGK[k]] ? FIG[FIGK[k]]() : '') };
@@ -905,7 +916,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
   const DEF = {
     P: 80, pf: 0.90, growth: 0, LF: 0.70, n1: true, f: 50,
     L: 30, Tavg: 15, Tmax: 40, alt: 500, wind: 0.6, windAng: 90, sun: 1000, absorb: 0.5, emis: 0.5, Tc: 75, TcE: 85,
-    dVmax: 5, dVmaxN1: 10, lossMax: 3, lossHard: true, coronaLim: 0.90, mRough: 0.82, mFoul: 0.8, foul: 10,
+    dVmax: 5, dVmaxN1: 10, trL: 100, trU: 1.0, trCyc: 200, lossMax: 3, lossHard: true, coronaLim: 0.90, mRough: 0.82, mFoul: 0.8, foul: 10,
     trR: 0.5, trS: 0, pfTarget: 0.95,
     price: 80, years: 30, disc: 8, condPrice: 4000, towerPerT: 5000, dcFactor: 1.6, bundleFactor: 0.10,
     creep: 20, discCreep: 295,
@@ -1071,6 +1082,24 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
     return STC[STC.length - 1][1];
   }
 
+  // ---------- transpozisyon (çaprazlama) ----------
+  // Üç fazın aynı doğru üzerinde (yatay ya da düşey) dizildiği, çaprazlanmamış hatta ters bileşen karşılıklı reaktansı:
+  // |Z21| = (2/3) · ω · 2·10⁻⁴ · ln 2  [Ω/km]  (50 Hz'te 0,029). Üçgen dizilişte dengesizlik daha küçüktür.
+  // I: devre başına faz akımı (A), Un: kV → dengesizlik u = |Z21|·I·L / U_faz
+  function transposition(p, I, Un) {
+    const z21 = (2 / 3) * 2 * Math.PI * p.f * 2e-4 * Math.LN2;
+    const Uf = (Un * 1000) / Math.sqrt(3);
+    const u = ((z21 * I * p.L) / Uf) * 100;
+    const Lu = I > 0 ? ((p.trU / 100) * Uf) / (z21 * I) : Infinity;   // dengesizliğin sınıra ulaştığı uzunluk
+    const byL = p.L >= p.trL, byU = u > p.trU;
+    const st = byL || byU ? 'gerekli' : p.L >= p.trL / 2 || u > p.trU / 2 ? 'degerlendir' : 'gerekmez';
+    const cycles = Math.max(1, Math.ceil(p.L / p.trCyc - 1e-9));
+    const sec = p.L / (3 * cycles);
+    const points = [];
+    for (let k = 1; k < 3 * cycles; k++) points.push(k * sec);
+    return { z21, I, u, Lu, byL, byU, st, cycles, sec, points };
+  }
+
   // Still formülü: ekonomik gerilim ön tahmini (kV) – L km, P kW
   function still(Pmw, L, nc) { return 5.5 * Math.sqrt(L / 1.6 + (Pmw * 1000) / nc / 100); }
 
@@ -1098,6 +1127,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
     res.SIL = (d.V.Un * d.V.Un) / res.hot.Zc.re;        // MW, devre başına
     res.stc = stClair(p.L);
     res.Pc = Pl / nc;
+    res.tr = transposition(p, res.hot.Imax, d.V.Un);   // öneri; uygunluk kontrolü değildir
 
     // yüksüz hat: Ferranti ve şarj gücü
     const A = res.hot.A;
@@ -1246,7 +1276,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
     return lo;
   }
 
-  const API = { VOLTS, DEF, gmrK, alpha20, rac, heat, ampacity, condTemp, lineParams, flow, run, corona, airDensity, stClair, still, evaluate, alternatives, byVoltage, filterWires, sweep, maxPowerDV, cabs };
+  const API = { VOLTS, DEF, gmrK, alpha20, rac, heat, ampacity, condTemp, lineParams, flow, run, corona, airDensity, stClair, transposition, still, evaluate, alternatives, byVoltage, filterWires, sweep, maxPowerDV, cabs };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.LINE = API;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -1369,6 +1399,9 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
       <div class="card"><h3><span class="no">3</span>Tasarım kriterleri</h3><div class="fields">
         ${fld('dVmax', 'İzin verilen gerilim düşümü – normal', '%')}
         ${fld('dVmaxN1', 'İzin verilen gerilim düşümü – N-1', '%')}
+        ${fld('trL', 'Transpozisyon: bu uzunluktan itibaren gerekli', 'km')}
+        ${fld('trU', 'Transpozisyon: hattın izin verilen gerilim dengesizliği', '%', { step: 0.1 })}
+        ${fld('trCyc', 'Transpozisyon: bir tam çevrimin en fazla uzunluğu', 'km')}
         ${fld('lossMax', 'Tepe yükte izin verilen hat kaybı', '%', { step: 0.1 })}
         ${fld('lossHard', 'Kayıp sınırı zorunlu kriter olsun (işaretsizse yalnızca uyarı)', '', { chk: true })}
         ${fld('coronaLim', 'Korona: Emax / E0 sınırı', '', { step: 0.01 })}
@@ -1586,7 +1619,66 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
       <div class="scroll"><table><thead><tr><th>Gerilim</th><th class="r">Isıl akım A</th><th class="r">Isıl güç MW</th><th class="r">SIL MW</th><th class="r">ΔU %${p.dVmax} sınırı MW</th><th class="r">St. Clair MW</th><th class="r">Taşınabilir MW</th><th>Belirleyici</th><th class="r">Korona Emax/E0</th><th class="c">Talep ${f(d.Pl, 0)} MW</th></tr></thead><tbody>${rows6}</tbody></table></div>
       <div class="note">Aynı iletken gerilim arttıkça doğrusal artan güç taşır (ısıl sınır √3·U·I). Düşük gerilimde ise gerilim düşümü daha erken sınırlar. Yüksek gerilimde ince tek iletken koronaya girer, bu yüzden demet gerekir. Korona için Um/√3 faz gerilimi ve ${f(p.alt, 0)} m rakımdaki hava yoğunluğu kullanılmıştır.</div></div>`;
 
-    return ctl + s1 + s2 + s3 + s4 + s5 + s6;
+    // 7. transpozisyon
+    const rows7 = p.volts.map((v) => {
+      const I = (d.Pl * 1000) / (Math.sqrt(3) * v.Un * p.pf), t = E.transposition(p, I, v.Un);
+      return `<tr${v.Un === V.Un ? ' class="best"' : ''}><td><b>${v.Un} kV</b></td><td class="r">${f(I, 0)}</td><td class="r">%${f(t.u, 2)}</td><td class="r">${f(t.Lu, 0)}</td><td>${trTag(t)}</td></tr>`;
+    }).join('');
+    const s7 = `<div class="card"><h3${tipAttr('tr')}><span class="no">7</span>Transpozisyon (çaprazlama): uzun hatlarda faz yer değiştirme</h3><div class="txt">
+      <p>Direkte üç fazın konumu eşit değildir: örneğin ortadaki faz diğer ikisine daha yakındır. Bu yüzden her fazın reaktansı ve kapasitesi biraz farklı olur; uzun hatta uçtaki üç faz gerilimi <b>dengesizleşir</b>. Dengesizlik motor ve generatörlerde ek ısınma yapar, korumayı etkiler.</p>
+      <p>Çözüm: fazlar hattın yaklaşık <b>1/3 ve 2/3</b> noktalarında yer değiştirir; her faz her konumda eşit uzunlukta kalır. Çok uzun hatta bu çevrim birden fazla yapılır.</p>
+      <p>Programın ilkesi: hat <b>${f(p.trL, 0)} km ve üzeriyse</b> ya da çaprazlanmamış hatta tahmini dengesizlik <b>%${f(p.trU, 1)}</b>’i aşıyorsa transpozisyon <b>gerekli</b> denir; bu sınırların yarısından itibaren <b>değerlendirin</b> denir. Dengesizlik akım × uzunlukla artar, gerilim yükseldikçe oranca küçülür.</p></div>
+      <div class="note">Bu talep (${f(d.Pl, 1)} MW), ${f(p.L, 0)} km, <b>tek devre</b> için (o gerilimin gücü taşıyıp taşıyamadığına 3. sekmeden bakın; çift devrede akım ve dengesizlik yaklaşık yarıya iner):</div>
+      <table style="max-width:640px"><thead><tr><th>Gerilim</th><th class="r">Akım A</th><th class="r">Dengesizlik</th><th class="r">%${f(p.trU, 1)}’e ulaşan uzunluk km</th><th>Transpozisyon</th></tr></thead><tbody>${rows7}</tbody></table></div>`;
+
+    return ctl + s1 + s2 + s3 + s4 + s5 + s6 + s7;
+  }
+
+  // ---------- transpozisyon ----------
+  const TRN = { gerekli: 'GEREKLİ', degerlendir: 'değerlendirin', gerekmez: 'gerekmez' };
+  const trTag = (t) => `<span class="st ${t.st === 'gerekmez' ? 'ok' : 'warn'}">${TRN[t.st]}</span>`;
+  const trWhy = (t) => {
+    if (t.st === 'gerekli') return [t.byL ? `hat ${f(p.L, 0)} km ≥ ${f(p.trL, 0)} km` : '', t.byU ? `dengesizlik %${f(t.u, 2)} > %${f(p.trU, 1)}` : ''].filter(Boolean).join(' ve ');
+    if (t.st === 'degerlendir') return `hat ${f(p.L, 0)} km, dengesizlik %${f(t.u, 2)}: sınıra yakın (uzunluk ≥ ${f(p.trL / 2, 0)} km ya da dengesizlik > %${f(p.trU / 2, 2)})`;
+    return `hat ${f(p.L, 0)} km, dengesizlik %${f(t.u, 2)}: sınırların yarısının altında`;
+  };
+  const trKm = (t) => t.points.map((x) => f(x, 1)).join(' · ');
+  function svgTrans(t) {
+    const x0 = 70, x1 = 690, X = (km) => x0 + ((x1 - x0) * km) / p.L, Y = [40, 80, 120], col = ['var(--l1)', 'var(--l2)', 'var(--l3)'];
+    const b = [0].concat(t.points, [p.L]), dx = Math.min(12, (x1 - x0) / (b.length * 3));
+    let g = '';
+    for (let k = 0; k < 3; k++) {
+      let d = '';
+      for (let i = 0; i < b.length - 1; i++) {
+        const y = Y[(k + i) % 3], s = X(b[i]) + (i ? dx : 0), z = X(b[i + 1]) - (i < b.length - 2 ? dx : 0);
+        d += `${i ? 'L' : 'M'}${s.toFixed(1)} ${y}L${z.toFixed(1)} ${y}`;
+      }
+      g += `<path d="${d}" fill="none" stroke="${col[k]}" stroke-width="2.6"/><text x="${x0 - 8}" y="${Y[k] + 4}" font-size="12" font-weight="700" text-anchor="end" fill="${col[k]}">L${k + 1}</text>`;
+    }
+    const marks = t.points.map((km) => `<line x1="${X(km)}" y1="26" x2="${X(km)}" y2="134" stroke="#E67E22" stroke-dasharray="4 3"/><text x="${X(km)}" y="150" font-size="11.5" text-anchor="middle" fill="#B85C00" font-weight="700">${f(km, 1)}</text>`).join('');
+    return `<svg viewBox="0 0 720 176" width="720" style="max-width:100%;height:auto"><rect width="720" height="176" fill="#fff"/>
+      <text x="${x0}" y="16" font-size="11.5" fill="#5B6B7B">verici uç</text><text x="${x1}" y="16" font-size="11.5" text-anchor="end" fill="#5B6B7B">alıcı uç</text>
+      ${marks}${g}<text x="${x0}" y="150" font-size="11.5" text-anchor="middle" fill="#1C2733">0</text><text x="${x1}" y="150" font-size="11.5" text-anchor="middle" fill="#1C2733">${f(p.L, 0)}</text>
+      <text x="380" y="170" font-size="11.5" text-anchor="middle" fill="#5B6B7B">km · her bölüm ${f(t.sec, 1)} km · her faz her konumda hat boyunun 1/3’ü kadar kalır</text></svg>`;
+  }
+  function trCard(r) {
+    const t = r.tr, plan = t.st !== 'gerekmez';
+    const head = t.st === 'gerekli' ? `<div class="res warn"><b>Transpozisyon GEREKLİ</b> – ${trWhy(t)}.</div>`
+      : t.st === 'degerlendir' ? `<div class="res warn"><b>Transpozisyon değerlendirilmeli</b> – ${trWhy(t)}. Şebeke işletmecisinin kuralına ve faz dizilişine göre karar verin.</div>`
+        : `<div class="res ok"><b>Transpozisyon gerekmez</b> – ${trWhy(t)}.</div>`;
+    return `<div class="card"><h3${tipAttr('tr')}>Transpozisyon (çaprazlama)</h3>${head}
+      <table style="max-width:820px"><tbody>
+      <tr${tipAttr('tr')}><td>Çaprazlanmamış hatta tahmini gerilim dengesizliği: ${f(t.z21, 3)} Ω/km × ${f(t.I, 0)} A × ${f(p.L, 0)} km / ${f(r.d.V.Un / Math.sqrt(3), 1)} kV</td><td class="r"><b>%${f(t.u, 2)}</b></td></tr>
+      <tr${tipAttr('trU')}><td>Dengesizliğin %${f(p.trU, 1)} sınırına ulaştığı uzunluk (bu akımda)</td><td class="r">${f(t.Lu, 0)} km</td></tr>
+      ${r.n1 ? `<tr><td>N-1’de (tek devre tüm yükte, geçici durum)</td><td class="r">%${f((t.u * r.n1.Imax) / r.hot.Imax, 2)}</td></tr>` : ''}
+      ${plan ? `<tr${tipAttr('trCyc')}><td>Öneri: ${t.cycles} tam çevrim, ${t.points.length} yer değiştirme noktası (verici uçtan, km)</td><td class="r"><b>${trKm(t)}</b></td></tr>` : ''}
+      </tbody></table>
+      ${plan ? `<div class="scroll">${svgTrans(t)}</div>
+      <div class="txt"><ul><li>Noktalar yaklaşıktır; uygun arazideki en yakın gergi (transpozisyon) direğine alınır.</li>
+      <li>Bu düzende hat sonunda faz sırası dönmüş olur; şalt girişinde bir yer değiştirme daha yapılarak sıra eski hâline getirilir.</li>
+      ${r.d.nc > 1 ? '<li>Çift devrede her iki devre de çaprazlanır; iki devrenin faz sırası, karşılıklı etkiyi azaltacak biçimde birlikte seçilir.</li>' : ''}
+      <li>Transpozisyon direğinin ek maliyeti ve faz açıklığı kontrolü bu programda hesaplanmaz.</li></ul></div>` : ''}
+      <div class="note">Tahmin, üç fazı aynı doğru üzerinde (yatay ya da düşey) olan direk içindir; üçgen dizilişte dengesizlik daha küçüktür. Kapasite dengesizliği ve iki devrenin karşılıklı etkisi hesaba katılmaz. Kesin karar şebeke işletmecisinin kuralı ve yük akışı etüdüyle verilir. Hattın R, X, B değerleri çaprazlanmış hat kabulüyle hesaplanır.</div></div>`;
   }
 
   // ---------- 3 · Seçenekler ----------
@@ -1605,7 +1697,7 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
   const ldN1 = (r) => (r.n1 ? (r.n1.Imax / r.IcapE) * 100 : null);
   function altRow(a, main) {
     const r = a.small || a.near;
-    if (!r) return `<tr class="${main ? '' : 'sub '}no"><td>${main ? `<b>${a.V.Un} kV</b>` : ''}</td><td>${CN[a.nc]}</td><td>${a.n}× ${BN[a.n]}</td><td colspan="13">bu kombinasyonda hesaplanabilen iletken yok</td></tr>`;
+    if (!r) return `<tr class="${main ? '' : 'sub '}no"><td>${main ? `<b>${a.V.Un} kV</b>` : ''}</td><td>${CN[a.nc]}</td><td>${a.n}× ${BN[a.n]}</td><td colspan="14">bu kombinasyonda hesaplanabilen iletken yok</td></tr>`;
     const ok = !!a.small, w = r.d.w;
     const warn = ok && r.warnN ? ` <span class="st warn" title="${esc(r.checks.filter((c) => c.st === 'warn').map((c) => c.txt).join('; '))}">${r.warnN} uyarı</span>` : '';
     const prev = ok && a.prev ? `<div class="note">bir küçük ${esc(a.prev.d.w.name)} (Al ${f(a.prev.d.w.Aal, 0)}): ${failTxt(a.prev)}</div>` : '';
@@ -1615,13 +1707,14 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
       <td class="r">${f(r.hot.Imax, 0)}</td><td class="r">${f(r.loading, 0)}</td><td class="r">${r.n1 ? f(ldN1(r), 0) : '–'}</td>
       <td class="r">${f(r.hot.dV, 2)}</td><td class="r">${r.n1 ? f(r.n1.dV, 2) : '–'}</td><td class="r">${f(r.cor.ratio, 2)}</td>
       <td class="r">${pc(r.lossLinePct, 2)}<div class="note">${f(r.Ploss, 2)} MW</div></td><td class="r"><b>${pc(r.lossAvgPct, 2)}</b><div class="note">${f(r.E, 0)} MWh/yıl</div></td>
+      <td${tipAttr('tr')}>${trTag(r.tr)}<div class="note">%${f(r.tr.u, 2)}</div></td>
       <td>${ok ? stTag('ok') + warn : `<span class="st fail">uygun değil</span><div class="note">${failTxt(r)}</div>`}</td>
       <td class="c">${main ? `<button class="btn" data-exp="${a.V.Un}" title="bu gerilimdeki tüm devre/demet kombinasyonları">${ui.open[a.V.Un] ? '▾' : '▸'}</button>` : ''}</td></tr>`;
   }
   function sentence(a) {
     const r = a.small || a.near; if (!r) return '';
     const w = r.d.w;
-    if (a.small) return `<li><b>${a.V.Un} kV olursa:</b> ${CN[a.nc]}, faz başına ${a.n}× (${BN[a.n]}) <b>${esc(w.name)}</b> (Al ${f(w.Aal, 0)} mm², Ø ${f(w.D, 1)} mm). Belirleyici: ${govTxt(r)}. Ortalama kayıp <b>${pc(r.lossAvgPct, 2)}</b> (tepe yükte ${pc(r.lossLinePct, 2)} = ${f(r.Ploss, 2)} MW), gerilim düşümü %${f(r.hot.dV, 1)}${r.n1 ? ` (N-1’de %${f(r.n1.dV, 1)})` : ''}.</li>`;
+    if (a.small) return `<li><b>${a.V.Un} kV olursa:</b> ${CN[a.nc]}, faz başına ${a.n}× (${BN[a.n]}) <b>${esc(w.name)}</b> (Al ${f(w.Aal, 0)} mm², Ø ${f(w.D, 1)} mm). Belirleyici: ${govTxt(r)}. Ortalama kayıp <b>${pc(r.lossAvgPct, 2)}</b> (tepe yükte ${pc(r.lossLinePct, 2)} = ${f(r.Ploss, 2)} MW), gerilim düşümü %${f(r.hot.dV, 1)}${r.n1 ? ` (N-1’de %${f(r.n1.dV, 1)})` : ''}. Transpozisyon: <b>${TRN[r.tr.st]}</b>${r.tr.st === 'gerekmez' ? '' : ` (${r.tr.points.length} noktada, km ${trKm(r.tr)})`}.</li>`;
     return `<li><b>${a.V.Un} kV olursa:</b> <span class="st fail">teknik olarak yetersiz</span> – katalogdaki en uygun deneme ${CN[a.nc]}, ${a.n}× ${esc(w.name)} bile: ${failTxt(r)}.</li>`;
   }
   // teknik olarak yeterli seçenekler (gerilim sırasıyla) ve Still tahminine en yakın olanı
@@ -1635,7 +1728,7 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
   function tabSecenek() {
     const d = demand(), A = alts(), BV = E.byVoltage(A), tp = techPick();
     const still = E.still(d.Pd, p.L, 1);
-    const head = `<tr><th>Gerilim</th><th>Devre</th><th>Demet</th><th>Teknik olarak yeterli en küçük iletken</th><th class="r">Al mm²</th><th${tipAttr('kGov')}>Belirleyici kriter</th><th class="r">Akım/devre A</th><th class="r"${tipAttr('kLoad')}>Isıl yüklenme %</th><th class="r"${tipAttr('n1termal')}>N-1 yüklenme %</th><th class="r"${tipAttr('kDv')}>ΔU %</th><th class="r"${tipAttr('n1dv')}>N-1 ΔU %</th><th class="r"${tipAttr('korona')}>Korona Emax/E0</th><th class="r"${tipAttr('kLossPeak')}>Tepe kayıp</th><th class="r"${tipAttr('kLossAvg')}>Ortalama kayıp</th><th>Durum</th><th></th></tr>`;
+    const head = `<tr><th>Gerilim</th><th>Devre</th><th>Demet</th><th>Teknik olarak yeterli en küçük iletken</th><th class="r">Al mm²</th><th${tipAttr('kGov')}>Belirleyici kriter</th><th class="r">Akım/devre A</th><th class="r"${tipAttr('kLoad')}>Isıl yüklenme %</th><th class="r"${tipAttr('n1termal')}>N-1 yüklenme %</th><th class="r"${tipAttr('kDv')}>ΔU %</th><th class="r"${tipAttr('n1dv')}>N-1 ΔU %</th><th class="r"${tipAttr('korona')}>Korona Emax/E0</th><th class="r"${tipAttr('kLossPeak')}>Tepe kayıp</th><th class="r"${tipAttr('kLossAvg')}>Ortalama kayıp</th><th${tipAttr('tr')}>Transpozisyon</th><th>Durum</th><th></th></tr>`;
     let body = '';
     for (const a of BV) {
       body += altRow(a, true);
@@ -1731,7 +1824,8 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
       ${kp('Gerilim düşümü', pc(r.hot.dV, 2), ck('dv').st, 'kDv')}
       ${kp('Tepe yükte hat kaybı', `${f(r.Ploss, 2)} MW · ${pc(r.lossLinePct, 2)}`, ck('kayip').st, 'kLossPeak')}
       ${kp('Ortalama (yıllık enerji) kaybı', `${pc(r.lossAvgPct, 2)} · ${f(r.E, 0)} MWh`, '', 'kLossAvg')}
-      ${kp('Belirleyici kriter', r.gov ? `${r.gov.name} · %${f(r.gov.u * 100, 0)}` : '–', r.fail ? 'bad' : '', 'kGov')}</div>`;
+      ${kp('Belirleyici kriter', r.gov ? `${r.gov.name} · %${f(r.gov.u * 100, 0)}` : '–', r.fail ? 'bad' : '', 'kGov')}
+      ${kp('Transpozisyon', `${TRN[r.tr.st]} · %${f(r.tr.u, 2)}`, r.tr.st === 'gerekmez' ? 'ok' : 'warn', 'tr')}</div>`;
     const capRow = (t, v, k, b) => `<tr${k ? tipAttr(k) : ''}${b ? ' class="tot"' : ''}><td>${t}</td><td class="r">${v}</td></tr>`;
     const capCard = `<div class="card"><h3${tipAttr('kCap')}>Güç taşıma kapasitesi – ${U} kV · ${CN[d.nc]} · ${d.n}× ${esc(w.name)}</h3><div class="grid2"><div><table><tbody>
       ${capRow(`Bir alt-iletkenin akım kapasitesi I₁ (${p.Tmax} °C ortam, ${p.Tc} °C iletken)`, `${f(r.amp.I, 0)} A`, 'Tc')}
@@ -1756,7 +1850,7 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
       <tr><td>Faz iletkeni</td><td><b>${d.n}× ${esc(w.name)}</b> (${esc(w.fam)}, ${esc(w.std)}, katalog s.${w.p})</td></tr>
       <tr><td>İletken verileri</td><td>Al ${f(w.Aal, 1)} mm²${w.Ast ? ' + çelik ' + f(w.Ast, 1) + ' mm²' : ''} = ${f(w.A, 1)} mm² · Ø ${f(w.D, 2)} mm · ${f(w.wkg, 3)} kg/m · UTS ${f(w.UTS, 0)} daN · R20 ${f(w.R20, 4)} Ω/km${w.nAl ? ' · ' + w.nAl + (w.nSt ? '/' + w.nSt : '') + ' tel' : ''}</td></tr>
       <tr><td>Demet</td><td>${d.n > 1 ? `${d.n} alt-iletken, aralık ${d.sp} mm, ara tutucu (spacer) ≈ ${f(r.spacers, 0)} adet (≈ 60 m’de bir)` : 'tek iletken'}</td></tr>
-      <tr><td>Faz düzeni</td><td>Deq = ${f(d.deq, 1)} m (fazlar arası eşdeğer açıklık), hat çaprazlanmış kabul edildi</td></tr>
+      <tr><td>Faz düzeni</td><td>Deq = ${f(d.deq, 1)} m (fazlar arası eşdeğer açıklık), transpozisyon <b>${TRN[r.tr.st]}</b>${r.tr.st === 'gerekmez' ? '' : ` (km ${trKm(r.tr)})`}</td></tr>
       <tr><td>Direk</td><td>tipik açıklık ${d.V.span} m → ≈ ${r.towers} direk (${d.nc === 2 ? 'çift devre direk' : 'tek devre direk'})</td></tr>
       <tr><td>İzolatör</td><td>Um = ${d.V.Um} kV, ${p.creep} mm/kV → ${f(p.creep * d.V.Um, 0)} mm kaçak yolu ≈ <b>${r.discs} disk</b> (${p.discCreep} mm/disk) veya eşdeğer kompozit</td></tr>
       <tr><td>Toprak teli</td><td>${r.gw === 2 ? '2 adet (biri OPGW)' : '1 adet OPGW'} – haberleşme ve koruma için OPGW önerilir</td></tr>
@@ -1812,7 +1906,7 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
       <tr><td>Kayıpların bugünkü değeri</td><td class="r">${M(r.lossPV)} M USD</td></tr>
       <tr class="tot"><td>Toplam</td><td class="r">${M(r.total)} M USD</td></tr></tbody></table>
       <div class="note">Göstergesel. Trafo merkezi trafoları, arazi/kamulaştırma ve reaktif kompanzasyon dahil değildir.</div>`;
-    return ctl + kpis + capCard + guide + `<div class="grid2">
+    return ctl + kpis + capCard + trCard(r) + guide + `<div class="grid2">
       <div class="card"><h3>Kontroller</h3>${checks}</div>
       <div class="card"><h3>Hat şablonu</h3>${tmpl}</div>
       <div class="card"><h3>Kayıp dengesi ve enerji</h3>${lossT}</div>
@@ -1895,7 +1989,7 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
     const row = (t, r, adopt) => {
       if (!r) return `<tr class="no"><td>${t}</td><td colspan="9">teknik olarak yeterli seçenek yok</td></tr>`;
       const dlt = r.total - mine.total, same = r.d.w.id === d.w.id && r.d.V.Un === d.V.Un && r.d.nc === d.nc && r.d.n === d.n;
-      return `<tr${adopt ? '' : ' class="best"'}><td>${t}</td><td><b>${cfg(r)}</b></td><td class="r">${f(r.d.w.Aal, 0)}</td><td class="r">${M(r.capex)}</td><td class="r">${M(r.lossPV)}</td><td class="r"><b>${M(r.total)}</b></td>
+      return `<tr${adopt ? '' : ' class="best"'}><td>${t}</td><td><b>${cfg(r)}</b><div class="note">transpozisyon: ${TRN[r.tr.st]} (%${f(r.tr.u, 2)})</div></td><td class="r">${f(r.d.w.Aal, 0)}</td><td class="r">${M(r.capex)}</td><td class="r">${M(r.lossPV)}</td><td class="r"><b>${M(r.total)}</b></td>
         <td class="r">${pc(r.lossAvgPct, 2)}</td><td class="r">${adopt ? (same ? '–' : `<b>${dlt < 0 ? '−' : '+'}${M(Math.abs(dlt))}</b> (${dlt < 0 ? '−' : '+'}%${f((Math.abs(dlt) / mine.total) * 100, 1)})`) : '–'}</td>
         <td>${r.fail ? `<span class="st fail">uygun değil</span><div class="note">${failTxt(r)}</div>` : stTag('ok')}</td>
         <td>${adopt && !same ? `<button class="btn" data-adopt="${r.d.V.Un}|${r.d.nc}|${r.d.n}|${r.d.w.id}">tasarımım yap</button>` : ''}</td></tr>`;
