@@ -21,6 +21,14 @@ main{padding:14px 18px;max-width:1600px;margin:0 auto}
 nav.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:12px;flex-wrap:wrap}
 nav.tabs button{font:inherit;padding:8px 14px;border:0;background:none;cursor:pointer;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-2px;font-weight:600}
 nav.tabs button.on{color:var(--navy);border-bottom-color:var(--orange)}
+nav.tabs button.main{font-size:15px}
+nav.tabs button.sub{font-weight:400;font-size:12.5px}
+nav.tabs .sp{flex:1}nav.tabs .lbl{align-self:center;font-size:11.5px;color:#8896A5}
+details.det{margin-bottom:8px}
+details.det>summary{cursor:pointer;font-weight:600;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+details.det[open]>summary{margin-bottom:8px;background:#EAF1F8}
+input[type=number]{font:inherit}
+.ctl select,.ctl input{font:inherit;padding:5px 6px;border:1px solid var(--line);border-radius:5px;width:100%}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
 .card h3{margin:0 0 8px;color:var(--navy);font-size:15.5px;display:flex;align-items:center;gap:8px}
 .card h3 .no{background:var(--navy);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
@@ -49,14 +57,14 @@ tr.no td{color:#8A949E}
 tr.sub td{font-size:12px;background:#FAFBFC}
 tr.click{cursor:pointer}tr.click:hover td{background:#EAF1F8}
 table.ed input,table.ed select{font:inherit;font-size:12.5px;padding:3px 4px;border:1px solid var(--line);border-radius:4px;width:100%}
-table.ed td{padding:2px 3px}
+table.ed td{padding:2px 3px}table.ed input{min-width:84px}table.ed input::placeholder{color:#9AA5B1}
 .btn{font:inherit;font-size:12px;padding:5px 9px;border-radius:6px;border:1px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer}
 .btn:hover{background:#EAF1F8}.btn.p{background:var(--blue);color:#fff}.btn.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
 .kpis{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.kpi{flex:1;min-width:150px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 11px}
 .kpi b{display:block;font-size:19px;color:var(--navy);overflow-wrap:anywhere}.kpi span{font-size:11.5px;color:var(--mut)}.kpi.ok{background:#E6F4EC}.kpi.bad{background:#FCE9E8}.kpi.warn{background:#FFF4DE}
 .st{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11.5px;font-weight:700}.st.ok{background:#E6F4EC;color:#1B6B3F}.st.fail{background:#FCE9E8;color:#A12622}.st.warn{background:#FFF4DE;color:#8A5A00}
-.res{margin:8px 0;padding:7px 10px;border-radius:7px;font-weight:600}.res.ok{background:#E6F4EC;color:#1B6B3F}.res.bad{background:#FCE9E8;color:#A12622}.res.warn{background:#FFF4DE;color:#8A5A00}
+.res{margin:8px 0;padding:7px 10px;border-radius:7px;font-weight:600}.res.ok{background:#E6F4EC;color:#1B6B3F}.res.bad{background:#FCE9E8;color:#A12622}.res.warn{background:#FFF4DE;color:#8A5A00}.res.info{background:#EAF1F8;color:#1F4E78;font-weight:500}.st.info{background:#EAF1F8;color:#1F4E78}ul.why{margin:5px 0 0;padding-left:18px}ul.why li{margin:2px 0}ul.why span{font-weight:400;color:#6B3A38}
 .note{font-size:12.5px;color:var(--mut);line-height:1.5}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:1100px){.grid2{grid-template-columns:1fr}}
 .frm{font-family:Consolas,"Cascadia Mono",monospace;background:#F7F9FB;border:1px solid #E3E8EE;border-radius:6px;padding:8px 10px;white-space:pre-wrap;font-size:12.5px;line-height:1.55;margin:6px 0}
@@ -788,7 +796,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
     growth: 'Gelecekteki talep artışı için pay. Tasarım gücü = P × (1 + pay). Hat ömrü 40–50 yıl olduğundan genişleme planı varsa burada verin.',
     LF: 'Yük faktörü = yıllık ortalama güç / tepe güç. Enerji kaybı = tepe kaybı × 8760 saat × kayıp faktörü; kayıp faktörü ≈ 0,3·YF + 0,7·YF². Sürekli çalışan sanayi tesisinde 0,7–0,85.',
     f: 'Şebeke frekansı. Hattın reaktansı X ve şarj suseptansı B frekansla doğru orantılıdır.',
-    n1: 'N-1 güvenilirlik ölçütü: bir devre arıza ya da bakımdayken kalan devre tüm yükü acil durum sıcaklığında taşıyabilmeli ve gerilim düşümü N-1 sınırını aşmamalı. Tek devreli hatta bu sağlanamaz.',
+    n1: 'N-1 güvenilirlik ölçütü: bir devre arıza ya da bakımdayken kalan devre tüm yükü acil durum sıcaklığında taşıyabilmeli ve gerilim düşümü N-1 sınırını aşmamalı. Tek devreli hatta yedek yoktur: arıza veya bakımda enerji kesilir. Program bunu yalnız not eder, teknik uygunsuzluk saymaz.',
     // transpozisyon
     trL: 'Bu uzunluktan itibaren hat transpozisyonlu tasarlanır. Yaygın uygulama kabulü yaklaşık 100 km’dir; şebeke işletmecisinin kuralı farklıysa onu girin.',
     trU: 'Yalnız bu hattın oluşturmasına izin verilen ters bileşen gerilim dengesizliği (U2/U1). Şebekenin toplam sınırı birçok kaynağın birleşimidir, bu yüzden tek hat için yaklaşık %1 alınır.',
@@ -819,14 +827,6 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
     trR: 'Fabrikanın indirici trafosunun tam yük kaybı (bakır + demir). Hat bu kaybı da taşır.',
     trS: 'Verici uçta (şebeke tarafında) yükseltici trafo varsa onun kaybı. Hat şebekeden aynı gerilimde besleniyorsa 0 girin.',
     pfTarget: 'Kompanzasyon önerisi için hedef cosφ. Fabrikada Q = P·(tanφ₁ − tanφ₂) kadar kondansatör/SVC, hat akımını ve kaybını düşürür.',
-    // ekonomi
-    price: 'Kaybedilen enerjinin birim değeri. Kayıpların bugünkü değeri = yıllık kayıp MWh × fiyat × bugünkü değer katsayısı.',
-    years: 'Kayıp maliyetinin hesaplandığı süre (hattın ekonomik ömrü, tipik 25–40 yıl).',
-    disc: 'Gelecekteki kayıp maliyetlerini bugüne indirgeme oranı. Bugünkü değer katsayısı = (1 − (1+r)^−n) / r; %8 ve 30 yılda ≈ 11,3.',
-    condPrice: 'Faz iletkeninin ton fiyatı (malzeme). ACSR’de alüminyum fiyatına bağlıdır; kabaca 3.500–5.000 USD/t.',
-    towerPerT: 'Kalın ve ağır iletken direklere daha büyük yük getirir: daha ağır direk ve temel gerekir. Bu katsayı, her ton iletken için direk + temel maliyet artışıdır.',
-    dcFactor: 'Çift devre hattın tek devreye göre maliyet oranı (iletken hariç). Direk daha yüksek ve ağırdır ama güzergâh, temel sayısı ve irtibat koridoru ortaktır: tipik 1,5–1,7.',
-    bundleFactor: 'Demette her ek alt-iletkenin direk, izolatör takımı ve spacer maliyetine eklediği oran.',
     // izolasyon
     creep: 'Özgül kaçak yolu (IEC 60815): Um’nin her kV’u için izolatör yüzeyi boyunca gereken yol. Kirli bölgede (sanayi, deniz kıyısı, çöl) daha büyük seçilir.',
     discCreep: 'Bir standart disk izolatörün (U120BS / U160BS) yüzey kaçak yolu ~295 mm; sis tipi disklerde ~400–450 mm.',
@@ -835,12 +835,10 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
     vUm: 'En yüksek işletme gerilimi (IEC 60038). İzolasyon ve korona bu gerilime göre kontrol edilir.',
     vDeq: 'Fazlar arası eşdeğer (geometrik ortalama) açıklık. Reaktans X ve kapasite bununla belirlenir; direk tipine (yatay, üçgen, düşey) göre değişir.',
     vSp: 'Demette alt-iletkenler arası mesafe. Büyüdükçe reaktans ve yüzey alanı düşer ama spacer ve kısa devre kuvvetleri artar; tipik 400–450 mm.',
-    vBundles: 'Taramada (3. sekme) bu gerilimde denenecek demet sayıları, virgülle.',
-    vSpan: 'İki direk arası tipik açıklık. Direk sayısı ve maliyet tahmini için kullanılır.',
-    vLine: 'Tek devre hattın km maliyeti (direk, temel, izolatör, montaj, irtibat koridoru), iletken hariç. Kendi birim fiyatlarınızı girin.',
-    vBay: 'Hat fideri (kesici, ayırıcı, akım/gerilim trafoları, koruma) – her uçta, her devre için bir adet.',
+    vBundles: 'Taramada (“Gerilim karşılaştırma”) bu gerilimde denenecek demet sayıları, virgülle.',
+    vSpan: 'İki direk arası tipik açıklık. Direk sayısı tahmini için kullanılır.',
     // seçim
-    selUn: 'Hattın anma gerilimi. Aynı iletken gerilimle doğru orantılı güç taşır (P = √3·U·I·cosφ), kayıp ise gerilimin karesiyle azalır. Daha yüksek gerilim; izolatör, direk boyu, faz aralığı ve trafo merkezi maliyetini artırır.',
+    selUn: 'Hattın anma gerilimi. Aynı iletken gerilimle doğru orantılı güç taşır (P = √3·U·I·cosφ), kayıp ise gerilimin karesiyle azalır. Daha yüksek gerilim; daha uzun izolatör, daha yüksek direk, daha geniş faz aralığı ve daha büyük trafo merkezi gerektirir.',
     selNc: 'Aynı direk üzerindeki üç fazlı devre sayısı. Çift devre kapasiteyi 2 kat, kaybı yarıya indirir ve N-1 güvenilirliği sağlar.',
     selN: 'Bir fazdaki alt-iletken sayısı. Isıl akım kapasitesi alt-iletken sayısı kadar katlanır; reaktans ve yüzey alanı (korona) düşer.',
     selW: 'Faz alt-iletkeni (Hasçelik kataloğu). Direnç (kayıp, gerilim düşümü), çap (korona, soğuma) ve akım kapasitesi iletkenle belirlenir.',
@@ -860,7 +858,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
     korona: 'İletken yüzeyindeki en büyük alanın (Um/√3 faz geriliminde) korona başlangıç alanına oranı.',
     kayip: 'Tepe yükte hat kaybının hatta giren güce oranı.',
     stclair: 'St. Clair eğrisi: hat uzunluğuna göre bir devrenin taşıyabileceği gücün doğal güce (SIL) oranı. Kısa hatta ısıl, orta uzunlukta gerilim düşümü, uzun hatta kararlılık belirleyicidir.',
-    n1: 'N-1 istenirken tek devre seçilirse bir arızada enerji kesilir.',
+    n1: 'Tek devrede arıza veya bakımda enerji kesilir. Bilgi notudur, teknik uygunluğu etkilemez.',
     pR: 'Devrenin pozitif bileşen direnci: alt-iletkenin AC direnci (iletken sıcaklığında) / demet sayısı.',
     pX: 'Endüktif reaktans X = ω · 2·10⁻⁷ · ln(Deq / GMR). Faz aralığı büyüdükçe artar; demet eşdeğer GMR’yi büyüterek düşürür.',
     pB: 'Kapasitif suseptans B = ω · 2πε₀ / ln(Deq / r_eq). Hattın şarj akımını (ve yüksüz uçtaki gerilim artışını) belirler.',
@@ -871,7 +869,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
     Qch: 'Hattın anma geriliminde ürettiği reaktif güç (şarj gücü) Q = U² · B · L.',
   };
   const FIGK = {
-    pf: 'pf', pfTarget: 'pf', LF: 'lf', n1: 'n1', n1termal: 'n1', n1dv: 'n1', selNc: 'nc', dcFactor: 'nc', selN: 'bundle', vSp: 'bundle', selSp: 'bundle', vBundles: 'bundle', bundleFactor: 'bundle',
+    pf: 'pf', pfTarget: 'pf', LF: 'lf', n1: 'n1', n1termal: 'n1', n1dv: 'n1', selNc: 'nc', selN: 'bundle', vSp: 'bundle', selSp: 'bundle', vBundles: 'bundle',
     vDeq: 'deq', selDeq: 'deq', pX: 'deq', wind: 'wind', windAng: 'wind', Tmax: 'heat', sun: 'heat', absorb: 'heat', emis: 'heat', Tc: 'heat', TcE: 'heat', termal: 'heat', kLoad: 'heat', Tavg: 'heat',
     dVmax: 'dv', dVmaxN1: 'dv', dv: 'dv', kDv: 'dv', coronaLim: 'corona', mRough: 'corona', mFoul: 'corona', foul: 'corona', korona: 'corona', alt: 'corona',
     creep: 'ins', discCreep: 'ins', vUm: 'ins', vSpan: 'span', stclair: 'stclair', pStc: 'stclair', pSIL: 'stclair', L: 'stclair', ferranti: 'ferranti', Qch: 'ferranti', pB: 'ferranti',
@@ -898,19 +896,19 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 
   // ---------- gerilim seviyeleri (tipik/düzenlenebilir değerler) ----------
   // Un anma, Um en yüksek işletme (IEC 60038/60071), deq eşdeğer faz aralığı (m), sp demet alt-iletken aralığı (mm),
-  // bundles otomatik alternatifte denenecek demetler, span tipik açıklık (m), line tek devre hat birim maliyeti (iletken hariç, USD/km),
-  // bay hat fideri (her uçta, devre başına, USD)
+  // bundles otomatik alternatifte denenecek demetler, span tipik açıklık (m)
   const VOLTS = [
-    { Un: 33, Um: 36, deq: 1.6, sp: 400, bundles: [1, 2], span: 150, line: 30000, bay: 60000 },
-    { Un: 66, Um: 72.5, deq: 3.2, sp: 400, bundles: [1, 2], span: 250, line: 50000, bay: 180000 },
-    { Un: 110, Um: 123, deq: 5.0, sp: 400, bundles: [1, 2], span: 300, line: 70000, bay: 300000 },
-    { Un: 132, Um: 145, deq: 5.5, sp: 400, bundles: [1, 2], span: 320, line: 75000, bay: 320000 },
-    { Un: 154, Um: 170, deq: 5.8, sp: 400, bundles: [1, 2], span: 350, line: 85000, bay: 350000 },
-    { Un: 220, Um: 245, deq: 8.0, sp: 400, bundles: [1, 2], span: 380, line: 120000, bay: 600000 },
-    { Un: 330, Um: 362, deq: 10.5, sp: 400, bundles: [2, 3], span: 400, line: 170000, bay: 900000 },
-    { Un: 380, Um: 420, deq: 12.5, sp: 400, bundles: [2, 3, 4], span: 420, line: 200000, bay: 1200000 },
-    { Un: 400, Um: 420, deq: 12.5, sp: 400, bundles: [2, 3, 4], span: 420, line: 200000, bay: 1200000 },
-    { Un: 500, Um: 550, deq: 15.0, sp: 450, bundles: [3, 4], span: 450, line: 260000, bay: 1600000 },
+    { Un: 33, Um: 36, deq: 1.6, sp: 400, bundles: [1, 2], span: 150 },
+    { Un: 34.5, Um: 36, deq: 1.6, sp: 400, bundles: [1, 2], span: 150 },
+    { Un: 66, Um: 72.5, deq: 3.2, sp: 400, bundles: [1, 2], span: 250 },
+    { Un: 110, Um: 123, deq: 5.0, sp: 400, bundles: [1, 2], span: 300 },
+    { Un: 132, Um: 145, deq: 5.5, sp: 400, bundles: [1, 2], span: 320 },
+    { Un: 154, Um: 170, deq: 5.8, sp: 400, bundles: [1, 2], span: 350 },
+    { Un: 220, Um: 245, deq: 8.0, sp: 400, bundles: [1, 2], span: 380 },
+    { Un: 330, Um: 362, deq: 10.5, sp: 400, bundles: [2, 3], span: 400 },
+    { Un: 380, Um: 420, deq: 12.5, sp: 400, bundles: [2, 3, 4], span: 420 },
+    { Un: 400, Um: 420, deq: 12.5, sp: 400, bundles: [2, 3, 4], span: 420 },
+    { Un: 500, Um: 550, deq: 15.0, sp: 450, bundles: [3, 4], span: 450 },
   ];
 
   const DEF = {
@@ -918,7 +916,6 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
     L: 30, Tavg: 15, Tmax: 40, alt: 500, wind: 0.6, windAng: 90, sun: 1000, absorb: 0.5, emis: 0.5, Tc: 75, TcE: 85,
     dVmax: 5, dVmaxN1: 10, trL: 100, trU: 1.0, trCyc: 200, lossMax: 3, lossHard: true, coronaLim: 0.90, mRough: 0.82, mFoul: 0.8, foul: 10,
     trR: 0.5, trS: 0, pfTarget: 0.95,
-    price: 80, years: 30, disc: 8, condPrice: 4000, towerPerT: 5000, dcFactor: 1.6, bundleFactor: 0.10,
     creep: 20, discCreep: 295,
     volts: VOLTS.map((v) => Object.assign({ use: true }, v)),
     fams: ['ACSR|ASTM B232', 'ACSR|DIN 48204 / EN 50182'],
@@ -1100,11 +1097,6 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
     return { z21, I, u, Lu, byL, byU, st, cycles, sec, points };
   }
 
-  // Still formülü: ekonomik gerilim ön tahmini (kV) – L km, P kW
-  function still(Pmw, L, nc) { return 5.5 * Math.sqrt(L / 1.6 + (Pmw * 1000) / nc / 100); }
-
-  const pvf = (r, n) => (r > 0 ? (1 - Math.pow(1 + r, -n)) / r : n);
-
   // ---------- bir tasarımın tam değerlendirmesi ----------
   // d = { V, nc, n, w, sp, deq }
   function evaluate(p, d) {
@@ -1151,9 +1143,6 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
     res.Eload = Pd * 8760 * p.LF;
     res.lossAvgPct = (res.E / (Pl * 8760 * p.LF + res.E)) * 100;          // yıllık enerji kaybı / hatta giren enerji
     res.lossAvgTotPct = ((res.E + (res.trRloss + res.trSloss) * 8760 * p.LF) / (res.Eload + res.E + (res.trRloss + res.trSloss) * 8760 * p.LF)) * 100;
-    res.lossCostY = res.E * p.price;
-    res.PV = pvf(p.disc / 100, p.years);
-    res.lossPV = res.lossCostY * res.PV;
 
     // malzeme / yapı şablonu
     res.condT = 3 * d.n * nc * p.L * w.wkg * 1.03;      // ton (km × kg/m = t), %3 sehim/köprü payı
@@ -1163,22 +1152,13 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
     res.gw = d.V.Un >= 220 ? 2 : 1;
     res.Qcomp = p.pfTarget > p.pf ? Pd * (tanf - Math.tan(Math.acos(p.pfTarget))) : 0;
 
-    // maliyet (göstergesel)
-    const lineKm = d.V.line * (nc > 1 ? p.dcFactor : 1) * (1 + p.bundleFactor * (d.n - 1));
-    res.capTowerExtra = res.condT * (p.towerPerT || 0);   // ağır iletken → daha ağır direk ve temel
-    res.capLine = lineKm * p.L + res.capTowerExtra;
-    res.capCond = res.condT * p.condPrice;
-    res.capBay = 2 * nc * d.V.bay;
-    res.capex = res.capLine + res.capCond + res.capBay;
-    res.total = res.capex + res.lossPV;
-
-    // ---- kontroller (ok | warn | fail) ----
+    // ---- kontroller (ok | info | warn | fail) ----
     const C = (key, ok, val, lim, txt, level) => res.checks.push({ key, st: ok ? 'ok' : level || 'fail', val, lim, txt });
     const ld = (res.hot.Imax / res.Icap) * 100;
     res.loading = ld;
     C('termal', ld <= 100, ld, 100, 'Normal işletmede iletken akımı / akım kapasitesi (%)');
     if (p.n1) {
-      if (nc === 1) C('n1', false, null, null, 'N-1: tek devrede bir arızada enerji kesilir');
+      if (nc === 1) C('n1', false, null, null, 'Tek devre: arıza veya bakımda enerji kesilir (bilgi; teknik uygunluğu etkilemez)', 'info');
       else {
         const ldE = (res.n1.Imax / res.IcapE) * 100; res.loadingN1 = ldE;
         C('n1termal', ldE <= 100, ldE, 100, 'N-1: tek devre tüm yükü taşırken akım / acil durum kapasitesi (%)');
@@ -1208,16 +1188,14 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
     return p.noSingleSteel ? wires.filter((w) => !(w.fam.startsWith('ACSR') && ((w.nSt === 1 && w.A > 120) || (w.Ast && w.Aal && w.Ast / w.Aal > 0.3)))) : wires;
   }
 
-  // sabit gerilim/devre/demet için tüm iletkenler: maliyet eğrisi, en uygun (min toplam) ve teknik olarak yeterli en küçük
+  // sabit gerilim/devre/demet için tüm iletkenler (kesit sırasıyla) ve teknik olarak yeterli en küçük
   function sweep(p, d0, wires) {
     const list = wires.map((w) => evaluate(p, Object.assign({}, d0, { w }))).sort((a, b) => a.d.w.Aal - b.d.w.Aal);
-    let best = null, small = null;
-    for (const r of list) if (!r.fail) { if (!best || r.total < best.total) best = r; if (!small) small = r; }
-    return { list, best, small };
+    return { list, small: list.find((r) => !r.fail) || null };
   }
 
   // ---------- alternatif taraması ----------
-  // her (gerilim, devre, demet) için: uygun en küçük iletken ve toplam maliyeti en düşük (ekonomik) iletken
+  // her (gerilim, devre, demet) için: teknik olarak uygun en küçük iletken
   function alternatives(p, wires) {
     const out = [];
     const Pl = (p.P * (1 + p.growth / 100)) / (1 - p.trR / 100), S = Pl / p.pf;
@@ -1232,16 +1210,15 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
           const contingency = p.n1 && nc > 1;
           const Ineed = (S * 1e3) / (Math.sqrt(3) * V.Un) / (contingency ? 1 : nc) / n;    // kaba ön eleme
           const list = contingency ? ampE : ampN;
-          let best = null, small = null, near = null, tried = 0;
+          let small = null, near = null, tried = 0;
           const consider = (w) => {
             tried++;
             const r = evaluate(p, Object.assign({}, d0, { w }));
-            if (r.fail) { if (!near || r.score < near.score - 1e-9 || (Math.abs(r.score - near.score) < 1e-9 && r.total < near.total)) near = r; return; }
+            if (r.fail) { if (!near || r.score < near.score - 1e-9 || (Math.abs(r.score - near.score) < 1e-9 && w.Aal < near.d.w.Aal)) near = r; return; }
             if (!small || w.Aal < small.d.w.Aal) small = r;
-            if (!best || r.total < best.total) best = r;
           };
           for (const x of list) if (x.a >= Ineed * 0.9) consider(x.w);
-          if (!best) {   // hiçbiri uygun değil: en yakın (en az aşan) seçeneği bulmak için en güçlü iletkenleri de dene
+          if (!small) {   // hiçbiri uygun değil: en yakın (en az aşan) seçeneği bulmak için en güçlü iletkenleri de dene
             [...list].sort((a, b) => b.a - a.a).slice(0, 12).forEach((x) => consider(x.w));
           }
           let prev = null;   // uygun en küçükten bir küçük iletken: neden yetmediğini göstermek için
@@ -1250,7 +1227,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
             for (const w of wires) if (w.Aal < small.d.w.Aal - 1e-6 && (!pw || w.Aal > pw.Aal)) pw = w;
             if (pw) prev = evaluate(p, Object.assign({}, d0, { w: pw }));
           }
-          out.push({ V, nc, n, best, small, prev, near: best ? null : near, tried });
+          out.push({ V, nc, n, small, prev, near: small ? null : near, tried });
         }
       }
     }
@@ -1276,7 +1253,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
     return lo;
   }
 
-  const API = { VOLTS, DEF, gmrK, alpha20, rac, heat, ampacity, condTemp, lineParams, flow, run, corona, airDensity, stClair, transposition, still, evaluate, alternatives, byVoltage, filterWires, sweep, maxPowerDV, cabs };
+  const API = { VOLTS, DEF, gmrK, alpha20, rac, heat, ampacity, condTemp, lineParams, flow, run, corona, airDensity, stClair, transposition, evaluate, alternatives, byVoltage, filterWires, sweep, maxPowerDV, cabs };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.LINE = API;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -1296,11 +1273,10 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
   const NF = {};
   const f = (x, d = 1) => (x == null || !isFinite(x) ? '–' : (NF[d] || (NF[d] = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d }))).format(x));
   const pc = (x, d = 1) => (x == null || !isFinite(x) ? '–' : '%' + f(x, d));
-  const M = (x, d = 2) => f(x / 1e6, d);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const BN = { 1: 'tekli', 2: 'ikili (twin)', 3: 'üçlü (triple)', 4: 'dörtlü (quad)', 5: 'beşli', 6: 'altılı' };
   const CN = { 1: 'tek devre', 2: 'çift devre' };
-  const ST = { ok: 'uygun', warn: 'uyarı', fail: 'uygun değil' };
+  const ST = { ok: 'uygun', info: 'bilgi', warn: 'uyarı', fail: 'uygun değil' };
   const stTag = (s) => `<span class="st ${s}">${ST[s]}</span>`;
   const tipAttr = (k) => (window.LINE_TIPS && window.LINE_TIPS[k] ? ` data-tip="${esc(window.LINE_TIPS[k])}" data-tipk="${k}"` : '');
   const wname = (w) => `${esc(w.name)} <span class="note">(${esc(w.std)})</span>`;
@@ -1313,9 +1289,19 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
   }
   const st0 = load();
   let p = st0 ? Object.assign(clone(E.DEF), st0.p) : clone(E.DEF);
+  function addVolts() {   // eski kayıtta olmayan gerilim seviyeleri (34,5 kV) eklenir
+    for (const v of E.DEF.volts) if (!p.volts.some((x) => x.Un === v.Un)) p.volts.push(clone(v));
+    p.volts.sort((x, y) => x.Un - y.Un);
+  }
+  addVolts();
+  // eski sürümden kalan ekonomi girdileri atılır
+  const dropOld = () => { ['price', 'years', 'disc', 'condPrice', 'towerPerT', 'dcFactor', 'bundleFactor'].forEach((k) => delete p[k]); p.volts.forEach((v) => { delete v.line; delete v.bay; }); };
+  dropOld();
   let ui = Object.assign({ tab: 'girdi', ex: { wid: idOf('ACSR Hawk', 'ASTM B232'), n: 1, Un: 154 }, sel: {}, open: {} }, st0 && st0.ui ? st0.ui : {});
   if (!ui.sel) ui.sel = {};
-  const save = () => { try { localStorage.setItem(LS, JSON.stringify({ p, ui: { tab: ui.tab, ex: ui.ex, sel: ui.sel } })); } catch (e) { /* yok */ } };
+  if (!ui.det) ui.det = {};
+  if (ui.tab === 'kule' || ui.tab === 'maliyet') ui.tab = 'tasarim';
+  const save = () => { try { localStorage.setItem(LS, JSON.stringify({ p, ui: { tab: ui.tab, ex: ui.ex, sel: ui.sel, det: ui.det } })); } catch (e) { /* yok */ } };
 
   let altKey = '', altCache = null;
   function alts() {
@@ -1343,21 +1329,33 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
   const wireSel = (id, sel) => `<div class="wsel"><input type="search" class="wq" data-for="${id}" placeholder="ara: hawk, 240…"><select id="${id}" data-w="${id}">${wireOptions(sel)}</select></div>`;
 
   // ---------- sekmeler ----------
-  const TABS = [['girdi', '1 · Girdiler'], ['anlat', '2 · Güç taşıma kapasitesi (anlatım)'], ['secenek', '3 · Gerilim seviyelerine göre seçenekler'], ['tasarim', '4 · Tasarımım (seçiminiz)'], ['opt', '5 · Optimizasyon']];
+  const TABS = [['girdi', '1 · Girdiler'], ['tasarim', '2 · Hat tasarımı'], ['opt', '3 · Teknik değerlendirme']];
+  const XTABS = [['secenek', 'Gerilim karşılaştırma'], ['anlat', 'Anlatım']];
+  const det = (key, title, html) => `<details class="det" data-det="${key}"${ui.det[key] ? ' open' : ''}><summary>${title}</summary><div class="detb">${html}</div></details>`;
+  const tr345 = (h) => h.replace(/34\.5 kV/g, '34,5 kV');
   function render() {
-    document.getElementById('tabs').innerHTML = TABS.map(([k, t]) => `<button data-tab="${k}" class="${ui.tab === k ? 'on' : ''}">${t}</button>`).join('');
+    const btn = (x) => ([k, t]) => `<button data-tab="${k}" class="${x}${ui.tab === k ? ' on' : ''}">${t}</button>`;
+    document.getElementById('tabs').innerHTML = TABS.map(btn('main')).join('') + '<span class="sp"></span><span class="lbl">ayrıntı:</span>' + XTABS.map(btn('sub')).join('');
     const v = document.getElementById('view');
-    v.innerHTML = { girdi: tabGirdi, anlat: tabAnlat, secenek: tabSecenek, tasarim: tabTasarim, opt: tabOpt }[ui.tab]();
+    const T = { girdi: tabGirdi, anlat: tabAnlat, secenek: tabSecenek, tasarim: tabTasarim, opt: tabOpt };
+    v.innerHTML = tr345((T[ui.tab] || tabGirdi)());
     chips();
+  }
+  function selChip() {
+    const sd = selDesign();
+    if (!sd) return '<span class="chip">tasarım seçilmedi (2. adım)</span>';
+    const r = E.evaluate(p, sd);
+    const state = r.fail ? 'uygun değil: ' + failed(r).map(shortWhy).join(', ') : 'teknik olarak uygun';
+    return `<span class="chip ${r.fail ? 'bad' : 'ok'}">seçiminiz: ${sd.V.Un} kV · ${CN[sd.nc]} · ${sd.n}× ${esc(sd.w.name)} → ${state}</span>`;
   }
   function chips() {
     const d = demand(), t = techPick();
     document.getElementById('chips').innerHTML =
       `<span class="chip">${f(p.P, 0)} MW · ${f(p.L, 0)} km · cosφ ${f(p.pf, 2)}${p.n1 ? ' · N-1' : ''}</span>` +
       `<span class="chip">${f(d.S, 1)} MVA</span>` +
-      `<span class="chip">Still ≈ ${f(E.still(d.Pd, p.L, 1), 0)} kV</span>` +
-      (selDesign() ? `<span class="chip" style="background:#F5851866">seçiminiz: ${ui.sel.Un} kV · ${CN[ui.sel.nc]} · ${ui.sel.n}× ${esc(W.get(ui.sel.wid).name)}</span>` : '<span class="chip">tasarım seçilmedi (4. sekme)</span>') +
-      (t ? `<span class="chip ok">teknik olarak yeterli en düşük gerilim: ${t.low.V.Un} kV</span>` : '<span class="chip bad">teknik olarak yeterli seçenek yok</span>');
+      selChip() +
+      (t ? `<span class="chip ok">teknik olarak yeterli en düşük gerilim: ${t.V.Un} kV</span>` : '<span class="chip bad">teknik olarak yeterli seçenek yok</span>');
+    const c = document.getElementById('chips'); c.innerHTML = tr345(c.innerHTML);
   }
 
   // ---------- 1 · Girdiler ----------
@@ -1370,20 +1368,22 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
   function tabGirdi() {
     const d = demand();
     const famList = [...groups.keys()].map((k) => { const [fam, std] = k.split(' – '); const key = fam + '|' + std; return `<label class="f chk" style="grid-column:auto"><input type="checkbox" data-fam="${esc(key)}"${p.fams.includes(key) ? ' checked' : ''}> ${esc(k)} <span class="note">(${groups.get(k).length})</span></label>`; }).join('');
-    return `
-    <div class="aim">Önce taşınacak gücü ve hattın uzunluğunu girin. Program her gerilim seviyesi (33 … 500 kV) için tek/çift devre ve tekli/ikili/üçlü/dörtlü demet seçeneklerini Hasçelik kataloğundaki iletkenlerle tarar; akım kapasitesi, gerilim düşümü, korona ve kayıpları hesaplar. Açıklamalar <b>2. sekmede</b>, gerilim karşılaştırması <b>3. sekmede</b>. <b>4. sekmede</b> enerji ihtiyacına göre gerilimi, devre sayısını, demeti ve iletkeni siz seçersiniz; <b>5. sekmede</b> optimizasyon bu seçimden başlar.</div>
-    <div class="igrid">
-      <div class="card"><h3><span class="no">1</span>Talep (yük)</h3><div class="fields">
-        ${fld('P', 'İletilecek güç (yükün çektiği aktif güç)', 'MW', { big: true, w2: true })}
+    const basic = `
+    <div class="card" style="max-width:760px"><h3><span class="no">1</span>Temel bilgiler</h3><div class="fields">
+        ${fld('P', 'İletilecek güç (yükün çektiği aktif güç)', 'MW', { big: true })}
+        ${fld('L', 'Hat uzunluğu', 'km', { big: true })}
         ${fld('pf', 'Güç faktörü cosφ', '', { step: 0.01 })}
-        ${fld('growth', 'Gelecek talep artış payı', '%')}
         ${fld('LF', 'Yıllık yük faktörü (ortalama / tepe)', '0–1', { step: 0.05 })}
+        ${fld('n1', 'N-1: çift devrede bir devre arızalanınca diğeri tüm yükü taşısın (tek devrede yalnız bilgi notu)', '', { chk: true })}
+        ${hint(`Görünür güç S = P / cosφ = ${f(d.S, 1)} MVA. Diğer ayarlar aşağıda “Gelişmiş ayarlar” altında; çoğu iş için değiştirmeniz gerekmez.`)}
+      </div><div class="btnrow"><button class="btn p" data-tab-go="tasarim">Devam: hat tasarımı →</button></div></div>`;
+    const advanced = `
+    <div class="igrid">
+      <div class="card"><h3>Talep ve şebeke</h3><div class="fields">
+        ${fld('growth', 'Gelecek talep artış payı', '%')}
         ${fld('f', 'Frekans', 'Hz', { opts: [50, 60] })}
-        ${fld('n1', 'N-1 güvenilirlik: bir devre arızalanınca diğer devre tüm yükü taşısın (tek devre seçenekleri bu durumda elenir)', '', { chk: true })}
-        ${hint(`Görünür güç S = P / cosφ = ${f(d.S, 1)} MVA. Çelik fabrikası gibi sürekli çalışan yüklerde yük faktörü 0,6–0,8; ark ocaklı tesislerde cosφ kompanzasyon öncesi 0,8–0,9 olabilir.`)}
       </div></div>
-      <div class="card"><h3><span class="no">2</span>Hat ve çevre</h3><div class="fields">
-        ${fld('L', 'Hat uzunluğu', 'km', { big: true, w2: true })}
+      <div class="card"><h3>Hat ve çevre</h3><div class="fields">
         ${fld('Tavg', 'Ortalama ortam sıcaklığı (kayıp hesabı)', '°C')}
         ${fld('Tmax', 'En yüksek ortam sıcaklığı (akım kapasitesi)', '°C')}
         ${fld('alt', 'Rakım', 'm')}
@@ -1396,7 +1396,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
         ${fld('TcE', 'İzin verilen iletken sıcaklığı – acil (N-1)', '°C')}
         ${hint('Akım kapasitesi en sıcak ortamda, düşük rüzgârda (0,6 m/s) ve tam güneşte hesaplanır (IEEE 738). Kayıplar ise ortalama sıcaklıkta hesaplanır.')}
       </div></div>
-      <div class="card"><h3><span class="no">3</span>Tasarım kriterleri</h3><div class="fields">
+      <div class="card"><h3>Tasarım kriterleri</h3><div class="fields">
         ${fld('dVmax', 'İzin verilen gerilim düşümü – normal', '%')}
         ${fld('dVmaxN1', 'İzin verilen gerilim düşümü – N-1', '%')}
         ${fld('trL', 'Transpozisyon: bu uzunluktan itibaren gerekli', 'km')}
@@ -1410,42 +1410,33 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
         ${fld('mFoul', 'Kötü havada başlangıç gradyanı katsayısı', '× m', { step: 0.05 })}
         ${hint('Korona sınırı aşılırsa seçenek elenir. Korona kaybı Peek formülüyle kaba tahmindir (iyi havada m, kötü havada m × katsayı).')}
       </div></div>
-      <div class="card"><h3><span class="no">4</span>Trafo kayıpları ve reaktif güç</h3><div class="fields">
+      <div class="card"><h3>Trafo kayıpları ve reaktif güç</h3><div class="fields">
         ${fld('trR', 'Alıcı uç (fabrika) indirici trafo kaybı', '%', { step: 0.1 })}
         ${fld('trS', 'Verici uç trafo kaybı (şebekeden aynı gerilimde alınıyorsa 0)', '%', { step: 0.1 })}
         ${fld('pfTarget', 'Hedef cosφ (kompanzasyon önerisi için)', '', { step: 0.01 })}
         ${hint('Büyük güç trafolarında tam yük kaybı tipik olarak %0,3–0,8’dir. Hat, yükün çektiği güce ek olarak bu kaybı da taşır.')}
       </div></div>
-      <div class="card"><h3><span class="no">5</span>Ekonomi (bilgi – optimizasyon adımında kullanılacak)</h3><div class="fields">
-        ${fld('price', 'Enerji fiyatı (kayıp maliyeti)', 'USD/MWh')}
-        ${fld('years', 'Değerlendirme süresi', 'yıl')}
-        ${fld('disc', 'İskonto oranı', '%')}
-        ${fld('condPrice', 'İletken fiyatı', 'USD/ton')}
-        ${fld('towerPerT', 'Ağır iletkenin direk/temel maliyetine etkisi (iletken tonu başına)', 'USD/t')}
-        ${fld('dcFactor', 'Çift devre hat maliyet katsayısı', '× tek devre', { step: 0.05 })}
-        ${fld('bundleFactor', 'Demette her ek alt-iletken için direk maliyet artışı', '× (oran)', { step: 0.01 })}
-        ${hint('Birim maliyetler aşağıdaki gerilim tablosunda. Bunlar karşılaştırma için kaba değerlerdir, kendi fiyatlarınızla değiştirin. Toplam = yatırım + kayıpların bugünkü değeri.')}
-      </div></div>
-      <div class="card"><h3><span class="no">6</span>İzolasyon</h3><div class="fields">
+      <div class="card"><h3>İzolasyon</h3><div class="fields">
         ${fld('creep', 'Özgül kaçak yolu (IEC 60815)', 'mm/kV', { opts: [16, 20, 25, 31] })}
         ${fld('discCreep', 'Bir disk izolatörün kaçak yolu', 'mm')}
         ${hint('16 hafif, 20 orta, 25 ağır, 31 çok ağır kirlilik. Disk sayısı = kaçak yolu × Um / disk kaçak yolu.')}
       </div></div>
     </div>
-    <div class="card"><h3><span class="no">7</span>Gerilim seviyeleri (düzenlenebilir)</h3>
-      <div class="note">Deq: fazlar arası eşdeğer (geometrik ortalama) açıklık – direk tipine göre değişir. Demetler: taramada denenecek alt-iletken sayıları (virgülle). Hat maliyeti: tek devre, iletken hariç (direk, temel, izolatör, montaj, ROW).</div>
-      <div class="scroll"><table class="ed"><thead><tr><th class="c">Tara</th><th class="r">Un kV</th><th class="r"${tipAttr('vUm')}>Um kV</th><th class="r"${tipAttr('vDeq')}>Deq m</th><th class="r"${tipAttr('vSp')}>Demet aralığı mm</th><th${tipAttr('vBundles')}>Demetler</th><th class="r"${tipAttr('vSpan')}>Tipik açıklık m</th><th class="r"${tipAttr('vLine')}>Hat USD/km</th><th class="r"${tipAttr('vBay')}>Fider USD (uç başına)</th></tr></thead><tbody>
+    <div class="card"><h3>Gerilim seviyeleri (düzenlenebilir)</h3>
+      <div class="note">Deq: fazlar arası eşdeğer (geometrik ortalama) açıklık – direk tipine göre değişir. Demetler: taramada denenecek alt-iletken sayıları (virgülle).</div>
+      <div class="scroll"><table class="ed"><thead><tr><th class="c">Tara</th><th class="r">Un kV</th><th class="r"${tipAttr('vUm')}>Um kV</th><th class="r"${tipAttr('vDeq')}>Deq m</th><th class="r"${tipAttr('vSp')}>Demet aralığı mm</th><th${tipAttr('vBundles')}>Demetler</th><th class="r"${tipAttr('vSpan')}>Tipik açıklık m</th></tr></thead><tbody>
       ${p.volts.map((v, i) => `<tr><td class="c"><input type="checkbox" data-v="${i}|use"${v.use ? ' checked' : ''} style="width:auto"></td><td class="r"><b>${v.Un}</b></td>
         <td><input type="number" data-v="${i}|Um" value="${v.Um}"></td><td><input type="number" step="0.1" data-v="${i}|deq" value="${v.deq}"></td><td><input type="number" data-v="${i}|sp" value="${v.sp}"></td>
-        <td><input data-v="${i}|bundles" value="${v.bundles.join(',')}"></td><td><input type="number" data-v="${i}|span" value="${v.span}"></td><td><input type="number" data-v="${i}|line" value="${v.line}"></td><td><input type="number" data-v="${i}|bay" value="${v.bay}"></td></tr>`).join('')}
+        <td><input data-v="${i}|bundles" value="${v.bundles.join(',')}"></td><td><input type="number" data-v="${i}|span" value="${v.span}"></td></tr>`).join('')}
       </tbody></table></div>
       <div class="btnrow"><button class="btn" data-act="voltReset">Gerilim tablosunu varsayılana döndür</button></div>
     </div>
-    <div class="card"><h3><span class="no">8</span>Taramada kullanılacak iletken aileleri (Hasçelik kataloğu)</h3>
+    <div class="card"><h3>Taramada kullanılacak iletken aileleri (Hasçelik kataloğu)</h3>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2px 12px">${famList}</div>
       <div class="fields" style="margin-top:6px">${fld('noSingleSteel', 'Özel ACSR’leri taramaya alma: 120 mm² üstünde tek çelik telli (x/1, mekanik olarak zayıf) ve çelik/alüminyum oranı 0,3’ten büyük olanlar (uzun açıklık/nehir geçişi tipi)', '', { chk: true })}</div>
       <div class="note">Katalogda ${CAT.length} faz iletkeni var (DC direnç 20 °C katalogdan). Çok aile seçmek taramayı yavaşlatır; varsayılan ASTM B232 ve DIN 48204 ACSR.</div>
     </div>`;
+    return basic + det('adv', 'Gelişmiş ayarlar (sıcaklık, tasarım kriterleri, izolasyon, gerilim tablosu, iletken aileleri)', advanced);
   }
 
   // ---------- şekiller ----------
@@ -1604,7 +1595,7 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
       <table style="max-width:760px"><thead><tr><th>${V.Un} kV, ${n}× ${esc(w.name)}, ${f(d.Pl, 1)} MW</th><th class="r">Devre akımı A</th><th class="r">İletken sıcaklığı °C</th><th class="r">Toplam kayıp MW</th><th class="r">Kayıp %</th><th class="r">ΔU %</th></tr></thead><tbody>
       <tr><td>Tek devre</td><td class="r">${f(r1.Imax, 0)}${over1 ? ' <span class="st fail">kapasite aşıldı</span>' : ''}</td><td class="r">${f(r1.Tc, 0)}</td><td class="r">${f(r1.loss, 3)}</td><td class="r">${pc((r1.loss / d.Pl) * 100, 2)}</td><td class="r">${f(r1.dV, 2)}</td></tr>
       <tr><td>Çift devre (yük ikiye bölünmüş)</td><td class="r">${f(r2.Imax, 0)}${over2 ? ' <span class="st fail">kapasite aşıldı</span>' : ''}</td><td class="r">${f(r2.Tc, 0)}</td><td class="r">${f(2 * r2.loss, 3)}</td><td class="r">${pc(((2 * r2.loss) / d.Pl) * 100, 2)}</td><td class="r">${f(r2.dV, 2)}</td></tr></tbody></table>
-      <p>Asıl fayda güvenilirliktir: bir devre arızada ya da bakımdayken diğeri enerjiyi taşır (<b>N-1</b>). Çelik fabrikası gibi kesintinin çok pahalı olduğu yüklerde genellikle çift devre istenir. N-1’de tek devre tüm yükü acil durum sıcaklığında (${p.TcE} °C) taşıyabilmelidir.</p>
+      <p>Asıl fayda güvenilirliktir: bir devre arızada ya da bakımdayken diğeri enerjiyi taşır (<b>N-1</b>). Çelik fabrikası gibi kesintiye dayanamayan yüklerde genellikle çift devre istenir. N-1’de tek devre tüm yükü acil durum sıcaklığında (${p.TcE} °C) taşıyabilmelidir.</p>
       <p class="note">Kayıplar ortalama ortam sıcaklığında (${p.Tavg} °C) hesaplanmıştır; iletken sıcaklığı akıma göre ısı dengesinden bulunur, direnç o sıcaklıkta alınır.</p></div></div>`;
 
     // 6. gerilim seviyelerine göre bu iletken
@@ -1628,7 +1619,7 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
       <p>Direkte üç fazın konumu eşit değildir: örneğin ortadaki faz diğer ikisine daha yakındır. Bu yüzden her fazın reaktansı ve kapasitesi biraz farklı olur; uzun hatta uçtaki üç faz gerilimi <b>dengesizleşir</b>. Dengesizlik motor ve generatörlerde ek ısınma yapar, korumayı etkiler.</p>
       <p>Çözüm: fazlar hattın yaklaşık <b>1/3 ve 2/3</b> noktalarında yer değiştirir; her faz her konumda eşit uzunlukta kalır. Çok uzun hatta bu çevrim birden fazla yapılır.</p>
       <p>Programın ilkesi: hat <b>${f(p.trL, 0)} km ve üzeriyse</b> ya da çaprazlanmamış hatta tahmini dengesizlik <b>%${f(p.trU, 1)}</b>’i aşıyorsa transpozisyon <b>gerekli</b> denir; bu sınırların yarısından itibaren <b>değerlendirin</b> denir. Dengesizlik akım × uzunlukla artar, gerilim yükseldikçe oranca küçülür.</p></div>
-      <div class="note">Bu talep (${f(d.Pl, 1)} MW), ${f(p.L, 0)} km, <b>tek devre</b> için (o gerilimin gücü taşıyıp taşıyamadığına 3. sekmeden bakın; çift devrede akım ve dengesizlik yaklaşık yarıya iner):</div>
+      <div class="note">Bu talep (${f(d.Pl, 1)} MW), ${f(p.L, 0)} km, <b>tek devre</b> için (o gerilimin gücü taşıyıp taşıyamadığına “Gerilim karşılaştırma” sekmesinden bakın; çift devrede akım ve dengesizlik yaklaşık yarıya iner):</div>
       <table style="max-width:640px"><thead><tr><th>Gerilim</th><th class="r">Akım A</th><th class="r">Dengesizlik</th><th class="r">%${f(p.trU, 1)}’e ulaşan uzunluk km</th><th>Transpozisyon</th></tr></thead><tbody>${rows7}</tbody></table></div>`;
 
     return ctl + s1 + s2 + s3 + s4 + s5 + s6 + s7;
@@ -1677,22 +1668,41 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
       <div class="txt"><ul><li>Noktalar yaklaşıktır; uygun arazideki en yakın gergi (transpozisyon) direğine alınır.</li>
       <li>Bu düzende hat sonunda faz sırası dönmüş olur; şalt girişinde bir yer değiştirme daha yapılarak sıra eski hâline getirilir.</li>
       ${r.d.nc > 1 ? '<li>Çift devrede her iki devre de çaprazlanır; iki devrenin faz sırası, karşılıklı etkiyi azaltacak biçimde birlikte seçilir.</li>' : ''}
-      <li>Transpozisyon direğinin ek maliyeti ve faz açıklığı kontrolü bu programda hesaplanmaz.</li></ul></div>` : ''}
+      <li>Transpozisyon direğinin faz açıklığı kontrolü bu programda hesaplanmaz.</li></ul></div>` : ''}
       <div class="note">Tahmin, üç fazı aynı doğru üzerinde (yatay ya da düşey) olan direk içindir; üçgen dizilişte dengesizlik daha küçüktür. Kapasite dengesizliği ve iki devrenin karşılıklı etkisi hesaba katılmaz. Kesin karar şebeke işletmecisinin kuralı ve yük akışı etüdüyle verilir. Hattın R, X, B değerleri çaprazlanmış hat kabulüyle hesaplanır.</div></div>`;
   }
 
   // ---------- 3 · Seçenekler ----------
-  function failTxt(r) {
-    return r.checks.filter((c) => c.st === 'fail').map((c) => {
-      if (c.key === 'n1') return 'N-1 için tek devre yetmez';
-      if (c.key === 'termal') return `akım kapasitesi aşılıyor (%${f(c.val, 1)})`;
-      if (c.key === 'n1termal') return `N-1’de akım kapasitesi aşılıyor (%${f(c.val, 1)})`;
-      if (c.key === 'dv') return `gerilim düşümü %${f(c.val, 1)} > %${f(c.lim, 0)}`;
-      if (c.key === 'n1dv') return `N-1’de gerilim düşümü %${f(c.val, 1)} > %${f(c.lim, 0)}`;
-      if (c.key === 'korona') return `korona (Emax/E0 = ${f(c.val, 2)})`;
-      return c.txt;
-    }).join(', ');
+  // uygun olmama nedenleri: ayrıntılı cümle, kısa özet ve ne yapılabileceği
+  const failed = (r) => r.checks.filter((c) => c.st === 'fail');
+  const noBackup = (r) => r.checks.some((c) => c.key === 'n1' && c.st === 'info');
+  function whyTxt(c) {
+    if (c.key === 'termal') return `akım kapasitesi aşılıyor: iletken yükü %${f(c.val, 1)} (en fazla %100)`;
+    if (c.key === 'n1termal') return `N-1’de (tek devre kalınca) akım kapasitesi aşılıyor: %${f(c.val, 1)} (en fazla %100)`;
+    if (c.key === 'dv') return `gerilim düşümü %${f(c.val, 1)} (en fazla %${f(c.lim, 1)})`;
+    if (c.key === 'n1dv') return `N-1’de (tek devre kalınca) gerilim düşümü %${f(c.val, 1)} (en fazla %${f(c.lim, 1)})`;
+    if (c.key === 'korona') return `korona: Emax/E0 = ${f(c.val, 2)} (en fazla ${f(c.lim, 2)})`;
+    if (c.key === 'kayip') return `tepe yükte hat kaybı %${f(c.val, 1)} (en fazla %${f(c.lim, 1)})`;
+    return c.txt;
   }
+  function shortWhy(c) {
+    if (c.key === 'termal') return `akım %${f(c.val, 0)}`;
+    if (c.key === 'n1termal') return `N-1 akım %${f(c.val, 0)}`;
+    if (c.key === 'dv') return `gerilim düşümü %${f(c.val, 1)} > %${f(c.lim, 0)}`;
+    if (c.key === 'n1dv') return `N-1 gerilim düşümü %${f(c.val, 1)} > %${f(c.lim, 0)}`;
+    if (c.key === 'korona') return `korona ${f(c.val, 2)} > ${f(c.lim, 2)}`;
+    if (c.key === 'kayip') return `hat kaybı %${f(c.val, 1)} > %${f(c.lim, 1)}`;
+    return c.txt;
+  }
+  function fixTxt(c, d) {
+    const two = d.nc === 1 ? ' ya da çift devre' : '';
+    if (c.key === 'termal' || c.key === 'n1termal') return `daha kalın iletken, daha fazla demet${two}`;
+    if (c.key === 'dv' || c.key === 'n1dv') return `daha yüksek gerilim, daha kalın iletken${two}`;
+    if (c.key === 'korona') return 'daha büyük çaplı iletken, demet';
+    if (c.key === 'kayip') return `daha yüksek gerilim, daha kalın iletken${two}`;
+    return '';
+  }
+  function failTxt(r) { return failed(r).map(whyTxt).join(', '); }
   const govTxt = (r) => (r && r.gov ? `${r.gov.name} (sınırın %${f(r.gov.u * 100, 0)}’i)` : '–');
   const ldN1 = (r) => (r.n1 ? (r.n1.Imax / r.IcapE) * 100 : null);
   function altRow(a, main) {
@@ -1708,45 +1718,38 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
       <td class="r">${f(r.hot.dV, 2)}</td><td class="r">${r.n1 ? f(r.n1.dV, 2) : '–'}</td><td class="r">${f(r.cor.ratio, 2)}</td>
       <td class="r">${pc(r.lossLinePct, 2)}<div class="note">${f(r.Ploss, 2)} MW</div></td><td class="r"><b>${pc(r.lossAvgPct, 2)}</b><div class="note">${f(r.E, 0)} MWh/yıl</div></td>
       <td${tipAttr('tr')}>${trTag(r.tr)}<div class="note">%${f(r.tr.u, 2)}</div></td>
-      <td>${ok ? stTag('ok') + warn : `<span class="st fail">uygun değil</span><div class="note">${failTxt(r)}</div>`}</td>
+      <td>${ok ? stTag('ok') + warn + (noBackup(r) ? '<div class="note">arıza/bakımda enerji kesilir</div>' : '') : `<span class="st fail">uygun değil</span><div class="note">${failTxt(r)}</div>`}</td>
       <td class="c">${main ? `<button class="btn" data-exp="${a.V.Un}" title="bu gerilimdeki tüm devre/demet kombinasyonları">${ui.open[a.V.Un] ? '▾' : '▸'}</button>` : ''}</td></tr>`;
   }
   function sentence(a) {
     const r = a.small || a.near; if (!r) return '';
     const w = r.d.w;
-    if (a.small) return `<li><b>${a.V.Un} kV olursa:</b> ${CN[a.nc]}, faz başına ${a.n}× (${BN[a.n]}) <b>${esc(w.name)}</b> (Al ${f(w.Aal, 0)} mm², Ø ${f(w.D, 1)} mm). Belirleyici: ${govTxt(r)}. Ortalama kayıp <b>${pc(r.lossAvgPct, 2)}</b> (tepe yükte ${pc(r.lossLinePct, 2)} = ${f(r.Ploss, 2)} MW), gerilim düşümü %${f(r.hot.dV, 1)}${r.n1 ? ` (N-1’de %${f(r.n1.dV, 1)})` : ''}. Transpozisyon: <b>${TRN[r.tr.st]}</b>${r.tr.st === 'gerekmez' ? '' : ` (${r.tr.points.length} noktada, km ${trKm(r.tr)})`}.</li>`;
+    if (a.small) return `<li><b>${a.V.Un} kV olursa:</b> ${CN[a.nc]}, faz başına ${a.n}× (${BN[a.n]}) <b>${esc(w.name)}</b> (Al ${f(w.Aal, 0)} mm², Ø ${f(w.D, 1)} mm). Belirleyici: ${govTxt(r)}. Ortalama kayıp <b>${pc(r.lossAvgPct, 2)}</b> (tepe yükte ${pc(r.lossLinePct, 2)} = ${f(r.Ploss, 2)} MW), gerilim düşümü %${f(r.hot.dV, 1)}${r.n1 ? ` (N-1’de %${f(r.n1.dV, 1)})` : ''}. Transpozisyon: <b>${TRN[r.tr.st]}</b>${r.tr.st === 'gerekmez' ? '' : ` (${r.tr.points.length} noktada, km ${trKm(r.tr)})`}.${noBackup(r) ? ' Tek devre: arıza veya bakımda enerji kesilir.' : ''}</li>`;
     return `<li><b>${a.V.Un} kV olursa:</b> <span class="st fail">teknik olarak yetersiz</span> – katalogdaki en uygun deneme ${CN[a.nc]}, ${a.n}× ${esc(w.name)} bile: ${failTxt(r)}.</li>`;
   }
-  // teknik olarak yeterli seçenekler (gerilim sırasıyla) ve Still tahminine en yakın olanı
-  function techPick() {
-    const BV = E.byVoltage(alts()).filter((a) => a.small);
-    if (!BV.length) return null;
-    const st = E.still(demand().Pd, p.L, 1);
-    let b = BV[0]; for (const a of BV) if (Math.abs(a.V.Un - st) < Math.abs(b.V.Un - st)) b = a;
-    return { low: BV[0], still: b };
-  }
+  // teknik olarak yeterli en düşük gerilimdeki en sade düzen
+  const techPick = () => E.byVoltage(alts()).find((a) => a.small) || null;
   function tabSecenek() {
     const d = demand(), A = alts(), BV = E.byVoltage(A), tp = techPick();
-    const still = E.still(d.Pd, p.L, 1);
     const head = `<tr><th>Gerilim</th><th>Devre</th><th>Demet</th><th>Teknik olarak yeterli en küçük iletken</th><th class="r">Al mm²</th><th${tipAttr('kGov')}>Belirleyici kriter</th><th class="r">Akım/devre A</th><th class="r"${tipAttr('kLoad')}>Isıl yüklenme %</th><th class="r"${tipAttr('n1termal')}>N-1 yüklenme %</th><th class="r"${tipAttr('kDv')}>ΔU %</th><th class="r"${tipAttr('n1dv')}>N-1 ΔU %</th><th class="r"${tipAttr('korona')}>Korona Emax/E0</th><th class="r"${tipAttr('kLossPeak')}>Tepe kayıp</th><th class="r"${tipAttr('kLossAvg')}>Ortalama kayıp</th><th${tipAttr('tr')}>Transpozisyon</th><th>Durum</th><th></th></tr>`;
     let body = '';
     for (const a of BV) {
       body += altRow(a, true);
       if (ui.open[a.V.Un]) for (const x of A.filter((x) => x.V.Un === a.V.Un && !(x.nc === a.nc && x.n === a.n))) body += altRow(x, false);
     }
-    const crit = `akım kapasitesi (${p.Tmax} °C ortam, ${p.Tc} °C iletken${p.n1 ? `; N-1’de ${p.TcE} °C` : ''}), gerilim düşümü ≤ %${f(p.dVmax, 0)}${p.n1 ? ` (N-1’de ≤ %${f(p.dVmaxN1, 0)})` : ''}, korona Emax/E0 ≤ ${f(p.coronaLim, 2)}${p.lossHard ? `, tepe yükte hat kaybı ≤ %${f(p.lossMax, 1)}` : ''}`;
+    const crit = `akım kapasitesi (${p.Tmax} °C ortam, ${p.Tc} °C iletken${p.n1 ? `; çift devrede N-1 için ${p.TcE} °C` : ''}), gerilim düşümü ≤ %${f(p.dVmax, 0)}${p.n1 ? ` (N-1’de ≤ %${f(p.dVmaxN1, 0)})` : ''}, korona Emax/E0 ≤ ${f(p.coronaLim, 2)}${p.lossHard ? `, tepe yükte hat kaybı ≤ %${f(p.lossMax, 1)}` : ''}`;
     return `
-    <div class="aim">Talep <b>${f(d.Pd, 1)} MW</b> (cosφ ${f(p.pf, 2)} → ${f(d.S, 1)} MVA), hat alıcı ucunda trafo kaybıyla <b>${f(d.Pl, 2)} MW</b>, uzunluk <b>${f(p.L, 0)} km</b>, N-1 ${p.n1 ? '<b>isteniyor</b> (tek devreler elenir)' : 'istenmiyor'}.<br>
+    <div class="aim">Talep <b>${f(d.Pd, 1)} MW</b> (cosφ ${f(p.pf, 2)} → ${f(d.S, 1)} MVA), hat alıcı ucunda trafo kaybıyla <b>${f(d.Pl, 2)} MW</b>, uzunluk <b>${f(p.L, 0)} km</b>, N-1 ${p.n1 ? '<b>açık</b> (çift devrede kontrol edilir; tek devre elenmez, not düşülür)' : 'kapalı'}.<br>
       Seçim <b>teknik yeterliliğe</b> göre yapılır: her gerilimde şu kriterlerin hepsini sağlayan <b>en sade düzen</b> (önce en az devre, sonra en az demet, sonra en küçük kesit) – ${crit}.</div>
     <div class="card"><h3>Her gerilim seviyesi için teknik olarak yeterli çözüm</h3>
       <ul class="txt">${BV.map(sentence).join('')}</ul>
-      ${tp ? `<div class="res ok">Teknik olarak yeterli en düşük gerilim: <b>${tp.low.V.Un} kV</b>. Still formülüne göre ekonomik gerilim ön tahmini ≈ ${f(still, 0)} kV (V = 5,5·√(L/1,6 + P<sub>kW</sub>/100)) → en yakın seviye ${tp.still.V.Un} kV. Ekonomik optimizasyon sonraki adımda.</div>` : '<div class="res bad">Hiçbir gerilimde teknik olarak yeterli seçenek yok – kriterleri veya gerilim/demet seçeneklerini gözden geçirin.</div>'}
+      ${tp ? `<div class="res ok">Teknik olarak yeterli en düşük gerilim: <b>${tp.V.Un} kV</b> (${CN[tp.nc]}, ${tp.n}× ${esc(tp.small.d.w.name)}). Daha yüksek gerilimde kayıp ve gerilim düşümü azalır; yalnız elektriksel yeterlilik açısından bu seviye alt sınırdır.</div>` : '<div class="res bad">Hiçbir gerilimde teknik olarak yeterli seçenek yok – kriterleri veya gerilim/demet seçeneklerini gözden geçirin.</div>'}
     </div>
     <div class="card"><h3>Karşılaştırma tablosu</h3>
-      <div class="note">Her gerilim için tek satır. <b>Belirleyici kriter</b>: sınırına en çok yaklaşan kontrol; iletkeni bu kriter büyütür. Altındaki not, bir küçük iletkenin neden yetmediğini gösterir. ▸ ile o gerilimdeki diğer devre/demet kombinasyonları açılır. Bir satıra tıklayınca 4. sekmede ayrıntısı açılır.
+      <div class="note">Her gerilim için tek satır. <b>Belirleyici kriter</b>: sınırına en çok yaklaşan kontrol; iletkeni bu kriter büyütür. Altındaki not, bir küçük iletkenin neden yetmediğini gösterir. ▸ ile o gerilimdeki diğer devre/demet kombinasyonları açılır. Bir satıra tıklayınca “Hat tasarımı” adımında ayrıntısı açılır.
       <b>Tepe kayıp</b>: tepe yükte hat kaybı / hatta giren güç. <b>Ortalama kayıp</b>: yıllık kaybedilen enerji / hatta giren yıllık enerji (yük faktörü ${f(p.LF, 2)}, kayıp faktörü 0,3·YF + 0,7·YF² = ${f(0.3 * p.LF + 0.7 * p.LF * p.LF, 3)}; korona kaybı yükten bağımsızdır).</div>
       <div class="scroll"><table>${head}${body}</table></div>
-      <div class="note">Akım ve gerilim düşümü en yüksek ortam sıcaklığında (${p.Tmax} °C) hesaplanmıştır, kayıplar ortalama sıcaklıkta (${p.Tavg} °C). “En küçük yeterli iletken” teknik alt sınırdır; gerçek seçimde kayıp maliyeti, mekanik dayanım (sehim, direk yükleri) ve standart iletken tercihi bir üst iletkeni gerektirebilir. Mekanik kontrol için sehim–gerilme aracı kullanılmalıdır.</div>
+      <div class="note">Akım ve gerilim düşümü en yüksek ortam sıcaklığında (${p.Tmax} °C) hesaplanmıştır, kayıplar ortalama sıcaklıkta (${p.Tavg} °C). “En küçük yeterli iletken” teknik alt sınırdır; gerçek seçimde istenen kayıp ve kapasite payı, mekanik dayanım (sehim, direk yükleri) ve standart iletken tercihi bir üst iletkeni gerektirebilir. Mekanik kontrol için sehim–gerilme aracı kullanılmalıdır.</div>
     </div>`;
   }
 
@@ -1770,7 +1773,7 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
     // 2 devre
     const s2 = `<div class="step${done('nc')}"><div class="sn">2</div><div class="sb"><div class="st1"${tipAttr('selNc')}>Devre sayısı</div>
       <div class="opts">${b('nc', 1, 'Tek devre', V ? f(Ilin(V.Un, 1), 0) + ' A / devre' : '')}${b('nc', 2, 'Çift devre', V ? f(Ilin(V.Un, 2), 0) + ' A / devre' : '')}</div>
-      ${p.n1 ? `<div class="note">N-1 açık (1. sekme): tek devre seçerseniz “N-1 sağlanmaz” uyarısı alırsınız; çift devrede bir devre tüm yükü (${V ? f(Ilin(V.Un, 1), 0) + ' A' : '…'}) taşıyabilmelidir.</div>` : ''}</div></div>`;
+      ${p.n1 ? `<div class="note">N-1 açık (Girdiler): çift devrede bir devre tüm yükü (${V ? f(Ilin(V.Un, 1), 0) + ' A' : '…'}) taşıyabilmelidir. Tek devre de seçilebilir; yalnız arıza ve bakımda enerjinin kesileceği not edilir.</div>` : ''}</div></div>`;
     // 3 demet
     const Ic = V && s.nc ? Ilin(V.Un, s.nc) : null, IcN1 = V && s.nc > 1 && p.n1 ? Ilin(V.Un, 1) : null;
     const s3 = `<div class="step${done('n')}"><div class="sn">3</div><div class="sb"><div class="st1"${tipAttr('selN')}>Demet (faz başına alt-iletken sayısı)</div>
@@ -1797,7 +1800,7 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
     return `<div class="card selcard"><h3>Tasarımınızı seçin</h3>
       <div class="note" style="margin-bottom:6px">Enerji ihtiyacına göre dört seçimi de siz yapın; program yalnız kontrol eder ve öneri gösterir. ${d ? '' : `<b>Eksik: ${missing.join(', ')}.</b>`}</div>
       ${s1}${s2}${s3}${s4}${adv}
-      ${d ? `<div class="btnrow"><button class="btn p" data-act="goOpt">Seçimim tamam → 5 · Optimizasyon</button><button class="btn" data-act="selClear">seçimi temizle</button></div>` : ''}</div>`;
+      ${d ? `<div class="btnrow"><button class="btn" data-act="goOpt">bu seçimi değerlendir</button><button class="btn" data-act="selClear">seçimi temizle</button></div>` : ''}</div>`;
   }
   function tabTasarim() {
     const card = selCard(), d = selDesign();
@@ -1817,15 +1820,17 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
     cap.firm = d.nc > 1 ? g1[1] : 0; cap.govE = g1[0];
     const kp = (t, v, cls, k) => `<div class="kpi ${cls || ''}"${k ? tipAttr(k) : ''}><span>${t}</span><b>${v}</b></div>`;
     const ck = (k) => r.checks.find((c) => c.key === k);
-    const kpis = `<div class="kpis">
-      ${kp('Durum', r.fail ? 'uygun değil' : r.warnN ? 'uygun (uyarılı)' : 'uygun', r.fail ? 'bad' : r.warnN ? 'warn' : 'ok')}
-      ${kp('Güç taşıma kapasitesi', `${f(cap.tot, 0)} MW${d.nc > 1 ? ` · N-1 ${f(cap.firm, 0)} MW` : ''}`, cap.tot >= r.Pl && (!p.n1 || cap.firm >= r.Pl) ? 'ok' : 'bad', 'kCap')}
-      ${kp('Akım / devre – yüklenme', `${f(r.hot.Imax, 0)} A · %${f(r.loading, 0)}`, ck('termal').st, 'kLoad')}
+    const verdict = r.fail
+      ? `<div class="res bad">Bu seçim teknik olarak <b>uygun değil</b>. Nedeni:<ul class="why">${failed(r).map((c) => `<li>${whyTxt(c)} <span>→ çözüm: ${fixTxt(c, d)}</span></li>`).join('')}</ul></div>`
+      : `<div class="res ok">Bu seçim teknik olarak <b>uygun</b>${r.warnN ? ` (uyarı: ${r.checks.filter((c) => c.st === 'warn').map((c) => c.txt).join('; ')})` : ''}.</div>`;
+    const backup = noBackup(r) ? '<div class="res info">Not: tek devre olduğu için arıza veya bakım sırasında enerji kesilir. Bu, teknik uygunluğu etkilemez.</div>' : '';
+    const kpis = `${verdict}${backup}${r.warn.map((x) => `<div class="res warn">${x}</div>`).join('')}<div class="kpis">
+      ${kp('Güç taşıma kapasitesi', `${f(cap.tot, 0)} MW${d.nc > 1 ? ` · N-1 ${f(cap.firm, 0)} MW` : ''}`, cap.tot >= r.Pl && (!p.n1 || d.nc === 1 || cap.firm >= r.Pl) ? 'ok' : 'bad', 'kCap')}
       ${kp('Gerilim düşümü', pc(r.hot.dV, 2), ck('dv').st, 'kDv')}
       ${kp('Tepe yükte hat kaybı', `${f(r.Ploss, 2)} MW · ${pc(r.lossLinePct, 2)}`, ck('kayip').st, 'kLossPeak')}
       ${kp('Ortalama (yıllık enerji) kaybı', `${pc(r.lossAvgPct, 2)} · ${f(r.E, 0)} MWh`, '', 'kLossAvg')}
-      ${kp('Belirleyici kriter', r.gov ? `${r.gov.name} · %${f(r.gov.u * 100, 0)}` : '–', r.fail ? 'bad' : '', 'kGov')}
-      ${kp('Transpozisyon', `${TRN[r.tr.st]} · %${f(r.tr.u, 2)}`, r.tr.st === 'gerekmez' ? 'ok' : 'warn', 'tr')}</div>`;
+      ${kp('Transpozisyon', `${TRN[r.tr.st]} · %${f(r.tr.u, 2)}`, r.tr.st === 'gerekmez' ? 'ok' : 'warn', 'tr')}</div>
+      <div class="btnrow" style="margin:0 0 12px"><button class="btn p" data-tab-go="opt">Devam: teknik değerlendirme →</button></div>`;
     const capRow = (t, v, k, b) => `<tr${k ? tipAttr(k) : ''}${b ? ' class="tot"' : ''}><td>${t}</td><td class="r">${v}</td></tr>`;
     const capCard = `<div class="card"><h3${tipAttr('kCap')}>Güç taşıma kapasitesi – ${U} kV · ${CN[d.nc]} · ${d.n}× ${esc(w.name)}</h3><div class="grid2"><div><table><tbody>
       ${capRow(`Bir alt-iletkenin akım kapasitesi I₁ (${p.Tmax} °C ortam, ${p.Tc} °C iletken)`, `${f(r.amp.I, 0)} A`, 'Tc')}
@@ -1835,7 +1840,7 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
       ${capRow(`Gerilim düşümü sınırı (ΔU ≤ %${f(p.dVmax, 0)}, ${f(p.L, 0)} km): ${f(cap.dvC, 1)} MW/devre × ${d.nc}`, `${f(cap.dvC * d.nc, 1)} MW`, 'dv')}
       ${isFinite(r.stc) ? capRow(`Kararlılık sınırı (St. Clair ${f(r.stc, 2)} × SIL ${f(r.SIL, 1)} MW) × ${d.nc}`, `${f(cap.stC * d.nc, 1)} MW`, 'stclair') : capRow('Kararlılık sınırı (St. Clair)', '80 km altında uygulanmaz', 'stclair')}
       ${capRow(`<b>Taşınabilir toplam güç</b> (en küçüğü – belirleyici: ${cap.gov})`, `<b>${f(cap.tot, 1)} MW</b>`, 'kCap', true)}
-      ${d.nc > 1 ? capRow(`N-1 garanti güç: tek devre, ${p.TcE} °C, ΔU ≤ %${f(p.dVmaxN1, 0)} (belirleyici: ${cap.govE})`, `<b>${f(cap.firm, 1)} MW</b>`, 'n1', true) : capRow('N-1 garanti güç (tek devre: arızada enerji kesilir)', '0 MW', 'n1', true)}
+      ${d.nc > 1 ? capRow(`N-1 garanti güç: tek devre, ${p.TcE} °C, ΔU ≤ %${f(p.dVmaxN1, 0)} (belirleyici: ${cap.govE})`, `<b>${f(cap.firm, 1)} MW</b>`, 'n1', true) : capRow('Yedek devre yok: arıza veya bakımda enerji kesilir', '–', 'n1', true)}
       </tbody></table></div><div>
       <div class="kpis" style="margin:0 0 8px">
         <div class="kpi ${cap.tot >= r.Pl ? 'ok' : 'bad'}"><span>Talep (hat alıcı ucu)</span><b>${f(r.Pl, 1)} MW</b></div>
@@ -1844,7 +1849,7 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
       <div class="txt"><p>Bu yapı normal işletmede talebin <b>${f(cap.tot / r.Pl, 2)} katını</b> taşır; yedek <b>${f(cap.tot - r.Pl, 1)} MW</b>.${d.nc > 1 ? ` Bir devre devre dışıyken garanti edilen güç ${f(cap.firm, 1)} MW (${cap.firm >= r.Pl ? 'talebi karşılar' : '<b>talebi karşılamaz</b>'}).` : ''}</p>
       <p class="note">Güçler hattın alıcı ucundaki aktif güçtür (cosφ ${f(p.pf, 2)}). Kompanzasyonla cosφ yükselirse aynı akımla daha fazla MW taşınır. Gerilim düşümü sınırı R ve X’i ${p.Tc} °C iletken sıcaklığında alır.</p></div></div></div></div>`;
     const checks = `<table><thead><tr><th>Kontrol</th><th class="r">Değer</th><th class="r">Sınır</th><th>Sonuç</th></tr></thead><tbody>${r.checks.map((c) => `<tr${tipAttr(c.key)}><td>${c.txt}</td><td class="r">${c.val == null ? '–' : f(c.val, 2)}</td><td class="r">${c.lim == null ? '–' : f(c.lim, 2)}</td><td>${stTag(c.st)}</td></tr>`).join('')}</tbody></table>
-      ${r.warn.map((x) => `<div class="res warn">${x}</div>`).join('')}`;
+`;
     const tmpl = `<table><tbody>
       <tr><td>Hat</td><td><b>${d.V.Un} kV, ${CN[d.nc]}, ${f(p.L, 1)} km, AC ${p.f} Hz</b></td></tr>
       <tr><td>Faz iletkeni</td><td><b>${d.n}× ${esc(w.name)}</b> (${esc(w.fam)}, ${esc(w.std)}, katalog s.${w.p})</td></tr>
@@ -1887,8 +1892,7 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
       <tr><td>Yıllık hat kayıp enerjisi</td><td class="r">${f(r.E, 0)} MWh</td></tr>
       <tr><td><b>Ortalama hat kaybı (yıllık enerji)</b></td><td class="r"><b>${pc(r.lossAvgPct, 2)}</b></td></tr>
       <tr><td>Ortalama toplam kayıp (hat + trafolar)</td><td class="r">${pc(r.lossAvgTotPct, 2)}</td></tr>
-      <tr><td>Yıllık kayıp maliyeti (${f(p.price, 0)} USD/MWh)</td><td class="r">${f(r.lossCostY / 1000, 0)} bin USD</td></tr>
-      <tr><td>${p.years} yıl, %${p.disc} iskonto – bugünkü değer</td><td class="r">${M(r.lossPV)} M USD</td></tr></tbody></table>`;
+      </tbody></table>`;
     const th = `<table><tbody>
       <tr><td>Alt-iletken akım kapasitesi (${p.Tmax} °C ortam, ${p.Tc} °C iletken)</td><td class="r">${f(r.amp.I, 0)} A</td></tr>
       <tr><td>Devre kapasitesi (× ${d.n})</td><td class="r">${f(r.Icap, 0)} A · ${f((Math.sqrt(3) * d.V.Un * r.Icap) / 1000, 0)} MVA</td></tr>
@@ -1897,26 +1901,17 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
       ${w.Ik ? `<tr><td>Katalog akım kapasitesi (koşul belirtilmemiş)</td><td class="r">${w.Ik} A</td></tr>` : ''}
       <tr><td>Korona: Emax (Um/√3) / E0</td><td class="r">${f(r.cor.Emax, 2)} / ${f(r.cor.E0, 2)} kV/cm = ${f(r.cor.ratio, 2)}</td></tr>
       <tr><td>Hava yoğunluğu katsayısı δ (${f(p.alt, 0)} m, ${p.Tavg} °C)</td><td class="r">${f(r.cor.delta, 3)}</td></tr></tbody></table>`;
-    const cost = `<table><tbody>
-      <tr><td>Hat (direk, temel, izolatör, montaj) ${f(d.V.line, 0)} USD/km${d.nc > 1 ? ' × ' + f(p.dcFactor, 2) : ''}${d.n > 1 ? ' × ' + f(1 + p.bundleFactor * (d.n - 1), 2) : ''}</td><td class="r">${M(r.capLine - r.capTowerExtra)} M USD</td></tr>
-      <tr><td>Ağır iletken nedeniyle direk/temel artışı ${f(r.condT, 1)} t × ${f(p.towerPerT, 0)} USD/t</td><td class="r">${M(r.capTowerExtra)} M USD</td></tr>
-      <tr><td>İletken ${f(r.condT, 1)} t × ${f(p.condPrice, 0)} USD/t</td><td class="r">${M(r.capCond)} M USD</td></tr>
-      <tr><td>Hat fiderleri 2 uç × ${d.nc} × ${f(d.V.bay, 0)} USD</td><td class="r">${M(r.capBay)} M USD</td></tr>
-      <tr class="tot"><td>Yatırım</td><td class="r">${M(r.capex)} M USD</td></tr>
-      <tr><td>Kayıpların bugünkü değeri</td><td class="r">${M(r.lossPV)} M USD</td></tr>
-      <tr class="tot"><td>Toplam</td><td class="r">${M(r.total)} M USD</td></tr></tbody></table>
-      <div class="note">Göstergesel. Trafo merkezi trafoları, arazi/kamulaştırma ve reaktif kompanzasyon dahil değildir.</div>`;
-    return ctl + kpis + capCard + trCard(r) + guide + `<div class="grid2">
-      <div class="card"><h3>Kontroller</h3>${checks}</div>
-      <div class="card"><h3>Hat şablonu</h3>${tmpl}</div>
-      <div class="card"><h3>Kayıp dengesi ve enerji</h3>${lossT}</div>
-      <div class="card"><h3>Akım kapasitesi ve korona</h3>${th}</div>
-      <div class="card"><h3>Elektriksel parametreler</h3>${par}</div>
-      <div class="card"><h3>Maliyet (göstergesel – ayrıntı 5. sekmede)</h3>${cost}</div></div>
-      <div class="card"><h3>Yük akışı</h3>${flowT}</div>`;
+    return ctl + kpis + guide
+      + det('cap', 'Güç taşıma kapasitesi hesabı', capCard)
+      + det('tr', 'Transpozisyon (çaprazlama)', trCard(r))
+      + det('chk', 'Kontroller', `<div class="card">${checks}</div>`)
+      + det('tmpl', 'Hat şablonu (direk sayısı, izolatör, toprak teli, kompanzasyon)', `<div class="card">${tmpl}</div>`)
+      + det('loss', 'Kayıp dengesi ve enerji', `<div class="card">${lossT}</div>`)
+      + det('amp', 'Akım kapasitesi, korona ve elektriksel parametreler', `<div class="grid2"><div class="card">${th}</div><div class="card">${par}</div></div>`)
+      + det('flow', 'Yük akışı', `<div class="card">${flowT}</div>`);
   }
 
-  // ---------- 5 · Optimizasyon ----------
+  // ---------- 3 · Teknik değerlendirme ----------
   let swKey = '', swCache = null;
   const scanWires = () => E.filterWires(p, CAT.filter((w) => p.fams.includes(w.fam + '|' + w.std)));
   function sweepFor(V, nc, n, sp, deq, wExtra) {
@@ -1930,104 +1925,107 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
     return swCache;
   }
   const sweepSel = () => { const d = selDesign(); return sweepFor(d.V, d.nc, d.n, d.sp, d.deq, d.w); };
+  // kriter kullanımı: hesaplanan değer / sınır (%) – normal ve N-1 durumlarından büyüğü
+  const CRIT = [
+    { k: 'th', name: 'Akım kapasitesi', keys: ['termal', 'n1termal'], col: '#257de0' },
+    { k: 'dv', name: 'Gerilim düşümü', keys: ['dv', 'n1dv'], col: '#f47230' },
+    { k: 'loss', name: 'Tepe yükte kayıp', keys: ['kayip'], col: '#00b894' },
+    { k: 'cor', name: 'Korona', keys: ['korona'], col: '#f2a600' },
+  ];
+  function usage(r) {
+    const u = {};
+    for (const c of CRIT) u[c.k] = Math.max(0, ...r.checks.filter((x) => c.keys.includes(x.key) && x.lim).map((x) => (x.val / x.lim) * 100));
+    return u;
+  }
   let chartPts = [];
   function chartSweep(S, selId) {
     const L = S.list; if (!L.length) return '';
-    const Wd = 980, H = 340, m = { l: 62, r: 96, t: 18, b: 46 };
-    const ok = L.filter((r) => !r.fail);
+    const Wd = 980, H = 340, m = { l: 56, r: 128, t: 18, b: 46 }, yTop = 200;
     const xmin = L[0].d.w.Aal, xmax = L[L.length - 1].d.w.Aal;
-    const tmin = ok.length ? Math.min(...ok.map((r) => r.total)) : Math.min(...L.map((r) => r.total));
-    const ymax = Math.max(...(ok.length ? ok : L).map((r) => Math.max(r.capex, r.total))) * 1.08;
-    const yTop = Math.min(ymax, tmin * 2.2);
+    const U = L.map(usage);
     const X = (v) => m.l + ((v - xmin) / (xmax - xmin || 1)) * (Wd - m.l - m.r), Y = (v) => m.t + (1 - Math.min(v, yTop * 1.5) / yTop) * (H - m.t - m.b);
-    const C = { cap: '#2a78d6', loss: '#eb6834', tot: '#1baf7a' };
-    const line = (key, col, dash) => `<path d="${L.map((r, i) => (i ? 'L' : 'M') + X(r.d.w.Aal).toFixed(1) + ' ' + Y(r[key]).toFixed(1)).join('')}" fill="none" stroke="${col}" stroke-width="2"${dash ? ' stroke-dasharray="6 4"' : ''} stroke-linejoin="round" clip-path="url(#cp)"/>`;
-    // teknik olarak yetersiz bölgeler (gri bant)
+    const line = (c) => `<path d="${L.map((r, i) => (i ? 'L' : 'M') + X(r.d.w.Aal).toFixed(1) + ' ' + Y(U[i][c.k]).toFixed(1)).join('')}" fill="none" stroke="${c.col}" stroke-width="2" stroke-linejoin="round" clip-path="url(#cp)"/>`;
     let bands = '';
     L.forEach((r, i) => {
       if (!r.fail) return;
       const x0 = i ? (X(L[i - 1].d.w.Aal) + X(r.d.w.Aal)) / 2 : m.l, x1 = i < L.length - 1 ? (X(L[i + 1].d.w.Aal) + X(r.d.w.Aal)) / 2 : Wd - m.r;
-      bands += `<rect x="${x0.toFixed(1)}" y="${m.t}" width="${Math.max(0, x1 - x0).toFixed(1)}" height="${H - m.t - m.b}" fill="#E9ECF0"/>`;
+      bands += `<rect x="${x0.toFixed(1)}" y="${m.t}" width="${Math.max(0, x1 - x0 + 0.3).toFixed(1)}" height="${H - m.t - m.b}" fill="#E9ECF0"/>`;
     });
-    const firstOk = L.findIndex((r) => !r.fail);
     let grid = '';
-    const step = Math.pow(10, Math.floor(Math.log10(yTop / 4))), ys = [1, 2, 2.5, 5, 10].map((k) => k * step).find((s) => yTop / s <= 6);
-    for (let v = 0; v <= yTop; v += ys) grid += `<line x1="${m.l}" x2="${Wd - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E7EBF0"/><text x="${m.l - 6}" y="${Y(v) + 4}" font-size="11" text-anchor="end" fill="#5B6B7B">${f(v / 1e6, 1)}</text>`;
-    const xs = Math.pow(10, Math.floor(Math.log10((xmax - xmin) / 5))) * ((xmax - xmin) / Math.pow(10, Math.floor(Math.log10((xmax - xmin) / 5))) > 25 ? 5 : 2);
+    for (let v = 0; v <= yTop; v += 50) grid += `<line x1="${m.l}" x2="${Wd - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E7EBF0"/><text x="${m.l - 6}" y="${Y(v) + 4}" font-size="11" text-anchor="end" fill="#5B6B7B">%${v}</text>`;
+    const pw = Math.pow(10, Math.floor(Math.log10((xmax - xmin) / 5 || 1))), xs = pw * ((xmax - xmin) / pw > 25 ? 5 : 2);
     for (let v = Math.ceil(xmin / xs) * xs; v <= xmax; v += xs) grid += `<line x1="${X(v)}" x2="${X(v)}" y1="${H - m.b}" y2="${H - m.b + 4}" stroke="#9AA4AE"/><text x="${X(v)}" y="${H - m.b + 17}" font-size="11" text-anchor="middle" fill="#5B6B7B">${f(v, 0)}</text>`;
-    const last = L[L.length - 1];
-    // sağ uç etiketleri: üst üste binmesinler diye en az 14 px aralık
-    const ly = {}; [['total'], ['capex'], ['lossPV']].map(([k]) => ({ k, y: Y(last[k]) })).sort((a, b) => a.y - b.y).forEach((o, i, a) => { ly[o.k] = i && o.y - ly[a[i - 1].k] < 14 ? ly[a[i - 1].k] + 14 : o.y; });
-    const lab = (key, txt, col) => `<line x1="${Wd - m.r + 6}" x2="${Wd - m.r + 18}" y1="${ly[key]}" y2="${ly[key]}" stroke="${col}" stroke-width="2"/><text x="${Wd - m.r + 22}" y="${ly[key] + 4}" font-size="11.5" fill="#1C2733">${txt}</text>`;
-    const mk = (r, txt, fill) => r ? `<circle cx="${X(r.d.w.Aal)}" cy="${Y(r.total)}" r="7" fill="${fill}" stroke="#fff" stroke-width="2"/><circle cx="${X(r.d.w.Aal)}" cy="${Y(r.total)}" r="9" fill="none" stroke="#1C2733" stroke-width="1.5"/><text x="${X(r.d.w.Aal)}" y="${Y(r.total) - 14}" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2733">${txt}</text>` : '';
+    // sağ uç etiketleri üst üste binmesin
+    const last = U[U.length - 1];
+    const labs = CRIT.map((c) => ({ c, y: Math.min(Y(last[c.k]), H - m.b - 4) })).sort((a, b) => a.y - b.y);
+    labs.forEach((o, i) => { if (i && o.y - labs[i - 1].y < 15) o.y = labs[i - 1].y + 15; });
+    const over = labs[labs.length - 1].y - (H - m.b); if (over > 0) labs.forEach((o) => (o.y -= over));
+    const lab = labs.map((o) => `<line x1="${Wd - m.r + 6}" x2="${Wd - m.r + 18}" y1="${o.y}" y2="${o.y}" stroke="${o.c.col}" stroke-width="2"/><text x="${Wd - m.r + 22}" y="${o.y + 4}" font-size="11.5" fill="#1C2733">${o.c.name}</text>`).join('');
+    const maxU = (i) => Math.max(...CRIT.map((c) => U[i][c.k]));
+    const mk = (r, txt, fill, below) => {
+      if (!r) return '';
+      const i = L.indexOf(r), x = X(r.d.w.Aal), y = Math.max(m.t + 4, Y(Math.min(maxU(i), yTop)));
+      return `<circle cx="${x}" cy="${y}" r="6" fill="${fill}" stroke="#fff" stroke-width="2"/><circle cx="${x}" cy="${y}" r="8" fill="none" stroke="#1C2733" stroke-width="1.5"/><text x="${x}" y="${below ? y + 22 : y - 13}" font-size="12" font-weight="700" text-anchor="middle" fill="#1C2733" stroke="#fff" stroke-width="3" paint-order="stroke">${txt}</text>`;
+    };
     const me = L.find((r) => r.d.w.id === selId);
     chartPts = L.map((r) => ({ x: X(r.d.w.Aal), r }));
     const hits = L.map((r, i) => { const x0 = i ? (X(L[i - 1].d.w.Aal) + X(r.d.w.Aal)) / 2 : m.l, x1 = i < L.length - 1 ? (X(L[i + 1].d.w.Aal) + X(r.d.w.Aal)) / 2 : Wd - m.r; return `<rect data-cp="${i}" x="${x0}" y="${m.t}" width="${Math.max(1, x1 - x0)}" height="${H - m.t - m.b}" fill="transparent"/>`; }).join('');
     return `<div class="legend" style="display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;margin:2px 0 6px">
-        <span><svg width="22" height="10"><line x1="0" x2="22" y1="5" y2="5" stroke="${C.cap}" stroke-width="2"/></svg> Yatırım</span>
-        <span><svg width="22" height="10"><line x1="0" x2="22" y1="5" y2="5" stroke="${C.loss}" stroke-width="2" stroke-dasharray="6 4"/></svg> Kayıpların bugünkü değeri</span>
-        <span><svg width="22" height="10"><line x1="0" x2="22" y1="5" y2="5" stroke="${C.tot}" stroke-width="2"/></svg> Toplam</span>
+        ${CRIT.map((c) => `<span><svg width="22" height="10"><line x1="0" x2="22" y1="5" y2="5" stroke="${c.col}" stroke-width="2"/></svg> ${c.name}</span>`).join('')}
+        <span><svg width="22" height="10"><line x1="0" x2="22" y1="5" y2="5" stroke="#1C2733" stroke-width="1.5" stroke-dasharray="5 4"/></svg> sınır (%100)</span>
         <span><svg width="16" height="10"><rect width="16" height="10" fill="#E9ECF0"/></svg> teknik olarak yetersiz iletkenler</span></div>
       <div class="scroll" style="position:relative"><svg id="swChart" viewBox="0 0 ${Wd} ${H}" width="100%" style="max-width:${Wd}px;display:block"><defs><clipPath id="cp"><rect x="${m.l}" y="${m.t}" width="${Wd - m.l - m.r}" height="${H - m.t - m.b}"/></clipPath></defs>
         <rect width="${Wd}" height="${H}" fill="#fff"/>${bands}${grid}
         <line x1="${m.l}" x2="${Wd - m.r}" y1="${H - m.b}" y2="${H - m.b}" stroke="#9AA4AE"/>
-        ${firstOk > 0 ? `<text x="${(m.l + X(L[firstOk].d.w.Aal)) / 2}" y="${m.t + 16}" font-size="11.5" text-anchor="middle" fill="#5B6B7B">yetersiz</text>` : ''}
-        ${line('capex', C.cap)}${line('lossPV', C.loss, true)}${line('total', C.tot)}
-        ${lab('capex', 'Yatırım', C.cap)}${lab('lossPV', 'Kayıp BD', C.loss)}${lab('total', 'Toplam', C.tot)}
+        <line x1="${m.l}" x2="${Wd - m.r}" y1="${Y(100)}" y2="${Y(100)}" stroke="#1C2733" stroke-width="1.5" stroke-dasharray="5 4"/>
+        ${CRIT.map(line).join('')}${lab}
         <line id="swX" x1="0" x2="0" y1="${m.t}" y2="${H - m.b}" stroke="#5B6B7B" stroke-dasharray="3 3" visibility="hidden"/>
-        ${mk(me, 'sizin', '#fff')}${mk(S.best && S.best !== me ? S.best : null, 'optimum', C.tot)}
+        ${mk(me, 'sizin', '#fff')}${mk(S.small && S.small !== me ? S.small : null, 'en küçük yeterli', '#1C2733', true)}
         <text x="${(m.l + Wd - m.r) / 2}" y="${H - 8}" font-size="12" text-anchor="middle" fill="#33475B">Faz alt-iletkeninin alüminyum kesiti (mm²)</text>
-        <text transform="translate(14 ${(m.t + H - m.b) / 2}) rotate(-90)" font-size="12" text-anchor="middle" fill="#33475B">M USD (bugünkü değer)</text>
+        <text transform="translate(13 ${(m.t + H - m.b) / 2}) rotate(-90)" font-size="12" text-anchor="middle" fill="#33475B">değer / sınır</text>
         ${hits}</svg><div id="swTip" style="position:absolute;display:none;pointer-events:none;background:#1C2733;color:#fff;border-radius:6px;padding:6px 9px;font-size:12px;line-height:1.45;white-space:nowrap;z-index:5"></div></div>`;
   }
+  const same = (a, b) => a.w.id === b.w.id && a.V.Un === b.V.Un && a.nc === b.nc && a.n === b.n;
   function tabOpt() {
-    if (!selDesign()) return `<div class="card"><h3>Önce tasarımınızı seçin</h3><div class="txt"><p>Optimizasyon sizin seçiminizden başlar. 4. sekmede gerilim, devre sayısı, demet ve iletkeni seçin.</p></div><div class="btnrow"><button class="btn p" data-tab-go="tasarim">4 · Tasarımım sekmesine git</button></div></div>`;
+    if (!selDesign()) return `<div class="card"><h3>Önce tasarımınızı seçin</h3><div class="txt"><p>Değerlendirme sizin seçiminizden başlar. “Hat tasarımı” adımında gerilim, devre sayısı, demet ve iletkeni seçin.</p></div><div class="btnrow"><button class="btn p" data-tab-go="tasarim">2 · Hat tasarımına git</button></div></div>`;
     const d = selDesign(), mine = E.evaluate(p, d), S = sweepSel(), A = alts();
-    let bV = null, bAll = null;
-    for (const a of A) if (a.best) { if (a.V.Un === d.V.Un && (!bV || a.best.total < bV.total)) bV = a.best; if (!bAll || a.best.total < bAll.total) bAll = a.best; }
+    const atV = E.byVoltage(A).find((a) => a.V.Un === d.V.Un), low = techPick();
     const cfg = (r) => `${r.d.V.Un} kV · ${CN[r.d.nc]} · ${r.d.n}× ${esc(r.d.w.name)}`;
+    const uCell = (v) => `<td class="r"${v > 100 ? ' style="color:#A12622;font-weight:700"' : ''}>%${f(v, 0)}</td>`;
     const row = (t, r, adopt) => {
-      if (!r) return `<tr class="no"><td>${t}</td><td colspan="9">teknik olarak yeterli seçenek yok</td></tr>`;
-      const dlt = r.total - mine.total, same = r.d.w.id === d.w.id && r.d.V.Un === d.V.Un && r.d.nc === d.nc && r.d.n === d.n;
-      return `<tr${adopt ? '' : ' class="best"'}><td>${t}</td><td><b>${cfg(r)}</b><div class="note">transpozisyon: ${TRN[r.tr.st]} (%${f(r.tr.u, 2)})</div></td><td class="r">${f(r.d.w.Aal, 0)}</td><td class="r">${M(r.capex)}</td><td class="r">${M(r.lossPV)}</td><td class="r"><b>${M(r.total)}</b></td>
-        <td class="r">${pc(r.lossAvgPct, 2)}</td><td class="r">${adopt ? (same ? '–' : `<b>${dlt < 0 ? '−' : '+'}${M(Math.abs(dlt))}</b> (${dlt < 0 ? '−' : '+'}%${f((Math.abs(dlt) / mine.total) * 100, 1)})`) : '–'}</td>
-        <td>${r.fail ? `<span class="st fail">uygun değil</span><div class="note">${failTxt(r)}</div>` : stTag('ok')}</td>
-        <td>${adopt && !same ? `<button class="btn" data-adopt="${r.d.V.Un}|${r.d.nc}|${r.d.n}|${r.d.w.id}">tasarımım yap</button>` : ''}</td></tr>`;
+      if (!r) return `<tr class="no"><td>${t}</td><td colspan="11">teknik olarak yeterli seçenek yok</td></tr>`;
+      const u = usage(r);
+      return `<tr${adopt ? '' : ' class="best"'}><td>${t}</td><td><b>${cfg(r)}</b><div class="note">transpozisyon: ${TRN[r.tr.st]} (%${f(r.tr.u, 2)})${noBackup(r) ? ' · arıza/bakımda enerji kesilir' : ''}</div></td><td class="r">${f(r.d.w.Aal, 0)}</td>
+        ${CRIT.map((c) => uCell(u[c.k])).join('')}<td class="r">${pc(r.hot.dV, 2)}</td><td class="r">${pc(r.lossAvgPct, 2)}<div class="note">${f(r.E, 0)} MWh/yıl</div></td>
+        <td>${govTxt(r)}</td><td>${r.fail ? `<span class="st fail">uygun değil</span><div class="note">${failTxt(r)}</div>` : stTag('ok')}</td>
+        <td>${adopt && !same(r.d, d) ? `<button class="btn" data-adopt="${r.d.V.Un}|${r.d.nc}|${r.d.n}|${r.d.w.id}">tasarımım yap</button>` : ''}</td></tr>`;
     };
-    // enerji fiyatı duyarlılığı (sizin gerilim/devre/demetinizde)
-    const sens = [0.5, 1, 1.5, 2].map((k) => {
-      const q = Object.assign({}, p, { price: p.price * k });
+    // talep duyarlılığı (sizin gerilim/devre/demetinizde)
+    const sens = [1, 1.1, 1.25, 1.5].map((k) => {
+      const q = Object.assign({}, p, { P: p.P * k });
       let ws = scanWires(); if (!ws.includes(d.w)) ws = ws.concat([d.w]);
-      const b = E.sweep(q, { V: d.V, nc: d.nc, n: d.n, sp: d.sp, deq: d.deq }, ws).best;
-      return `<tr${k === 1 ? ' class="best"' : ''}><td class="r">${f(p.price * k, 0)} USD/MWh</td><td>${b ? esc(b.d.w.name) + ` <span class="note">(Al ${f(b.d.w.Aal, 0)} mm²)</span>` : '–'}</td><td class="r">${b ? M(b.total) : '–'}</td><td class="r">${b ? pc(b.lossAvgPct, 2) : '–'}</td></tr>`;
+      const b = E.sweep(q, { V: d.V, nc: d.nc, n: d.n, sp: d.sp, deq: d.deq }, ws).small;
+      const m = E.evaluate(q, d);
+      return `<tr${k === 1 ? ' class="best"' : ''}><td class="r">${f(p.P * k, 1)} MW${k > 1 ? ` <span class="note">(+%${f((k - 1) * 100, 0)})</span>` : ''}</td>
+        <td>${m.fail ? `<span class="st fail">uygun değil</span><div class="note">${failTxt(m)}</div>` : `${stTag('ok')}<div class="note">belirleyici: ${govTxt(m)}</div>`}</td>
+        <td>${b ? esc(b.d.w.name) + ` <span class="note">(Al ${f(b.d.w.Aal, 0)} mm²)</span>` : 'yeterli iletken yok'}</td><td class="r">${b ? pc(b.lossAvgPct, 2) : '–'}</td></tr>`;
     }).join('');
-    const vi = p.volts.indexOf(d.V);
-    const econ = `<div class="fields">
-        ${fld('price', 'Enerji fiyatı (kayıp maliyeti)', 'USD/MWh')}${fld('years', 'Değerlendirme süresi', 'yıl')}
-        ${fld('disc', 'İskonto oranı', '%')}${fld('condPrice', 'İletken fiyatı', 'USD/ton')}
-        ${fld('towerPerT', 'Ağır iletkenin direk/temel etkisi', 'USD/t iletken')}${fld('dcFactor', 'Çift devre hat katsayısı', '× tek devre', { step: 0.05 })}
-        <div class="f"><label>${d.V.Un} kV hat maliyeti (tek devre, iletken hariç)<span class="u">USD/km</span></label><input type="number" data-v="${vi}|line" value="${d.V.line}"></div>
-        <div class="f"><label>${d.V.Un} kV hat fideri (uç başına)<span class="u">USD</span></label><input type="number" data-v="${vi}|bay" value="${d.V.bay}"></div>
-        ${hint('Bu değerler kaba başlangıç değerleridir; kendi birim fiyatlarınızı girince optimum anında yeniden hesaplanır. Toplam = yatırım + kayıpların bugünkü değeri.')}</div>`;
-    const tbl = `<details><summary class="note" style="cursor:pointer">Eğrinin tablo hâli (${S.list.length} iletken)</summary><div class="scroll" style="max-height:340px"><table><thead><tr><th>İletken</th><th class="r">Al mm²</th><th class="r">Yatırım M USD</th><th class="r">Kayıp BD M USD</th><th class="r">Toplam M USD</th><th class="r">Ortalama kayıp</th><th>Durum</th></tr></thead><tbody>
-      ${S.list.map((r) => `<tr${r === S.best ? ' class="best"' : r.fail ? ' class="no"' : ''}><td>${esc(r.d.w.name)}${r.d.w.id === d.w.id ? ' <b>(sizin)</b>' : ''}</td><td class="r">${f(r.d.w.Aal, 0)}</td><td class="r">${M(r.capex)}</td><td class="r">${M(r.lossPV)}</td><td class="r">${M(r.total)}</td><td class="r">${pc(r.lossAvgPct, 2)}</td><td>${r.fail ? 'yetersiz: ' + failTxt(r) : 'uygun'}</td></tr>`).join('')}</tbody></table></div></details>`;
+    const tbl = `<details><summary class="note" style="cursor:pointer">Eğrinin tablo hâli (${S.list.length} iletken)</summary><div class="scroll" style="max-height:340px"><table><thead><tr><th>İletken</th><th class="r">Al mm²</th>${CRIT.map((c) => `<th class="r">${c.name}</th>`).join('')}<th class="r">Ortalama kayıp</th><th>Durum</th></tr></thead><tbody>
+      ${S.list.map((r) => { const u = usage(r); return `<tr${r === S.small ? ' class="best"' : r.fail ? ' class="no"' : ''}><td>${esc(r.d.w.name)}${r.d.w.id === d.w.id ? ' <b>(sizin)</b>' : ''}</td><td class="r">${f(r.d.w.Aal, 0)}</td>${CRIT.map((c) => uCell(u[c.k])).join('')}<td class="r">${pc(r.lossAvgPct, 2)}</td><td>${r.fail ? 'yetersiz: ' + failTxt(r) : 'uygun'}</td></tr>`; }).join('')}</tbody></table></div></details>`;
     return `
-    <div class="aim">Başlangıç noktası <b>sizin tasarımınız</b>: ${cfg(mine)} (${mine.fail ? '<b>teknik olarak yetersiz</b> – ' + failTxt(mine) : 'teknik olarak yeterli'}). Optimizasyon yalnız teknik olarak yeterli seçenekler arasında, <b>yatırım + ${p.years} yıllık kayıpların bugünkü değeri</b> en düşük olanı arar. <button class="btn" data-tab-go="tasarim">seçimimi değiştir</button></div>
-    <div class="card"><h3>Sizin tasarımınız ve optimum</h3>
-      <div class="scroll"><table><thead><tr><th>Kapsam</th><th>Düzen</th><th class="r">Al mm²</th><th class="r">Yatırım M USD</th><th class="r">Kayıp BD M USD</th><th class="r">Toplam M USD</th><th class="r">Ortalama kayıp</th><th class="r">Sizin tasarıma göre fark</th><th>Teknik durum</th><th></th></tr></thead><tbody>
+    <div class="aim">Başlangıç noktası <b>sizin tasarımınız</b>: ${cfg(mine)} (${mine.fail ? '<b>teknik olarak yetersiz</b> – ' + failTxt(mine) : 'teknik olarak yeterli'}). Değerlendirme yalnız elektriksel ölçütlerle yapılır: akım kapasitesi, gerilim düşümü, kayıp ve korona. <button class="btn" data-tab-go="tasarim">seçimimi değiştir</button></div>
+    <div class="card"><h3>Sizin tasarımınız ve teknik olarak yeterli seçenekler</h3>
+      <div class="scroll"><table><thead><tr><th>Kapsam</th><th>Düzen</th><th class="r">Al mm²</th>${CRIT.map((c) => `<th class="r">${c.name}</th>`).join('')}<th class="r"${tipAttr('kDv')}>ΔU</th><th class="r"${tipAttr('kLossAvg')}>Ortalama kayıp</th><th${tipAttr('kGov')}>Belirleyici</th><th>Durum</th><th></th></tr></thead><tbody>
         ${row('Sizin tasarımınız', mine, false)}
-        ${row('1) Aynı gerilim, devre ve demet – en uygun iletken', S.best, true)}
-        ${row(`2) Aynı gerilim (${d.V.Un} kV) – en uygun devre, demet ve iletken`, bV, true)}
-        ${row('3) Tüm gerilim seviyeleri – en uygun', bAll, true)}</tbody></table></div>
-      <div class="note">2) ve 3) satırları gerilim tablosundaki demet seçeneklerini ve taramadaki iletken ailelerini kullanır (1. sekme). N-1 ${p.n1 ? 'açık: tek devreler elenir' : 'kapalı'}.</div></div>
-    <div class="card"><h3>İletken kesiti – maliyet eğrisi (${d.V.Un} kV · ${CN[d.nc]} · ${d.n}× demet)</h3>
-      <div class="txt"><p>Kalın iletken yatırımı artırır (iletken + daha ağır direk/temel) ama direnci, dolayısıyla kayıpları düşürür. Toplam maliyetin en düşük olduğu kesit <b>ekonomik kesittir</b> (Kelvin yasası). Sol taraftaki gri bölgedeki iletkenler teknik olarak yetersizdir ve optimizasyona girmez.</p></div>
+        ${row('1) Aynı gerilim, devre ve demet – yeterli en küçük iletken', S.small, true)}
+        ${row(`2) Aynı gerilim (${d.V.Un} kV) – yeterli en sade düzen`, atV && atV.small, true)}
+        ${row('3) Yeterli en düşük gerilim', low && low.small, true)}</tbody></table></div>
+      <div class="note">Kriter sütunları: hesaplanan değerin sınıra oranı (normal ve N-1 durumlarından büyüğü); %100’ün üstü sınır aşımıdır. 2) ve 3) satırları gerilim tablosundaki demet seçeneklerini ve taramadaki iletken ailelerini kullanır (Girdiler → Gelişmiş ayarlar); “en sade” = önce en az devre, sonra en az demet, sonra en küçük kesit. N-1 ${p.n1 ? 'açık: çift devrede kontrol edilir; tek devre elenmez' : 'kapalı'}.</div></div>
+    <div class="card"><h3>İletken kesiti – kriter kullanımı (${d.V.Un} kV · ${CN[d.nc]} · ${d.n}× demet)</h3>
+      <div class="txt"><p>Her eğri bir kriterin sınırının ne kadarını kullandığını gösterir. Bütün eğriler %100 çizgisinin altına indiğinde iletken teknik olarak yeterlidir. Kesit büyüdükçe kalan pay artar, kayıp azalır.</p></div>
       ${chartSweep(S, d.w.id)}${tbl}</div>
-    <div class="grid2">
-      <div class="card"><h3>Ekonomik girdiler</h3>${econ}</div>
-      <div class="card"><h3>Enerji fiyatı duyarlılığı (${d.V.Un} kV · ${CN[d.nc]} · ${d.n}× demet)</h3>
-        <table><thead><tr><th class="r">Enerji fiyatı</th><th>Optimum iletken</th><th class="r">Toplam M USD</th><th class="r">Ortalama kayıp</th></tr></thead><tbody>${sens}</tbody></table>
-        <div class="note">Enerji pahalılaştıkça ekonomik kesit büyür: kayıp maliyeti, ek iletken yatırımından daha ağır basar.</div></div></div>`;
+    <div class="card"><h3>Talep artışı duyarlılığı (${d.V.Un} kV · ${CN[d.nc]} · ${d.n}× demet)</h3>
+      <div class="scroll"><table><thead><tr><th class="r">Talep</th><th>Sizin iletkeniniz (${esc(d.w.name)})</th><th>Yeterli en küçük iletken</th><th class="r">Ortalama kayıp (en küçük iletkenle)</th></tr></thead><tbody>${sens}</tbody></table></div></div>`;
   }
 
   // ---------- açıklama kutusu ----------
@@ -2076,7 +2074,8 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
     const pt = chartPts[+h.dataset.cp]; if (!pt) return;
     const r = pt.r, svg = document.getElementById('swChart'), k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
     ln.setAttribute('x1', pt.x); ln.setAttribute('x2', pt.x); ln.setAttribute('visibility', 'visible');
-    tip.innerHTML = `<b>${esc(r.d.w.name)}</b> · Al ${f(r.d.w.Aal, 0)} mm²<br>Yatırım ${M(r.capex)} · Kayıp BD ${M(r.lossPV)} M USD<br><b>Toplam ${M(r.total)} M USD</b> · ortalama kayıp ${pc(r.lossAvgPct, 2)}<br>${r.fail ? 'teknik olarak yetersiz: ' + failTxt(r) : 'teknik olarak yeterli'}`;
+    const u = usage(r);
+    tip.innerHTML = `<b>${esc(r.d.w.name)}</b> · Al ${f(r.d.w.Aal, 0)} mm²<br>${CRIT.map((c) => `${c.name}: %${f(u[c.k], 0)}`).join('<br>')}<br>ortalama kayıp ${pc(r.lossAvgPct, 2)}<br>${r.fail ? 'teknik olarak yetersiz: ' + failTxt(r) : 'teknik olarak yeterli'}`;
     tip.style.display = 'block';
     const left = pt.x * k + 14, wrap = svg.parentElement.getBoundingClientRect().width;
     tip.style.left = (left + tip.offsetWidth > wrap ? pt.x * k - tip.offsetWidth - 14 : left) + 'px'; tip.style.top = '24px';
@@ -2095,10 +2094,10 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
     if (x.dataset.act === 'selReset') { delete ui.sel.sp; delete ui.sel.deq; save(); render(); return; }
     if (x.dataset.pick) { const [Un, nc, n, wid] = x.dataset.pick.split('|'); ui.sel = { Un: +Un, nc: +nc, n: +n, wid }; ui.tab = 'tasarim'; save(); render(); window.scrollTo(0, 0); }
   });
-  document.getElementById('btnReset').onclick = () => { if (!confirm('Tüm girdiler varsayılan değerlere dönsün mü?')) return; p = clone(E.DEF); ui.sel = {}; save(); render(); toast('Varsayılan değerler yüklendi.'); };
+  document.getElementById('btnReset').onclick = () => { if (!confirm('Tüm girdiler varsayılan değerlere dönsün mü?')) return; p = clone(E.DEF); dropOld(); ui.sel = {}; save(); render(); toast('Varsayılan değerler yüklendi.'); };
   document.getElementById('btnPrint').onclick = () => window.print();
   document.getElementById('btnSave').onclick = async () => {
-    const txt = JSON.stringify({ tur: 'hat-secimi', surum: 1, p, sel: ui.sel }, null, 1);
+    const txt = JSON.stringify({ tur: 'hat-secimi', surum: 3, p, sel: ui.sel }, null, 1);
     const name = `hat_secimi_${p.P}MW_${p.L}km.json`;
     try {
       if (window.showSaveFilePicker) { const h = await window.showSaveFilePicker({ suggestedName: name, types: [{ description: 'Hat seçimi dosyası', accept: { 'application/json': ['.json'] } }] }); const wr = await h.createWritable(); await wr.write(txt); await wr.close(); toast('Kaydedildi.'); return; }
@@ -2108,9 +2107,15 @@ I = √((${f(amp.qc, 1)} + ${f(amp.qr, 1)} − ${f(amp.qs, 1)}) / ${f(amp.Rm, 7)
   document.getElementById('btnOpen').onclick = () => document.getElementById('fileIn').click();
   document.getElementById('fileIn').onchange = (e) => {
     const fl = e.target.files[0]; if (!fl) return;
-    fl.text().then((t) => { try { const o = JSON.parse(t); if (!o.p) throw new Error(); p = Object.assign(clone(E.DEF), o.p); ui.sel = o.sel || {}; save(); render(); toast('Dosya açıldı.'); } catch (err) { toast('Dosya okunamadı.'); } });
+    fl.text().then((t) => { try { const o = JSON.parse(t); if (!o.p) throw new Error(); p = Object.assign(clone(E.DEF), o.p); addVolts(); dropOld(); ui.sel = o.sel || {}; save(); render(); toast('Dosya açıldı.'); } catch (err) { toast('Dosya okunamadı.'); } });
     e.target.value = '';
   };
+
+  // açılır ayrıntıların durumu korunur; yazdırırken hepsi açılır
+  view.addEventListener('toggle', (e) => { const k = e.target.dataset && e.target.dataset.det; if (k && !printing) { ui.det[k] = e.target.open; save(); } }, true);
+  let printing = false;
+  window.addEventListener('beforeprint', () => { printing = true; document.querySelectorAll('details.det').forEach((x) => (x.open = true)); });
+  window.addEventListener('afterprint', () => { printing = false; render(); });
 
   render();
 })();
