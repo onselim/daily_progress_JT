@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Katmanlı uçuş</title>
 <style>
@@ -10,7 +10,8 @@
   * { box-sizing: border-box; }
   body { margin: 0; background: #0b0e13; color: #e8ebf0; font: 14px/1.4 system-ui, "Segoe UI", sans-serif; }
   #sahne { position: relative; width: min(100%, calc((100vh - 64px) * 16 / 9)); aspect-ratio: 16 / 9; margin: 0 auto; background: #10151d; overflow: hidden; }
-  #sahne video, #sahne canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #sahne video, #sahne canvas { position: absolute; display: block; max-width: none; }
+  #sahne canvas { inset: 0; width: 100%; height: 100%; touch-action: none; }
   #baslik { position: absolute; left: 12px; top: 10px; background: rgba(8,10,14,.82); border: 1px solid #ffffff2a; border-radius: 8px; padding: 8px 12px; pointer-events: none; }
   #baslik b { display: block; font-size: 15px; }
   #baslik span { color: #aab4c3; }
@@ -20,15 +21,35 @@
   #liste label { display: flex; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 6px; cursor: pointer; }
   #liste label:hover { background: #ffffff14; }
   #liste i { width: 16px; height: 10px; border-radius: 3px; flex: none; }
-  #panel.alt { position: static; margin: 0 10px 14px; max-height: none; font-size: 14px; }
-  #panel.alt #liste { display: grid; grid-template-columns: 1fr 1fr; }
   .tum { display: flex; gap: 6px; padding: 4px 6px 0; }
   button, select { background: #1b222d; color: #e8ebf0; border: 1px solid #ffffff30; border-radius: 6px; padding: 6px 11px; font: inherit; cursor: pointer; }
   #cubuk { height: 64px; display: flex; align-items: center; gap: 10px; padding: 0 12px; max-width: 1920px; margin: 0 auto; }
   #ara { flex: 1; min-width: 60px; }
   #bilgi { min-width: 170px; text-align: right; color: #aab4c3; font-variant-numeric: tabular-nums; }
   #uyari { position: absolute; left: 12px; bottom: 10px; background: rgba(120,70,0,.9); border-radius: 6px; padding: 5px 10px; font-size: 12px; display: none; }
-  @media (max-width: 700px) { #baslik span, #bilgi { display: none; } #panel { min-width: 0; font-size: 12px; } #baslik { font-size: 12px; } }
+  #sigdir, #tam { display: none; }
+  #atif, #ipucu { position: absolute; display: none; pointer-events: none; text-shadow: 0 0 3px #000, 0 0 2px #000; }
+  #atif { right: 8px; bottom: 6px; font-size: 10px; opacity: .85; }
+  /* telefon: harita tum ekran, denetimler ustunde ince bir serit */
+  body.tel { overflow: hidden; font-size: 13px; }
+  .tel #sahne { position: fixed; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+  .tel #cubuk { position: fixed; left: 0; right: 0; bottom: 0; height: auto; gap: 6px; z-index: 3; padding: 14px max(8px, env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); background: linear-gradient(transparent, rgba(0,0,0,.7)); transition: opacity .25s; }
+  .tel button, .tel select { padding: 4px 10px; min-height: 34px; background: rgba(20,26,36,.8); }
+  .tel #sigdir, .tel #tam { display: block; }
+  .tel #baslik { left: max(8px, env(safe-area-inset-left)); top: 8px; padding: 4px 8px; font-size: 11px; transition: opacity .25s; }
+  .tel #baslik b { font-size: 11px; }
+  .tel #baslik span { display: none; }
+  .tel #panel { right: max(8px, env(safe-area-inset-right)); top: 8px; min-width: 0; max-height: calc(100% - 66px); font-size: 13px; z-index: 4; }
+  .tel #panel summary { padding: 5px 10px; }
+  .tel #bilgi { min-width: 0; font-size: 11px; white-space: nowrap; }
+  #atif.hep, #atif.seritli { display: block; }
+  .tel.gizli #atif.seritli { display: none; }
+  .tel #atif { bottom: calc(52px + env(safe-area-inset-bottom)); }
+  .tel.gizli #cubuk, .tel.gizli #baslik { opacity: 0; pointer-events: none; }
+  .tel.gizli #atif { bottom: 6px; }
+  .tel #ipucu { left: 50%; transform: translateX(-50%); bottom: calc(76px + env(safe-area-inset-bottom)); white-space: nowrap; background: rgba(0,0,0,.65); padding: 5px 12px; border-radius: 14px; font-size: 12px; }
+  .tel #uyari { bottom: 70px; }
+  @media (orientation: portrait) { .tel #bilgi { display: none; } }
 </style>
 </head>
 <body>
@@ -40,6 +61,8 @@
     <div class="tum"><button id="hepsi">Tümü</button><button id="hic">Hiçbiri</button></div>
     <div id="liste"></div>
   </details>
+  <div id="atif">Google Earth · Airbus, Maxar Technologies, CNES / Airbus, Landsat / Copernicus</div>
+  <div id="ipucu">Görüntüyü gezdirmek için yana sürükleyin</div>
   <div id="uyari">Video henüz yok: yalnızca katmanlar ve arazi ızgarası gösteriliyor.</div>
 </div>
 <div id="cubuk">
@@ -47,6 +70,8 @@
   <input id="ara" type="range" min="0" value="0" step="1" aria-label="Videoda konum">
   <select id="hiz" aria-label="Hız"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
   <div id="bilgi"></div>
+  <button id="sigdir" title="Tüm kare / ekranı doldur" aria-label="Tüm kare / ekranı doldur">▭</button>
+  <button id="tam" title="Tam ekran" aria-label="Tam ekran">⛶</button>
 </div>
 <script src="veri.js"></script>
 <script>
@@ -82,30 +107,32 @@
   const hepsini = d => { katmanlar.forEach(k => { k.acik = d; kutular.get(k).checked = d; }); kaydet(); ciz(); };
   el('hepsi').onclick = () => hepsini(true);
   el('hic').onclick = () => hepsini(false);
-  const dar = matchMedia('(max-width: 700px) and (orientation: portrait)');
-  function yerlestir() {
-    const p = el('panel');
-    if (dar.matches) { document.body.append(p); p.classList.add('alt'); p.open = true; }
-    else { el('sahne').append(p); p.classList.remove('alt'); p.open = innerWidth >= 900; }
+  const telSorgu = matchMedia('(max-width: 700px), (max-height: 500px)');
+  let tel = false, doldur = true;
+  function duzen() {
+    tel = telSorgu.matches;
+    document.body.classList.toggle('tel', tel);
+    document.body.classList.remove('gizli');
+    el('panel').open = !tel && innerWidth >= 900;
   }
-  dar.addEventListener('change', yerlestir); yerlestir();
+  telSorgu.addEventListener('change', () => { duzen(); durum(oynuyor); requestAnimationFrame(boyutla); });
 
   // ---------- izdusum ----------
-  let W = 0, H = 0, cx, cy, cz, rx, ry, fx, fy, fz, ux, uy, uz, odak;
+  let W = 0, H = 0, Mx = 0, My = 0, Vw = 0, Vh = 0, oran = 1, kayX = 0, cx, cy, cz, rx, ry, fx, fy, fz, ux, uy, uz, odak;
   function kameraKur(f) {
     const K = V.kamera, i = 5 * f, az = K[i + 3] * Math.PI / 180, dep = (90 - K[i + 4]) * Math.PI / 180;
     cx = K[i]; cy = K[i + 1]; cz = K[i + 2];
     fx = Math.sin(az) * Math.cos(dep); fy = Math.cos(az) * Math.cos(dep); fz = -Math.sin(dep);
     rx = Math.cos(az); ry = -Math.sin(az);
     ux = ry * fz; uy = -rx * fz; uz = rx * fy - ry * fx;
-    odak = (H / 2) / Math.tan(V.fov * Math.PI / 360);
+    odak = (Vh / 2) / Math.tan(V.fov * Math.PI / 360);
   }
   // dunya -> kamera (saga, yukari, ileri); uzakta yer egriligi hesaba katilir
   function kam(a, i) {
     const dx = a[i] - cx, dy = a[i + 1] - cy, dz = a[i + 2] - (dx * dx + dy * dy) * RD - cz;
     return [dx * rx + dy * ry, dx * ux + dy * uy + dz * uz, dx * fx + dy * fy + dz * fz];
   }
-  const ex = p => W / 2 + odak * p[0] / p[2], ey = p => H / 2 - odak * p[1] / p[2];
+  const ex = p => Mx + odak * p[0] / p[2], ey = p => My - odak * p[1] / p[2];
   const kes = (a, b) => { const t = (YAKIN - a[2]) / (b[2] - a[2]); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, YAKIN]; };
 
   function cizgiEkle(a) {
@@ -141,7 +168,7 @@
     if (!W) return;
     kameraKur(kare);
     g.clearRect(0, 0, W, H);
-    const olcek = W / 1920;
+    const olcek = Vw / 1920;
     g.lineJoin = g.lineCap = 'round';
     if (!videoVar) {
       g.beginPath(); V.izgara.forEach(cizgiEkle);
@@ -153,16 +180,16 @@
       if (k.alan.length) {
         g.beginPath(); k.alan.forEach(alanEkle);
         g.globalAlpha = k.dolgu; g.fill();
-        g.globalAlpha = .95; g.lineWidth = Math.max(.7, k.kalin * olcek); g.stroke();
+        g.globalAlpha = .95; g.lineWidth = Math.max(.5 * oran, k.kalin * olcek); g.stroke();
       }
       if (k.cizgi.length) {
         g.beginPath(); k.cizgi.forEach(cizgiEkle);
-        g.globalAlpha = k.id === 'direk' ? .85 : 1; g.lineWidth = Math.max(.7, k.kalin * olcek); g.stroke();
+        g.globalAlpha = k.id === 'direk' ? .85 : 1; g.lineWidth = Math.max(.5 * oran, k.kalin * olcek); g.stroke();
       }
       g.globalAlpha = 1;
     }
     if (katmanlar[katmanlar.length - 1].acik) {
-      g.font = `600 ${Math.max(11, 26 * olcek)}px system-ui, "Segoe UI", sans-serif`;
+      g.font = `600 ${Math.max(11 * oran, 26 * olcek)}px system-ui, "Segoe UI", sans-serif`;
       g.textAlign = 'center'; g.lineWidth = Math.max(2, 5 * olcek); g.strokeStyle = '#000'; g.fillStyle = '#fff';
       for (const e of V.etiket) {
         const p = kam(e.p, 0);
@@ -182,9 +209,25 @@
     el('ara').value = kare;
   }
 
+  // video dikdortgeni: masaustunde tum kare sigar; telefonda ekrani doldurur, tasan kisim yana surukleyerek gezilir
   function boyutla() {
-    const r = tuval.getBoundingClientRect(), o = Math.min(2, window.devicePixelRatio || 1);
-    W = tuval.width = Math.round(r.width * o); H = tuval.height = Math.round(r.height * o); ciz();
+    const r = el('sahne').getBoundingClientRect();
+    if (!r.width) return;
+    oran = Math.min(2, window.devicePixelRatio || 1);
+    const vw = tel && doldur ? Math.max(r.width, r.height * 16 / 9) : Math.min(r.width, r.height * 16 / 9);
+    const vh = vw * 9 / 16, azami = Math.max(0, (vw - r.width) / 2);
+    kayX = Math.max(-azami, Math.min(azami, kayX));
+    const vx = (r.width - vw) / 2 + kayX, vy = (r.height - vh) / 2;
+    Object.assign(video.style, { left: vx + 'px', top: vy + 'px', width: vw + 'px', height: vh + 'px' });
+    W = Math.round(r.width * oran); H = Math.round(r.height * oran);
+    if (tuval.width !== W || tuval.height !== H) { tuval.width = W; tuval.height = H; }
+    Mx = (vx + vw / 2) * oran; My = (vy + vh / 2) * oran; Vw = vw * oran; Vh = vh * oran;
+    // goruntu kirpilinca videodaki Google atfi disarida kalabilir: kendi atif satirimizi goster
+    const atifGorunur = vx + .69 * vw >= 0 && vx + .95 * vw <= r.width + 2 && vy + .87 * vh <= r.height + 2;
+    // kirpildiysa hep goster; yalniz alt seridin altinda kaliyorsa serit aciksa goster
+    const seritAltinda = tel && vy + .87 * vh > r.height - 50;
+    el('atif').className = !videoVar ? '' : !atifGorunur ? 'hep' : seritAltinda ? 'seritli' : '';
+    ciz();
   }
   new ResizeObserver(boyutla).observe(el('sahne'));
 
@@ -192,14 +235,41 @@
   el('ara').max = N - 1;
   const git = f => { kare = Math.max(0, Math.min(N - 1, f)); if (videoVar) video.currentTime = (kare + .5) / V.fps; ciz(); };
   el('ara').oninput = e => git(+e.target.value);
-  function durum(d) { oynuyor = d; el('oynat').textContent = d ? '❚❚ Durdur' : '▶ Oynat'; }
+  let sayac = 0;
+  function goster() {
+    document.body.classList.remove('gizli'); clearTimeout(sayac);
+    if (tel && oynuyor) sayac = setTimeout(() => document.body.classList.add('gizli'), 3000);
+  }
+  function durum(d) { oynuyor = d; el('oynat').textContent = (d ? '❚❚' : '▶') + (tel ? '' : d ? ' Durdur' : ' Oynat'); goster(); }
   function oynatDurdur() {
     if (videoVar) { video.paused ? video.play() : video.pause(); return; }
     if (!oynuyor && kare >= N - 1) kare = 0;
     durum(!oynuyor); sonZaman = 0;
   }
   el('oynat').onclick = oynatDurdur;
-  tuval.onclick = oynatDurdur;
+  // haritaya dokunus: masaustunde oynat/durdur; telefonda oynarken seridi gizle/goster, yana surukleme goruntuyu gezdirir
+  let basX = null, basKay = 0, surukle = false;
+  tuval.addEventListener('pointerdown', e => { basX = e.clientX; basKay = kayX; surukle = false; tuval.setPointerCapture(e.pointerId); });
+  tuval.addEventListener('pointermove', e => {
+    if (basX === null) return;
+    const d = e.clientX - basX;
+    if (Math.abs(d) > 8) surukle = true;
+    if (surukle && tel) { kayX = basKay + d; boyutla(); }
+  });
+  tuval.addEventListener('pointercancel', () => { basX = null; });
+  tuval.addEventListener('pointerup', () => {
+    if (basX === null) return;
+    basX = null;
+    if (surukle) return;
+    if (!tel || !oynuyor) oynatDurdur();
+    else if (document.body.classList.contains('gizli')) goster();
+    else { clearTimeout(sayac); document.body.classList.add('gizli'); }
+  });
+  el('cubuk').addEventListener('pointerdown', goster);
+  el('cubuk').addEventListener('input', goster);
+  el('sigdir').onclick = () => { doldur = !doldur; kayX = 0; el('sigdir').textContent = doldur ? '▭' : '▣'; boyutla(); };
+  if (document.fullscreenEnabled) el('tam').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); };
+  else el('tam').remove();
   el('hiz').onchange = e => { video.playbackRate = +e.target.value; };
   addEventListener('keydown', e => {
     if (e.target.tagName === 'SELECT') return;
@@ -235,6 +305,11 @@
   video.addEventListener('pause', () => durum(false));
   video.addEventListener('error', () => { videoVar = false; el('uyari').style.display = 'block'; ciz(); });
   video.src = 'video.mp4';
+  duzen(); durum(false); boyutla();
+  if (tel && matchMedia('(orientation: portrait)').matches) {
+    el('ipucu').style.display = 'block';
+    setTimeout(() => { el('ipucu').style.display = 'none'; }, 4000);
+  }
 })();
 </script>
 </body>
