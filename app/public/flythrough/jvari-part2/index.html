@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Katmanlı uçuş</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0b0e13; color: #e8ebf0; font: 14px/1.4 system-ui, "Segoe UI", sans-serif; }
+  #sahne { position: relative; width: min(100vw, calc((100vh - 64px) * 16 / 9)); aspect-ratio: 16 / 9; margin: 0 auto; background: #10151d; overflow: hidden; }
+  #sahne video, #sahne canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #baslik { position: absolute; left: 12px; top: 10px; background: rgba(8,10,14,.82); border: 1px solid #ffffff2a; border-radius: 8px; padding: 8px 12px; pointer-events: none; }
+  #baslik b { display: block; font-size: 15px; }
+  #baslik span { color: #aab4c3; }
+  #panel { position: absolute; right: 12px; top: 10px; background: rgba(8,10,14,.86); border: 1px solid #ffffff2a; border-radius: 8px; min-width: 210px; max-height: calc(100% - 20px); overflow: auto; }
+  #panel summary { cursor: pointer; padding: 9px 12px; font-weight: 600; user-select: none; }
+  #liste { padding: 0 6px 8px; }
+  #liste label { display: flex; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 6px; cursor: pointer; }
+  #liste label:hover { background: #ffffff14; }
+  #liste i { width: 16px; height: 10px; border-radius: 3px; flex: none; }
+  #panel.alt { position: static; margin: 0 10px 14px; max-height: none; font-size: 14px; }
+  #panel.alt #liste { display: grid; grid-template-columns: 1fr 1fr; }
+  .tum { display: flex; gap: 6px; padding: 4px 6px 0; }
+  button, select { background: #1b222d; color: #e8ebf0; border: 1px solid #ffffff30; border-radius: 6px; padding: 6px 11px; font: inherit; cursor: pointer; }
+  #cubuk { height: 64px; display: flex; align-items: center; gap: 10px; padding: 0 12px; max-width: 1920px; margin: 0 auto; }
+  #ara { flex: 1; min-width: 60px; }
+  #bilgi { min-width: 170px; text-align: right; color: #aab4c3; font-variant-numeric: tabular-nums; }
+  #uyari { position: absolute; left: 12px; bottom: 10px; background: rgba(120,70,0,.9); border-radius: 6px; padding: 5px 10px; font-size: 12px; display: none; }
+  @media (max-width: 700px) { #baslik span, #bilgi { display: none; } #panel { min-width: 0; font-size: 12px; } #baslik { font-size: 12px; } }
+</style>
+</head>
+<body>
+<div id="sahne">
+  <video id="video" muted playsinline preload="auto" poster="kapak.jpg"></video>
+  <canvas id="ciz"></canvas>
+  <div id="baslik"><b></b><span></span></div>
+  <details id="panel" open><summary>Katmanlar</summary>
+    <div class="tum"><button id="hepsi">Tümü</button><button id="hic">Hiçbiri</button></div>
+    <div id="liste"></div>
+  </details>
+  <div id="uyari">Video henüz yok: yalnızca katmanlar ve arazi ızgarası gösteriliyor.</div>
+</div>
+<div id="cubuk">
+  <button id="oynat">▶ Oynat</button>
+  <input id="ara" type="range" min="0" value="0" step="1" aria-label="Videoda konum">
+  <select id="hiz" aria-label="Hız"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+  <div id="bilgi"></div>
+</div>
+<script src="veri.js"></script>
+<script>
+(function () {
+  const V = window.VERI, el = id => document.getElementById(id);
+  const video = el('video'), tuval = el('ciz'), g = tuval.getContext('2d');
+  const N = V.kare, YAKIN = 5, RD = 1 / (2 * 6371000);
+  let videoVar = true, kare = 0, oynuyor = false, sonZaman = 0;
+
+  el('baslik').firstChild.textContent = V.baslik; el('baslik').lastChild.textContent = V.alt;
+  document.title = V.baslik + ' · ' + V.alt;
+
+  // ---------- katman listesi ----------
+  const katmanlar = V.katman.filter(k => k.alan.length || k.cizgi.length);
+  katmanlar.push({ id: 'no', ad: 'Direk numaraları', renk: '#ffffff', acik: true, alan: [], cizgi: [] });
+  let kayitli = {};
+  try { kayitli = JSON.parse(localStorage.getItem('katman-secim') || '{}'); } catch (e) {}
+  katmanlar.forEach(k => { if (k.id in kayitli) k.acik = kayitli[k.id]; });
+  // alanlari ayni yonde dolas: ust uste binen alanlar birbirini silmesin
+  katmanlar.forEach(k => k.alan.forEach(a => {
+    let s = 0; const m = a.length / 3;
+    for (let i = 0; i < m; i++) { const j = (i + 1) % m; s += a[3 * i] * a[3 * j + 1] - a[3 * j] * a[3 * i + 1]; }
+    if (s < 0) for (let i = 0, j = m - 1; i < j; i++, j--) for (let c = 0; c < 3; c++) { const t = a[3 * i + c]; a[3 * i + c] = a[3 * j + c]; a[3 * j + c] = t; }
+  }));
+  const kutular = new Map();
+  [...katmanlar].reverse().forEach(k => {
+    const l = document.createElement('label'), c = document.createElement('input'), i = document.createElement('i');
+    c.type = 'checkbox'; c.checked = k.acik; i.style.background = k.renk;
+    c.onchange = () => { k.acik = c.checked; kaydet(); ciz(); };
+    l.append(c, i, document.createTextNode(k.ad)); el('liste').append(l); kutular.set(k, c);
+  });
+  function kaydet() { try { localStorage.setItem('katman-secim', JSON.stringify(Object.fromEntries(katmanlar.map(k => [k.id, k.acik])))); } catch (e) {} }
+  const hepsini = d => { katmanlar.forEach(k => { k.acik = d; kutular.get(k).checked = d; }); kaydet(); ciz(); };
+  el('hepsi').onclick = () => hepsini(true);
+  el('hic').onclick = () => hepsini(false);
+  const dar = matchMedia('(max-width: 700px) and (orientation: portrait)');
+  function yerlestir() {
+    const p = el('panel');
+    if (dar.matches) { document.body.append(p); p.classList.add('alt'); p.open = true; }
+    else { el('sahne').append(p); p.classList.remove('alt'); p.open = innerWidth >= 900; }
+  }
+  dar.addEventListener('change', yerlestir); yerlestir();
+
+  // ---------- izdusum ----------
+  let W = 0, H = 0, cx, cy, cz, rx, ry, fx, fy, fz, ux, uy, uz, odak;
+  function kameraKur(f) {
+    const K = V.kamera, i = 5 * f, az = K[i + 3] * Math.PI / 180, dep = (90 - K[i + 4]) * Math.PI / 180;
+    cx = K[i]; cy = K[i + 1]; cz = K[i + 2];
+    fx = Math.sin(az) * Math.cos(dep); fy = Math.cos(az) * Math.cos(dep); fz = -Math.sin(dep);
+    rx = Math.cos(az); ry = -Math.sin(az);
+    ux = ry * fz; uy = -rx * fz; uz = rx * fy - ry * fx;
+    odak = (H / 2) / Math.tan(V.fov * Math.PI / 360);
+  }
+  // dunya -> kamera (saga, yukari, ileri); uzakta yer egriligi hesaba katilir
+  function kam(a, i) {
+    const dx = a[i] - cx, dy = a[i + 1] - cy, dz = a[i + 2] - (dx * dx + dy * dy) * RD - cz;
+    return [dx * rx + dy * ry, dx * ux + dy * uy + dz * uz, dx * fx + dy * fy + dz * fz];
+  }
+  const ex = p => W / 2 + odak * p[0] / p[2], ey = p => H / 2 - odak * p[1] / p[2];
+  const kes = (a, b) => { const t = (YAKIN - a[2]) / (b[2] - a[2]); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, YAKIN]; };
+
+  function cizgiEkle(a) {
+    let once = kam(a, 0), kalem = false;
+    for (let i = 3; i < a.length; i += 3) {
+      const p = kam(a, i);
+      let u = once, v = p; once = p;
+      if (u[2] < YAKIN && v[2] < YAKIN) { kalem = false; continue; }
+      if (u[2] < YAKIN) { u = kes(u, v); kalem = false; }
+      let kesik = false;
+      if (v[2] < YAKIN) { v = kes(u, v); kesik = true; }
+      if (!kalem) g.moveTo(ex(u), ey(u));
+      g.lineTo(ex(v), ey(v));
+      kalem = !kesik;
+    }
+  }
+  function alanEkle(a) {
+    const p = [];
+    for (let i = 0; i < a.length; i += 3) p.push(kam(a, i));
+    const q = [];
+    for (let i = 0; i < p.length; i++) {
+      const u = p[i], v = p[(i + 1) % p.length], iu = u[2] >= YAKIN, iv = v[2] >= YAKIN;
+      if (iu) q.push(u);
+      if (iu !== iv) q.push(kes(u, v));
+    }
+    if (q.length < 3) return;
+    g.moveTo(ex(q[0]), ey(q[0]));
+    for (let i = 1; i < q.length; i++) g.lineTo(ex(q[i]), ey(q[i]));
+    g.closePath();
+  }
+
+  function ciz() {
+    if (!W) return;
+    kameraKur(kare);
+    g.clearRect(0, 0, W, H);
+    const olcek = W / 1920;
+    g.lineJoin = g.lineCap = 'round';
+    if (!videoVar) {
+      g.beginPath(); V.izgara.forEach(cizgiEkle);
+      g.strokeStyle = '#6b7788'; g.globalAlpha = .35; g.lineWidth = Math.max(.6, olcek); g.stroke(); g.globalAlpha = 1;
+    }
+    for (const k of katmanlar) {
+      if (!k.acik || k.id === 'no') continue;
+      g.fillStyle = g.strokeStyle = k.renk;
+      if (k.alan.length) {
+        g.beginPath(); k.alan.forEach(alanEkle);
+        g.globalAlpha = k.dolgu; g.fill();
+        g.globalAlpha = .95; g.lineWidth = Math.max(.7, k.kalin * olcek); g.stroke();
+      }
+      if (k.cizgi.length) {
+        g.beginPath(); k.cizgi.forEach(cizgiEkle);
+        g.globalAlpha = k.id === 'direk' ? .85 : 1; g.lineWidth = Math.max(.7, k.kalin * olcek); g.stroke();
+      }
+      g.globalAlpha = 1;
+    }
+    if (katmanlar[katmanlar.length - 1].acik) {
+      g.font = `600 ${Math.max(11, 26 * olcek)}px system-ui, "Segoe UI", sans-serif`;
+      g.textAlign = 'center'; g.lineWidth = Math.max(2, 5 * olcek); g.strokeStyle = '#000'; g.fillStyle = '#fff';
+      for (const e of V.etiket) {
+        const p = kam(e.p, 0);
+        if (p[2] < 40 || p[2] > 4000) continue;
+        g.strokeText(e.m, ex(p), ey(p)); g.fillText(e.m, ex(p), ey(p));
+      }
+    }
+    // bilgi: kameranin onundeki ilk direk
+    let sonraki = null, enAz = 1e12;
+    for (const e of V.etiket) {
+      const p = kam(e.p, 0), d = Math.hypot(e.p[0] - cx, e.p[1] - cy);
+      if (p[2] > 0 && d < enAz) { enAz = d; sonraki = e.m; }
+    }
+    const sn = Math.floor(kare / V.fps), top = Math.floor(N / V.fps);
+    const mm = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    el('bilgi').textContent = (sonraki ? 'Direk ' + sonraki + ' · ' : '') + mm(sn) + ' / ' + mm(top);
+    el('ara').value = kare;
+  }
+
+  function boyutla() {
+    const r = tuval.getBoundingClientRect(), o = Math.min(2, window.devicePixelRatio || 1);
+    W = tuval.width = Math.round(r.width * o); H = tuval.height = Math.round(r.height * o); ciz();
+  }
+  new ResizeObserver(boyutla).observe(el('sahne'));
+
+  // ---------- oynatma ----------
+  el('ara').max = N - 1;
+  const git = f => { kare = Math.max(0, Math.min(N - 1, f)); if (videoVar) video.currentTime = (kare + .5) / V.fps; ciz(); };
+  el('ara').oninput = e => git(+e.target.value);
+  function durum(d) { oynuyor = d; el('oynat').textContent = d ? '❚❚ Durdur' : '▶ Oynat'; }
+  function oynatDurdur() {
+    if (videoVar) { video.paused ? video.play() : video.pause(); return; }
+    if (!oynuyor && kare >= N - 1) kare = 0;
+    durum(!oynuyor); sonZaman = 0;
+  }
+  el('oynat').onclick = oynatDurdur;
+  tuval.onclick = oynatDurdur;
+  el('hiz').onchange = e => { video.playbackRate = +e.target.value; };
+  addEventListener('keydown', e => {
+    if (e.target.tagName === 'SELECT') return;
+    if (e.code === 'Space') { e.preventDefault(); oynatDurdur(); }
+    if (e.code === 'ArrowRight') git(kare + V.fps * 2);
+    if (e.code === 'ArrowLeft') git(kare - V.fps * 2);
+  });
+
+  // video varsa kareyi videodan, yoksa kendi saatinden al
+  let kayan = 0;
+  function dongu(t) {
+    if (videoVar) {
+      if (!('requestVideoFrameCallback' in video) && !video.paused) { kare = Math.min(N - 1, Math.floor(video.currentTime * V.fps)); ciz(); }
+    } else if (oynuyor) {
+      if (sonZaman) {
+        kayan += (t - sonZaman) / 1000 * V.fps * +el('hiz').value;
+        const adim = Math.floor(kayan); kayan -= adim;
+        if (adim) { kare = Math.min(N - 1, kare + adim); ciz(); if (kare >= N - 1) durum(false); }
+      }
+      sonZaman = t;
+    }
+    requestAnimationFrame(dongu);
+  }
+  requestAnimationFrame(dongu);
+
+  if ('requestVideoFrameCallback' in video) {
+    const her = (_, m) => { kare = Math.max(0, Math.min(N - 1, Math.round(m.mediaTime * V.fps))); ciz(); video.requestVideoFrameCallback(her); };
+    video.requestVideoFrameCallback(her);
+  }
+  video.addEventListener('loadeddata', () => { video.playbackRate = +el('hiz').value; ciz(); });
+  video.addEventListener('seeked', () => { kare = Math.max(0, Math.min(N - 1, Math.floor(video.currentTime * V.fps))); ciz(); });
+  video.addEventListener('play', () => durum(true));
+  video.addEventListener('pause', () => durum(false));
+  video.addEventListener('error', () => { videoVar = false; el('uyari').style.display = 'block'; ciz(); });
+  video.src = 'video.mp4';
+})();
+</script>
+</body>
+</html>
