@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact</title>
+<style>
+:root{--navy:#1F4E78;--orange:#f47230;--bg:#F4F6F9;--card:#fff;--line:#D9DEE5;--ink:#1C2733;--mut:#5B6B7B}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.5}
+header{background:var(--navy);color:#fff;padding:14px 20px}
+header h1{margin:0;font-size:20px;font-weight:600}
+main{max-width:640px;margin:28px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+p.lead{margin:0 0 18px;color:#33475B}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 4px;color:var(--navy)}
+input,select,textarea{width:100%;font:inherit;padding:9px 11px;border:1px solid #b9c2cd;border-radius:8px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid #257de0;border-color:#257de0}
+textarea{min-height:150px;resize:vertical}
+button{margin-top:18px;font:inherit;font-weight:600;padding:10px 22px;border:0;border-radius:8px;background:var(--orange);color:#fff;cursor:pointer}
+button:hover{filter:brightness(1.07)}
+.note{margin-top:14px;font-size:13px;color:var(--mut)}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+</style>
+</head>
+<body>
+<header><h1>Contact</h1></header>
+<main>
+  <div class="card">
+    <p class="lead">Questions, corrections or suggestions about the training animations? Write to us here.</p>
+    <form name="contact" method="POST" action="/contact/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="contact">
+      <p class="hp"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" maxlength="100" required autocomplete="name">
+      <label for="email">Your email (so we can reply)</label>
+      <input id="email" name="email" type="email" maxlength="200" required autocomplete="email">
+      <label for="topic">Topic</label>
+      <select id="topic" name="topic">
+        <option>Question</option>
+        <option>Correction</option>
+        <option>Suggestion for a new video</option>
+        <option>Other enquiry</option>
+      </select>
+      <label for="message">Message</label>
+      <textarea id="message" name="message" maxlength="4000" required></textarea>
+      <button type="submit">Send message</button>
+      <p class="note">Your message and email address are stored only so that we can read and answer your message. They are not shared with anyone.</p>
+    </form>
+  </div>
+</main>
+</body>
+</html>
