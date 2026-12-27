@@ -1,0 +1,38 @@
+.offline-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 3500;
+  margin: 0 auto;
+  width: fit-content;
+  max-width: min(560px, 100vw);
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: #1f2937;
+  color: #f3f4f6;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.offline-bar.is-offline { background: #78350f; }
+.offline-bar p { margin: 0; }
+.offline-bar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.offline-bar button {
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.offline-bar button.offline-bar-count { border-color: transparent; padding-inline: 0; font-weight: 600; }
+.offline-bar ul { margin: 6px 0 0; padding: 0; max-height: 40vh; overflow-y: auto; list-style: none; }
+.offline-bar li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0; border-top: 1px solid rgba(255, 255, 255, 0.15); }
+.offline-bar em { display: block; color: #fecaca; font-style: normal; }
+/* Room to scroll the last buttons of a page out from under the bar */
+body:has(.offline-bar) .asset-editor { padding-bottom: 110px; }
+body:has(.offline-bar) .ck-page { padding-bottom: 110px; }
+@media print { .offline-bar { display: none; } }

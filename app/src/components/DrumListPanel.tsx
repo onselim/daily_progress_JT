@@ -1,6 +1,5 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import * as XLSX from 'xlsx';
 import { useLanguage } from '../lib/i18n/LanguageContext';
 import { Part1EtapPlan } from './ConductorDrumsView';
 import {
@@ -110,6 +109,7 @@ export function DrumListPanel({
     try {
       const sheets: unknown[][][] = [];
       for (const f of Array.from(files)) {
+        const XLSX = await import('xlsx');
         const wb = XLSX.read(await f.arrayBuffer(), { type: 'array' });
         for (const n of wb.SheetNames) sheets.push(XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true, defval: null }) as unknown[][]);
       }

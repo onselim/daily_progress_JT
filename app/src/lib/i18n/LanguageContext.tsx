@@ -1,21 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { DEFAULT_LANGUAGE, RTL_LANGUAGES, isLanguageCode, parseLanguageList, type LanguageCode } from './languages';
+import { RTL_LANGUAGES, type LanguageCode } from './languages';
 import { localizeDigits } from './localizeDigits';
+import { STORAGE_KEY, dictionary, loadLanguages, startLanguages } from './dictionaries';
 import { en, type TranslationKey } from './translations/en';
-import { tr } from './translations/tr';
-import { ar } from './translations/ar';
-import { ru } from './translations/ru';
-import { ka } from './translations/ka';
-import { fr } from './translations/fr';
-import { de } from './translations/de';
-import { es } from './translations/es';
-import { ku } from './translations/ku';
 import { translateConfigLabel } from './configLabelTranslations';
-
-const DICTIONARIES: Record<LanguageCode, Record<TranslationKey, string>> = { en, tr, ar, ru, ka, fr, de, es, ku };
-
-const STORAGE_KEY = 'app_language';
 
 type TranslateParams = Record<string, string | number>;
 
@@ -45,18 +34,9 @@ function interpolate(template: string, params?: TranslateParams): string {
  * worth of content in one page load and so can't rely on a single "current app
  * language" from context for all of it. */
 export function translate(language: LanguageCode, key: TranslationKey, params?: TranslateParams): string {
-  const dict = DICTIONARIES[language];
+  const dict = dictionary(language);
   const template = dict[key] ?? en[key] ?? key;
   return interpolate(template, params);
-}
-
-function readStoredLanguage(): LanguageCode {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    return isLanguageCode(stored) ? stored : DEFAULT_LANGUAGE;
-  } catch {
-    return DEFAULT_LANGUAGE;
-  }
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
@@ -68,13 +48,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   // the page title) -- the sheets themselves render every requested language
   // regardless of this single value.
   const [searchParams] = useSearchParams();
-  const [language, setLanguageState] = useState<LanguageCode>(() => {
-    const urlLang = searchParams.get('lang');
-    if (isLanguageCode(urlLang)) return urlLang;
-    const multi = parseLanguageList(searchParams.get('langs'));
-    if (multi.length > 0) return multi[0];
-    return readStoredLanguage();
-  });
+  const [language, setLanguageState] = useState<LanguageCode>(() => startLanguages(searchParams)[0]);
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -82,7 +56,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [language]);
 
   const setLanguage = useCallback((code: LanguageCode) => {
-    setLanguageState(code);
+    void loadLanguages([code]).then(() => setLanguageState(code));
     try {
       localStorage.setItem(STORAGE_KEY, code);
     } catch {

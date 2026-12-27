@@ -68,6 +68,10 @@ export interface ProjectModulesState {
   reload: () => void;
 }
 
+export function readProjectModules(projectId: string) {
+  return supabase.from('project_config').select('key, value').eq('project_id', projectId).in('key', ['enabled_modules', 'distribution_lists']);
+}
+
 export function useProjectModules(projectId: string | undefined): ProjectModulesState {
   const [enabled, setEnabled] = useState<Record<string, boolean>>({});
   const [lists, setLists] = useState<DistributionLists>({ default: { ...EMPTY_SET }, byType: {} });
@@ -78,12 +82,7 @@ export function useProjectModules(projectId: string | undefined): ProjectModules
     if (!projectId) return;
     let cancelled = false;
     setLoading(true);
-    supabase
-      .from('project_config')
-      .select('key, value')
-      .eq('project_id', projectId)
-      .in('key', ['enabled_modules', 'distribution_lists'])
-      .then(({ data }) => {
+    readProjectModules(projectId).then(({ data }) => {
         if (cancelled) return;
         const en = data?.find((r) => r.key === 'enabled_modules')?.value;
         const dl = data?.find((r) => r.key === 'distribution_lists')?.value as DistributionLists | undefined;

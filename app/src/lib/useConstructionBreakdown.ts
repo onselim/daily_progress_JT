@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from './supabase';
 import type { WorkItemConfig } from './useProjectConfig';
+import { constructionItemPercents, weightedPercent } from './progressMath';
 
 export interface WorkItemBreakdown {
   key: string;
@@ -55,27 +56,17 @@ export function useConstructionBreakdown(projectId: string | undefined, workItem
         if (cancelled) return;
         const total = totalAssets ?? 0;
 
-        const completedByKey: Record<string, number> = {};
-        for (const key of completedKeys) {
-          completedByKey[key] = (completedByKey[key] ?? 0) + 1;
-        }
+        const percentByKey = constructionItemPercents(completedKeys, workItems.map((w) => w.key), total);
 
         const breakdown: WorkItemBreakdown[] = workItems.map((item) => ({
           key: item.key,
           label: item.label,
           weight: item.weight,
-          percentComplete: total > 0 ? ((completedByKey[item.key] ?? 0) / total) * 100 : 0,
+          percentComplete: percentByKey[item.key],
         }));
 
-        const totalWeight = workItems.reduce((sum, item) => sum + item.weight, 0);
-        const overall =
-          totalWeight > 0
-            ? (breakdown.reduce((sum, item) => sum + (item.percentComplete / 100) * item.weight, 0) / totalWeight) *
-              100
-            : 0;
-
         setItems(breakdown);
-        setOverallPercent(overall);
+        setOverallPercent(weightedPercent(breakdown));
         setLoading(false);
       });
 

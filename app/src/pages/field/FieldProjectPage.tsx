@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useAuth } from '../../lib/AuthContext';
 import { useProjectBySlug } from '../../lib/useProject';
@@ -7,6 +7,8 @@ import { useRestrictedToday } from '../../lib/useRestrictedToday';
 import { useAssets } from '../../lib/useAssets';
 import { useWorkItemsConfig } from '../../lib/useProjectConfig';
 import { useLanguage } from '../../lib/i18n/LanguageContext';
+import { onSynced } from '../../lib/offline/sync';
+import { refreshSnapshot } from '../../lib/offline/snapshot';
 import { AssetWorkspace } from '../../components/AssetWorkspace';
 import { ProjectProgressBar } from '../../components/ProjectProgressBar';
 import { DailyPlanRow } from '../../components/DailyPlanRow';
@@ -22,6 +24,28 @@ export default function FieldProjectPage() {
   const { assets } = useAssets(project?.id);
   const { workItems } = useWorkItemsConfig(project?.id);
   const [dailyRefreshSignal, setDailyRefreshSignal] = useState(0);
+
+  // Keeps a copy of all towers on the device for places without a connection, renewed after waiting entries were sent.
+  const projectId = project?.id;
+  useEffect(() => {
+    if (!projectId) return;
+    const refresh = (force: boolean) => void refreshSnapshot(projectId, new Date().toISOString().slice(0, 10), force);
+    refresh(false);
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') refresh(false);
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('online', onVisible);
+    const stop = onSynced(() => {
+      refresh(true);
+      setDailyRefreshSignal((s) => s + 1);
+    });
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('online', onVisible);
+      stop();
+    };
+  }, [projectId]);
 
   if (loading) return <div className="page-loading">{t('common.loading')}</div>;
   if (error || !project) return <div className="page-loading">{t('common.projectNotFound')}</div>;

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useProjectRoles } from '../../lib/useProjectRoles';
 import { useProjectBySlug } from '../../lib/useProject';
@@ -21,7 +21,7 @@ import '../../components/checklists/checklist.css';
 /** One tower's checklist: fill in (form), preview / print the paper-style sheet in English + a chosen language. */
 export default function ChecklistPage() {
   const { slug, templateKey = 'foundation', assetCode = '' } = useParams<{ slug: string; templateKey: string; assetCode: string }>();
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const template = TEMPLATES[templateKey];
   const { project, loading: projectLoading } = useProjectBySlug(slug);
   const { assets, loading: assetsLoading } = useAssets(project?.id);
@@ -29,7 +29,7 @@ export default function ChecklistPage() {
   const navigate = useNavigate();
   const { roles } = useProjectRoles();
   const isAdmin = roles.some((r) => r.project.slug === slug && r.role === 'admin');
-  const { instance, loading, error, save, reload, notifyGate, resetGate, deleteChecklist } = useChecklist(project?.id, asset?.id, templateKey, template?.version ?? 1);
+  const { instance, loading, error, notOnDevice, save, reload, notifyGate, resetGate, deleteChecklist } = useChecklist(project?.id, asset?.id, templateKey, template?.version ?? 1);
 
   const [data, setData] = useState<ChecklistData>({});
   const [gates, setGates] = useState<GatesState>({});
@@ -52,9 +52,14 @@ export default function ChecklistPage() {
   const branding = useChecklistBranding(project);
   const modules = useProjectModules(project?.id);
 
+  const loadedFor = useRef<string | null>(null);
+
   // Load saved values, then fill still-empty fields from the tower record (type, setting level, leg extensions).
   useEffect(() => {
     if (!asset || loading || !template) return;
+    // The first checklist of a tower gets its number only when it reaches the server: do not throw away what was typed since.
+    if (dirty && loadedFor.current === asset.id) return;
+    loadedFor.current = asset.id;
     const saved = instance?.data ?? {};
     const filled = prefillFromAsset(template, asset, saved, project?.slug ?? '');
     setData({ ...filled, ...saved });
@@ -79,6 +84,7 @@ export default function ChecklistPage() {
   if (!template) return <div className="page-loading">Unknown checklist: {templateKey}</div>;
   if (projectLoading || assetsLoading || loading || modules.loading || !branding) return <div className="page-loading">…</div>;
   if (!project || !asset) return <div className="page-loading">Tower {assetCode} not found.</div>;
+  if (notOnDevice) return <div className="page-loading">{t('offline.notOnDevice')}</div>;
   if (!modules.isEnabled(`checklist.${templateKey}`)) return <div className="page-loading">This checklist module is not enabled for this project (Admin → Modules &amp; lists).</div>;
 
   const overall = overallStatus(template, gates);
@@ -97,10 +103,10 @@ export default function ChecklistPage() {
   }
 
   async function doSave(action: string, detail?: Record<string, unknown>) {
-    const { error: err, id } = await save({ data, doc_no: docNo, rev }, { action, detail });
+    const { error: err, id, queued } = await save({ data, doc_no: docNo, rev }, { action, detail }, asset!.asset_code);
     if (err) setMessage(err);
     else {
-      setMessage(lab('ui.saved', language));
+      setMessage(queued ? t('offline.savedOnDevice') : lab('ui.saved', language));
       setDirty(false);
     }
     return err ? null : id;

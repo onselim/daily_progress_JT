@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from './supabase';
 import type { WorkItemConfig } from './useProjectConfig';
+import { weightedPercent } from './progressMath';
 
 export interface DesignItemBreakdown {
   key: string;
@@ -35,14 +36,8 @@ export function useDesignBreakdown(projectId: string | undefined) {
         percentComplete: percentByKey[item.key] ?? 0,
       }));
 
-      const totalWeight = config.reduce((sum, item) => sum + item.weight, 0);
-      const overall =
-        totalWeight > 0
-          ? (breakdown.reduce((sum, item) => sum + (item.percentComplete / 100) * item.weight, 0) / totalWeight) * 100
-          : 0;
-
       setItems(breakdown);
-      setOverallPercent(overall);
+      setOverallPercent(weightedPercent(breakdown));
       setLoading(false);
     });
   }, [projectId]);

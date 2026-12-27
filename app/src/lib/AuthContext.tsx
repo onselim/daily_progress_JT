@@ -1,6 +1,8 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { Session, User } from '@supabase/supabase-js';
-import { supabase } from './supabase';
+import { storedSession, supabase } from './supabase';
+import { clearSnapshots } from './offline/db';
+import { clearReads } from './offline/net';
 
 interface AuthContextValue {
   session: Session | null;
@@ -23,6 +25,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
 
     const { data: listener } = supabase.auth.onAuthStateChange((event, newSession) => {
+      // Without a connection an expired session cannot be renewed and is reported as missing. It is still in this browser and
+      // gets renewed as soon as there is a connection, so keep the user in the app.
+      if (!newSession && event === 'INITIAL_SESSION' && storedSession()) return;
       setSession(newSession);
       // Fires when a recovery-email link (or an invite link, which Supabase treats the
       // same way) is opened -- regardless of which page it lands on, since Site URL is
@@ -44,6 +49,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   async function signOut() {
     await supabase.auth.signOut();
+    // Copies of project data do not stay on the device; entries that were not sent yet do, for the next sign-in.
+    await Promise.allSettled([clearReads(), clearSnapshots()]);
   }
 
   return (

@@ -1,35 +1,42 @@
+import { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './lib/AuthContext';
 import { LanguageProvider } from './lib/i18n/LanguageContext';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { RequireProjectRole } from './components/RequireProjectRole';
-import HomePage from './pages/HomePage';
-import LoginPage from './pages/LoginPage';
-import AcceptInvitePage from './pages/AcceptInvitePage';
-import ProjectPickerPage from './pages/ProjectPickerPage';
-import AdminProjectPage from './pages/admin/AdminProjectPage';
-import NewProjectPage from './pages/admin/NewProjectPage';
-import EditWorkItemsPage from './pages/admin/EditWorkItemsPage';
-import EditDesignItemsPage from './pages/admin/EditDesignItemsPage';
-import EditSupplyItemsPage from './pages/admin/EditSupplyItemsPage';
-import ReportSettingsPage from './pages/admin/ReportSettingsPage';
-import TeamPage from './pages/admin/TeamPage';
-import ModulesPage from './pages/admin/ModulesPage';
-import DrumListPrintPage from './pages/admin/DrumListPrintPage';
-import SupplyStatusPage from './pages/admin/SupplyStatusPage';
-import FieldProjectPage from './pages/field/FieldProjectPage';
-import ChecklistPage from './pages/field/ChecklistPage';
-import ChecklistDemoPage from './pages/ChecklistDemoPage';
-import ChecklistReviewPage from './pages/ChecklistReviewPage';
-import PublicViewerPage from './pages/PublicViewerPage';
-import PrintReportPage from './pages/PrintReportPage';
-import ArLaunchPage from './pages/ArLaunchPage';
-import NotFoundPage from './pages/NotFoundPage';
+import { OfflineBar } from './components/OfflineBar';
+import { PageBoundary } from './components/PageBoundary';
+
+// Every page is its own file, downloaded when it is first opened.
+const HomePage = lazy(() => import('./pages/HomePage'));
+const LoginPage = lazy(() => import('./pages/LoginPage'));
+const AcceptInvitePage = lazy(() => import('./pages/AcceptInvitePage'));
+const ProjectPickerPage = lazy(() => import('./pages/ProjectPickerPage'));
+const AdminProjectPage = lazy(() => import('./pages/admin/AdminProjectPage'));
+const NewProjectPage = lazy(() => import('./pages/admin/NewProjectPage'));
+const EditWorkItemsPage = lazy(() => import('./pages/admin/EditWorkItemsPage'));
+const EditDesignItemsPage = lazy(() => import('./pages/admin/EditDesignItemsPage'));
+const EditSupplyItemsPage = lazy(() => import('./pages/admin/EditSupplyItemsPage'));
+const ReportSettingsPage = lazy(() => import('./pages/admin/ReportSettingsPage'));
+const TeamPage = lazy(() => import('./pages/admin/TeamPage'));
+const ModulesPage = lazy(() => import('./pages/admin/ModulesPage'));
+const DrumListPrintPage = lazy(() => import('./pages/admin/DrumListPrintPage'));
+const SupplyStatusPage = lazy(() => import('./pages/admin/SupplyStatusPage'));
+const FieldProjectPage = lazy(() => import('./pages/field/FieldProjectPage'));
+const ChecklistPage = lazy(() => import('./pages/field/ChecklistPage'));
+const ChecklistDemoPage = lazy(() => import('./pages/ChecklistDemoPage'));
+const ChecklistReviewPage = lazy(() => import('./pages/ChecklistReviewPage'));
+const PublicViewerPage = lazy(() => import('./pages/PublicViewerPage'));
+const PrintReportPage = lazy(() => import('./pages/PrintReportPage'));
+const ArLaunchPage = lazy(() => import('./pages/ArLaunchPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 export default function App() {
   return (
     <LanguageProvider>
     <AuthProvider>
+      <PageBoundary>
+      <Suspense fallback={<div className="page-loading">…</div>}>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<LoginPage />} />
@@ -80,6 +87,9 @@ export default function App() {
         <Route path="/:slug" element={<PublicViewerPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      </Suspense>
+      </PageBoundary>
+      <OfflineBar />
     </AuthProvider>
     </LanguageProvider>
   );

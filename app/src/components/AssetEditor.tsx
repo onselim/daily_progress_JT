@@ -1,4 +1,4 @@
-import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../lib/AuthContext';
 import { useWorkItemsConfig, type WorkItemConfig } from '../lib/useProjectConfig';
@@ -22,6 +22,10 @@ import { ChecklistLink } from './checklists/ChecklistLink';
 import './checklists/checklist.css';
 import { utmToLatLng } from '../lib/utmToLatLng';
 import { arExcavationUrl, arStringingUrl, stubSettingsUrl } from '../lib/arLinks';
+import { FRESH_ONLY_HEADER, FRESH_SOON, isNetworkError } from '../lib/offline/net';
+import { applyProgress, diffProgress, type ProgressFormState } from '../lib/offline/queueCore';
+import { onSynced, pendingFor, queueProgress, syncNow } from '../lib/offline/sync';
+import { EDITOR_ASSET_COLUMNS, assetFromSnapshot, type EditorAsset, type EditorLog, type EditorWorkItem } from '../lib/offline/snapshot';
 import { useLanguage } from '../lib/i18n/LanguageContext';
 import type { TranslationKey } from '../lib/i18n/translations/en';
 
@@ -75,6 +79,42 @@ function statusFromPercent(percent: number): WorkItemStatus {
 
 function todayIso() {
   return new Date().toISOString().slice(0, 10);
+}
+
+interface EditorData {
+  asset: EditorAsset | null;
+  workItems: EditorWorkItem[];
+  log: EditorLog | null;
+  /** read from the copy on this device, which may be hours old */
+  fromCopy?: boolean;
+}
+
+/** Reads one tower from the server, or from the copy on this device when there is no connection. null = neither has it. */
+async function loadEditorData(projectId: string, assetId: string): Promise<EditorData | null> {
+  const [assetRes, workItemsRes, logRes] = await Promise.all([
+    supabase.from('assets').select(EDITOR_ASSET_COLUMNS).eq('id', assetId).maybeSingle().setHeader(FRESH_ONLY_HEADER, FRESH_SOON),
+    supabase
+      .from('asset_work_items')
+      .select('asset_id, work_item_key, percent_complete, completed_at, quantity_percent')
+      .eq('asset_id', assetId)
+      .setHeader(FRESH_ONLY_HEADER, FRESH_SOON),
+    supabase
+      .from('asset_daily_log')
+      .select('asset_id, site_access_status, restriction_reason, completed_today, planned_tomorrow')
+      .eq('asset_id', assetId)
+      .eq('log_date', todayIso())
+      .maybeSingle()
+      .setHeader(FRESH_ONLY_HEADER, FRESH_SOON),
+  ]);
+  if ([assetRes.error, workItemsRes.error, logRes.error].some((e) => e && isNetworkError(e))) {
+    const copy = await assetFromSnapshot(projectId, assetId, todayIso());
+    return copy && { ...copy, fromCopy: true };
+  }
+  return {
+    asset: assetRes.data as EditorAsset | null,
+    workItems: (workItemsRes.data ?? []) as EditorWorkItem[],
+    log: logRes.data as EditorLog | null,
+  };
 }
 
 function groupColor(items: WorkItemConfig[], statusByKey: Record<string, WorkItemStatus>): string {
@@ -223,6 +263,11 @@ export function AssetEditor({
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const [notOnDevice, setNotOnDevice] = useState(false);
+  /** Form values as loaded: only what differs from them is kept for sending later. */
+  const baseline = useRef<ProgressFormState | null>(null);
+  /** Send only the changed fields: something is still waiting, or the form was filled from an old copy. */
+  const [changesOnly, setChangesOnly] = useState(false);
   const [uploadingKey, setUploadingKey] = useState<string | null>(null);
   const [expandedPhotoKey, setExpandedPhotoKey] = useState<string | null>(null);
   const [noteDraftByKey, setNoteDraftByKey] = useState<Record<string, string>>({});
@@ -236,50 +281,37 @@ export function AssetEditor({
     setLoading(true);
     setMessage(null);
 
-    Promise.all([
-      supabase
-        .from('assets')
-        .select(
-          'asset_code, asset_type, station, notes, lat, lng, x, y, z, leg1_ext_m, leg2_ext_m, leg3_ext_m, leg4_ext_m, soil_type',
-        )
-        .eq('id', assetId)
-        .maybeSingle(),
-      supabase
-        .from('asset_work_items')
-        .select('work_item_key, percent_complete, completed_at, quantity_percent')
-        .eq('asset_id', assetId),
-      supabase
-        .from('asset_daily_log')
-        .select('site_access_status, restriction_reason, completed_today, planned_tomorrow')
-        .eq('asset_id', assetId)
-        .eq('log_date', todayIso())
-        .maybeSingle(),
-    ]).then(([assetRes, workItemsRes, logRes]) => {
+    Promise.all([loadEditorData(projectId, assetId), pendingFor(assetId)]).then(([loaded, pending]) => {
       if (cancelled) return;
+      if (!loaded) {
+        setNotOnDevice(true);
+        setLoading(false);
+        return;
+      }
+      setNotOnDevice(false);
+      const { asset } = loaded;
 
-      setAssetCode(assetRes.data?.asset_code ?? '');
-      setAssetType(assetRes.data?.asset_type ?? null);
-      setStation(assetRes.data?.station ?? null);
-      setAssetX(assetRes.data?.x ?? null);
-      setAssetY(assetRes.data?.y ?? null);
-      setAssetZ(assetRes.data?.z ?? null);
-      setNotes(assetRes.data?.notes ?? '');
+      setAssetCode(asset?.asset_code ?? '');
+      setAssetType(asset?.asset_type ?? null);
+      setStation(asset?.station ?? null);
+      setAssetX(asset?.x ?? null);
+      setAssetY(asset?.y ?? null);
+      setAssetZ(asset?.z ?? null);
       const legs = [
-        assetRes.data?.leg1_ext_m,
-        assetRes.data?.leg2_ext_m,
-        assetRes.data?.leg3_ext_m,
-        assetRes.data?.leg4_ext_m,
+        asset?.leg1_ext_m,
+        asset?.leg2_ext_m,
+        asset?.leg3_ext_m,
+        asset?.leg4_ext_m,
       ];
       setLegExtM(legs.every((v) => v == null) ? null : legs.map((v) => (v == null ? null : Number(v))));
-      setSoilType(assetRes.data?.soil_type != null ? Number(assetRes.data.soil_type) : null);
 
-      const rawLat = assetRes.data?.lat;
-      const rawLng = assetRes.data?.lng;
+      const rawLat = asset?.lat;
+      const rawLng = asset?.lng;
       if (rawLat != null && rawLng != null) {
         setAssetLatLng([rawLat, rawLng]);
-      } else if (assetRes.data?.x != null && assetRes.data?.y != null && coordinateSystem) {
+      } else if (asset?.x != null && asset?.y != null && coordinateSystem) {
         try {
-          setAssetLatLng(utmToLatLng(assetRes.data.x, assetRes.data.y, coordinateSystem));
+          setAssetLatLng(utmToLatLng(asset.x, asset.y, coordinateSystem));
         } catch {
           setAssetLatLng(null);
         }
@@ -290,19 +322,36 @@ export function AssetEditor({
       const next: Record<string, WorkItemStatus> = {};
       const nextDates: Record<string, string> = {};
       const nextQtyPercent: Record<string, number> = {};
-      for (const item of workItemsRes.data ?? []) {
+      for (const item of loaded.workItems) {
         next[item.work_item_key] = statusFromPercent(Number(item.percent_complete));
         if (item.completed_at) nextDates[item.work_item_key] = item.completed_at.slice(0, 10);
         nextQtyPercent[item.work_item_key] = Number(item.quantity_percent ?? 100);
       }
-      setStatusByKey(next);
-      setCompletedDateByKey(nextDates);
-      setQuantityPercentByKey(nextQtyPercent);
+      let form: ProgressFormState = {
+        statusByKey: next,
+        completedDateByKey: nextDates,
+        quantityPercentByKey: nextQtyPercent,
+        siteAccessStatus: loaded.log?.site_access_status ?? 'normal',
+        restrictionReason: loaded.log?.restriction_reason ?? '',
+        completedToday: loaded.log?.completed_today ?? '',
+        plannedTomorrow: loaded.log?.planned_tomorrow ?? '',
+        notes: asset?.notes ?? '',
+        soilType: asset?.soil_type != null ? Number(asset.soil_type) : null,
+      };
+      // Entries of this tower that are still waiting on this device come on top of what was loaded.
+      for (const entry of pending) if (entry.kind === 'progress') form = applyProgress(form, entry.payload, todayIso());
+      setChangesOnly(!!loaded.fromCopy || pending.some((entry) => entry.kind === 'progress'));
+      baseline.current = form;
 
-      setSiteAccessStatus(logRes.data?.site_access_status ?? 'normal');
-      setRestrictionReason(logRes.data?.restriction_reason ?? '');
-      setCompletedToday(logRes.data?.completed_today ?? '');
-      setPlannedTomorrow(logRes.data?.planned_tomorrow ?? '');
+      setStatusByKey(form.statusByKey as Record<string, WorkItemStatus>);
+      setCompletedDateByKey(form.completedDateByKey);
+      setQuantityPercentByKey(form.quantityPercentByKey);
+      setSiteAccessStatus(form.siteAccessStatus);
+      setRestrictionReason(form.restrictionReason);
+      setCompletedToday(form.completedToday);
+      setPlannedTomorrow(form.plannedTomorrow);
+      setNotes(form.notes);
+      setSoilType(form.soilType);
 
       setLoading(false);
     });
@@ -310,13 +359,58 @@ export function AssetEditor({
     return () => {
       cancelled = true;
     };
-  }, [assetId, coordinateSystem]);
+  }, [projectId, assetId, coordinateSystem]);
+
+  // Photos or entries taken without a connection have just been sent.
+  useEffect(
+    () =>
+      onSynced(() => {
+        void refreshPhotos();
+      }),
+    [refreshPhotos],
+  );
+
+  /** Keeps the changes on this device and tries to send them. */
+  async function saveToQueue(form: ProgressFormState, userId: string) {
+    const payload = diffProgress(baseline.current ?? form, form, workItems.map((w) => w.key), todayIso());
+    try {
+      await queueProgress({ userId, projectId, assetId, assetCode }, payload);
+    } catch (err) {
+      setMessage(t('common.saveFailed', { message: err instanceof Error ? err.message : String(err) }));
+      return;
+    }
+    baseline.current = form;
+    await syncNow();
+    const left = (await pendingFor(assetId)).filter((entry) => entry.kind === 'progress');
+    setChangesOnly(true);
+    const refused = left.find((entry) => entry.error);
+    if (refused) setMessage(t('common.saveFailed', { message: refused.error ?? '' }));
+    else setMessage(left.length > 0 ? t('offline.savedOnDevice') : t('common.saved'));
+    if (left.length === 0) onSaved?.();
+  }
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (!user) return;
     setSaving(true);
     setMessage(null);
+
+    const form: ProgressFormState = {
+      statusByKey,
+      completedDateByKey,
+      quantityPercentByKey,
+      siteAccessStatus,
+      restrictionReason,
+      completedToday,
+      plannedTomorrow,
+      notes,
+      soilType,
+    };
+    if (navigator.onLine === false || changesOnly) {
+      await saveToQueue(form, user.id);
+      setSaving(false);
+      return;
+    }
 
     const workItemRows = workItems.map((item) => {
       const status = statusByKey[item.key] ?? 'not_started';
@@ -349,9 +443,14 @@ export function AssetEditor({
       supabase.from('assets').update({ notes, soil_type: soilType ?? 3 }).eq('id', assetId),
     ]);
 
+    const errors = [workItemsResult.error, dailyLogResult.error, assetResult.error].filter((err) => err != null);
+    const firstError = errors.find((err) => !isNetworkError(err)) ?? errors[0];
+    if (firstError && isNetworkError(firstError)) {
+      await saveToQueue(form, user.id);
+      setSaving(false);
+      return;
+    }
     setSaving(false);
-
-    const firstError = workItemsResult.error ?? dailyLogResult.error ?? assetResult.error;
     if (firstError) {
       setMessage(t('common.saveFailed', { message: firstError.message }));
       return;
@@ -364,6 +463,7 @@ export function AssetEditor({
       details: { asset_id: assetId, log_date: todayIso() },
     });
 
+    baseline.current = form;
     setMessage(t('common.saved'));
     onSaved?.();
   }
@@ -405,9 +505,12 @@ export function AssetEditor({
     const caption = noteDraftByKey[category];
 
     try {
+      let queued = 0;
       for (const file of Array.from(files)) {
-        await uploadAssetPhoto({ projectId, assetCode, assetId, file, uploadedBy: user.id, category, caption });
+        const result = await uploadAssetPhoto({ projectId, assetCode, assetId, file, uploadedBy: user.id, category, caption });
+        if (result === 'queued') queued++;
       }
+      if (queued > 0) setMessage(t('offline.savedOnDevice'));
       await refreshPhotos();
       setNoteDraftByKey((prev) => ({ ...prev, [category]: '' }));
     } catch (err) {
@@ -481,6 +584,7 @@ export function AssetEditor({
   }
 
   if (loading) return <p>{t('assetEditor.loading')}</p>;
+  if (notOnDevice) return <p className="form-message">{t('offline.notOnDevice')}</p>;
 
   // Work items form one strict pipeline in the project's canonical order (Pre-Construction
   // -> Foundation -> Erection -> Stringing, and sequential within each group too, e.g.

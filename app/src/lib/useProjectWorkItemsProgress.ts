@@ -1,12 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from './supabase';
 import type { WorkItemConfig } from './useProjectConfig';
-
-interface WorkItemRow {
-  asset_id: string;
-  work_item_key: string;
-  percent_complete: number;
-}
+import { progressPerAsset, type AssetWorkItemRow as WorkItemRow } from './progressMath';
 
 const PAGE_SIZE = 1000;
 
@@ -48,31 +43,8 @@ export function useProjectWorkItemsProgress(projectId: string | undefined, workI
     if (!projectId || workItems.length === 0) return;
     setLoading(true);
 
-    const weightByKey: Record<string, number> = {};
-    let totalWeight = 0;
-    for (const item of workItems) {
-      weightByKey[item.key] = item.weight;
-      totalWeight += item.weight;
-    }
-
     const rows = await fetchAllWorkItemRows(projectId);
-
-    const weightedSums: Record<string, number> = {};
-    const byAssetAndKey: Record<string, Record<string, number>> = {};
-    for (const row of rows) {
-      const weight = weightByKey[row.work_item_key];
-      if (weight != null) {
-        weightedSums[row.asset_id] = (weightedSums[row.asset_id] ?? 0) + Number(row.percent_complete) * weight;
-      }
-
-      const keyMap = byAssetAndKey[row.asset_id] ?? {};
-      keyMap[row.work_item_key] = Number(row.percent_complete);
-      byAssetAndKey[row.asset_id] = keyMap;
-    }
-    const next: Record<string, number> = {};
-    for (const [assetId, weightedTotal] of Object.entries(weightedSums)) {
-      next[assetId] = totalWeight > 0 ? Math.round(weightedTotal / totalWeight) : 0;
-    }
+    const { progressByAsset: next, percentByAssetAndKey: byAssetAndKey } = progressPerAsset(rows, workItems);
     setProgressByAsset(next);
     setPercentByAssetAndKey(byAssetAndKey);
     setLoading(false);

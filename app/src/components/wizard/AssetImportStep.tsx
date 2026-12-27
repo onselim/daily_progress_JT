@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState, type ChangeEvent } from 'react';
-import * as XLSX from 'xlsx';
 import { supabase } from '../../lib/supabase';
 import { importAssets, type AssetImportRow } from '../../lib/wizard/importAssets';
 import { parseKmlOrKmzFile, type KmlAsset } from '../../lib/wizard/parseKml';
@@ -190,6 +189,7 @@ export function AssetImportStep({ project, onComplete, onBack }: AssetImportStep
 
     try {
       const buffer = await file.arrayBuffer();
+      const XLSX = await import('xlsx');
       const workbook = XLSX.read(buffer, { type: 'array' });
       const sheet = workbook.Sheets[workbook.SheetNames[0]];
       const rows = XLSX.utils.sheet_to_json<unknown[]>(sheet, { header: 1, defval: '' });

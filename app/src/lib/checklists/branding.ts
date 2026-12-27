@@ -40,6 +40,10 @@ function fallback(project: ProjectRow): Branding {
   );
 }
 
+export function readChecklistBranding(projectId: string) {
+  return supabase.from('project_config').select('value').eq('project_id', projectId).eq('key', 'checklist_branding').maybeSingle();
+}
+
 /** Party names and logos for the checklist header and signature blocks; a project can override them through
  * project_config key `checklist_branding`. */
 export function useChecklistBranding(project: ProjectRow | null | undefined): Branding | null {
@@ -49,13 +53,7 @@ export function useChecklistBranding(project: ProjectRow | null | undefined): Br
   useEffect(() => {
     if (!project?.id) return;
     let cancelled = false;
-    supabase
-      .from('project_config')
-      .select('value')
-      .eq('project_id', project.id)
-      .eq('key', 'checklist_branding')
-      .maybeSingle()
-      .then(({ data }) => {
+    readChecklistBranding(project.id).then(({ data }) => {
         if (cancelled) return;
         setOverride(data?.value && typeof data.value === 'object' ? (data.value as Partial<Branding>) : null);
         setReady(true);

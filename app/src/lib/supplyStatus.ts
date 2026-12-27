@@ -1,4 +1,5 @@
 import { getTowerWeightForAsset, parseTowerType, type TowerWeightConfig } from './useTowerWeightsConfig';
+import { supplyItemPercent } from './progressMath';
 
 /** Where a tower's steel (or its stub set) is in the supply chain. 'erected' is not stored: it follows the Construction item er_te. */
 export type SupplyStage = 'not_ordered' | 'ordered' | 'manufacturing' | 'manufactured' | 'shipped' | 'delivered';
@@ -52,9 +53,6 @@ export interface ComponentTotals {
   tracked: number;
 }
 
-const MFG_SHARE = 2 / 3;
-const DEL_SHARE = 1 / 3;
-
 /** Weight (kg) of one tower's steel or stub set; falls back to the average of the known ones so an unrecognised type still counts. */
 export function componentWeightKg(asset: SupplyAssetInput, component: SupplyComponent, weights: TowerWeightConfig[], fallback: number): number {
   if (component === 'tower') return getTowerWeightForAsset(asset.asset_type, weights) ?? fallback;
@@ -105,7 +103,7 @@ export function supplyFromAssets(
 
 /** Supply % of one item from its manufactured / delivered percentages (same split the report uses everywhere). */
 export function itemSupplyPercent(mfgPercent: number, delPercent: number): number {
-  return mfgPercent * MFG_SHARE + delPercent * DEL_SHARE;
+  return supplyItemPercent(mfgPercent, delPercent);
 }
 
 export interface TypeRow {

@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { supabase } from './supabase';
 import type { WorkItemConfig } from './useProjectConfig';
-
-const MANUFACTURED_SHARE = 2 / 3;
-const DELIVERED_SHARE = 1 / 3;
+import { supplyItemPercent, weightedPercent } from './progressMath';
 
 export interface SupplyItemBreakdown {
   key: string;
@@ -56,13 +54,10 @@ export function useSupplyBreakdown(projectId: string | undefined, overrides?: Re
       if (o) computed.push(item.key);
       const manufacturedPercent = o ? o.mfg : percentByKey[`${item.key}__mfg`] ?? 0;
       const deliveredPercent = o ? o.del : percentByKey[`${item.key}__del`] ?? 0;
-      const percentComplete = manufacturedPercent * MANUFACTURED_SHARE + deliveredPercent * DELIVERED_SHARE;
+      const percentComplete = supplyItemPercent(manufacturedPercent, deliveredPercent);
       return { key: item.key, label: item.label, weight: item.weight, manufacturedPercent, deliveredPercent, percentComplete };
     });
-    const totalWeight = config.reduce((sum, item) => sum + item.weight, 0);
-    const overall =
-      totalWeight > 0 ? (breakdown.reduce((sum, item) => sum + (item.percentComplete / 100) * item.weight, 0) / totalWeight) * 100 : 0;
-    return { items: breakdown, overallPercent: overall, computedKeys: computed };
+    return { items: breakdown, overallPercent: weightedPercent(breakdown), computedKeys: computed };
   }, [config, percentByKey, overrides]);
 
   return { items, overallPercent, loading, refresh, computedKeys };
